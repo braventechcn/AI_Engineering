@@ -13,9 +13,10 @@ from llama_index.core.schema import TextNode
 
 from src.config import DATA, EXPERIMENT, ModelConfig
 from src.evaluation import matches, read_cases, retrieval_metrics
-from src.loaders import load_documents, table_records
-from src.pipeline import build_index, current_revision, read_snapshot, split_documents, token_count
-from src.retrieval import Hit, Retriever, answer, pack_evidence, parse_answer, reciprocal_rank_fusion
+from src.loaders import DirectoryLoader, table_records
+from src.pipeline import build_index, current_revision, read_index_version, split_documents, token_count
+from src.retrieval import RetrievalHit, HybridRetriever, reciprocal_rank_fusion
+from src.service import answer, pack_evidence, parse_answer
 
 
 class CountingEmbedding(MockEmbedding):
@@ -37,7 +38,7 @@ class LoaderTests(unittest.TestCase):
     @unittest.skipUnless(DATA.is_dir() and any(DATA.iterdir()), "需要本地小艺实验语料")
     def test_all_real_formats_and_pdf_table_associations(self):
         """检查真实语料中 PDF 表格的列名、数值及物理页码。"""
-        docs = load_documents(DATA)
+        docs = DirectoryLoader().load_data(DATA)
         self.assertGreaterEqual(len({d.metadata['source'] for d in docs}), 10)
         self.assertTrue({'.md', '.docx', '.pdf'} <= {d.metadata['file_type'] for d in docs})
         rows = [d for d in docs if d.metadata['source'].startswith('04_') and d.metadata['kind'] == 'table']
@@ -56,7 +57,7 @@ class LoaderTests(unittest.TestCase):
             for c, v in zip(table.rows[0].cells, ['格式', '限制']): c.text = v
             for c, v in zip(table.rows[1].cells, ['PDF', '150MB']): c.text = v
             doc.add_paragraph('后面的正文'); doc.save(Path(tmp) / 'sample.docx')
-            docs = load_documents(Path(tmp))
+            docs = DirectoryLoader().load_data(Path(tmp))
             self.assertIn('前面的正文', docs[0].text)
             self.assertEqual(docs[1].text, '格式：PDF；限制：150MB')
             self.assertIn('后面的正文', docs[2].text)
@@ -77,15 +78,15 @@ class LoaderTests(unittest.TestCase):
             (root/'.secret.md').write_text('不应读取')
             (root/'link.md').symlink_to(root/'a.md')
             (root/'unused.json').write_text('{}')
-            self.assertEqual(len(load_documents(root)), 1)
+            self.assertEqual(len(DirectoryLoader().load_data(root)), 1)
             (root/'a.md').write_text('')
             with self.assertRaisesRegex(ValueError, '有效正文'):
-                load_documents(root)
+                DirectoryLoader().load_data(root)
 
     @unittest.skipUnless(DATA.is_dir() and any(DATA.iterdir()), "需要本地小艺实验语料")
     def test_node_budget_ids_and_table_labels(self):
         """检查切分预算、节点 ID 的稳定性及来源定位。"""
-        docs = load_documents(DATA)
+        docs = DirectoryLoader().load_data(DATA)
         nodes = split_documents(docs)
         self.assertTrue(all(token_count(n.text) <= 512 for n in nodes))
         self.assertEqual([n.node_id for n in nodes], [n.node_id for n in split_documents(docs)])
@@ -114,7 +115,7 @@ class LifecycleTests(unittest.TestCase):
         self.assertEqual(second['revision'], first['revision'])
         self.assertEqual(second['embedded'], 0)
         self.assertEqual(calls, self.embed.calls)
-        r = Retriever(self.index, self.data, self.embed, IDENTITY)
+        r = HybridRetriever(self.index, self.data, self.embed, IDENTITY)
         self.assertTrue(r.retrieve('PDF', 'vector', 1, 2))
         self.assertEqual(calls, self.embed.calls)
 
@@ -124,7 +125,7 @@ class LifecycleTests(unittest.TestCase):
         (self.data/'a.md').write_text('# 设备规则\n## 规则\n蓝牙与Wi-Fi需要打开。')
         (self.data/'c.md').write_text('# 新功能\n## 规则\n支持语音翻译。')
         with self.assertRaisesRegex(ValueError, '过期'):
-            Retriever(self.index, self.data)
+            HybridRetriever(self.index, self.data)
         result = self.build()
         self.assertEqual(result['modified'], ['a.md'])
         self.assertEqual(result['added'], ['c.md'])
@@ -134,9 +135,9 @@ class LifecycleTests(unittest.TestCase):
         (self.data/'b.md').unlink()
         result = self.build()
         self.assertEqual(result['deleted'], ['b.md']); self.assertEqual(result['embedded'], 0)
-        _, _, nodes = read_snapshot(self.index)
+        _, _, nodes = read_index_version(self.index)
         self.assertNotIn('b.md', {n.metadata['source'] for n in nodes})
-        r = Retriever(self.index, self.data, self.embed, IDENTITY)
+        r = HybridRetriever(self.index, self.data, self.embed, IDENTITY)
         self.assertFalse(any(h.node.metadata['source']=='b.md' for h in r.retrieve('PDF', 'vector', 2, 5)))
 
     def test_failed_embedding_keeps_previous_version(self):
@@ -146,7 +147,7 @@ class LifecycleTests(unittest.TestCase):
         self.embed.fail = True
         with self.assertRaises(RuntimeError): self.build()
         self.assertEqual(current_revision(self.index).name, first['revision'])
-        self.assertEqual(read_snapshot(self.index)[1]['node_count'], 2)
+        self.assertEqual(read_index_version(self.index)[1]['node_count'], 2)
 
     def test_failed_storage_publish_keeps_previous_version(self):
         """模拟快照写入失败，检查当前版本和历史目录完整。"""
@@ -161,7 +162,7 @@ class LifecycleTests(unittest.TestCase):
         """验证切分配置变更需重建，查询拒绝不匹配的向量模型。"""
         self.build()
         with self.assertRaisesRegex(ValueError, 'rebuild'): self.build(chunk_size=384)
-        r = Retriever(self.index, self.data, self.embed, {'model':'other'})
+        r = HybridRetriever(self.index, self.data, self.embed, {'model':'other'})
         with self.assertRaisesRegex(ValueError, '不一致'): r.retrieve('问题', 'vector')
         rebuilt = self.build(chunk_size=384, rebuild=True)
         self.assertEqual(rebuilt['embedded'], 2)
@@ -179,7 +180,7 @@ class LifecycleTests(unittest.TestCase):
         self.build()
         path = current_revision(self.index)/'nodes.json'
         path.write_text('[]')
-        with self.assertRaisesRegex(ValueError, '校验'): read_snapshot(self.index)
+        with self.assertRaisesRegex(ValueError, '校验'): read_index_version(self.index)
 
     def test_explicit_rebuild_recovers_corrupt_snapshot(self):
         """验证显式重建能够恢复损坏的节点快照。"""
@@ -187,12 +188,12 @@ class LifecycleTests(unittest.TestCase):
         (current_revision(self.index)/'nodes.json').write_text('[]')
         result = self.build(rebuild=True)
         self.assertEqual(result['embedded'], 2)
-        self.assertEqual(len(read_snapshot(self.index)[2]), 2)
+        self.assertEqual(len(read_index_version(self.index)[2]), 2)
 
     def test_sparse_query_needs_no_embedding_and_empty_match_returns_empty(self):
         """检查纯 BM25 可离线查询，未命中时返回空列表。"""
         self.build()
-        retriever = Retriever(self.index, self.data)
+        retriever = HybridRetriever(self.index, self.data)
         self.assertEqual(retriever.retrieve('xyzunknownterm', 'bm25'), [])
         with self.assertRaisesRegex(ValueError, '需要配置'):
             retriever.retrieve('文件', 'vector')
@@ -200,14 +201,14 @@ class LifecycleTests(unittest.TestCase):
     def test_query_rejects_wrong_embedding_dimensions(self):
         """确认问题向量维度与建库维度不一致时拒绝检索。"""
         self.build()
-        retriever = Retriever(self.index, self.data, CountingEmbedding(embed_dim=4), IDENTITY)
+        retriever = HybridRetriever(self.index, self.data, CountingEmbedding(embed_dim=4), IDENTITY)
         with self.assertRaisesRegex(ValueError, '维度'):
             retriever.retrieve('文件', 'vector')
 
 
 def hit(text, identity='a', source='test.md'):
     """构造具有指定来源和稳定 ID 的检索命中。"""
-    return Hit(TextNode(text=text, id_=identity,
+    return RetrievalHit(TextNode(text=text, id_=identity,
                         metadata={'source':source,'locator':'第 1 页'}), 0.8)
 
 
@@ -293,7 +294,7 @@ class RetrievalTests(unittest.TestCase):
     @unittest.skipUnless((EXPERIMENT / "evaluation/questions.jsonl").is_file(), "需要本地评估题集")
     def test_fixed_evaluation_gold_exists_in_corpus(self):
         """核对固定问题集的原文标注仍存在于当前语料。"""
-        nodes=split_documents(load_documents(DATA))
+        nodes=split_documents(DirectoryLoader().load_data(DATA))
         cases=read_cases(EXPERIMENT/'evaluation/questions.jsonl',nodes)
         self.assertEqual(len(cases),24)
 

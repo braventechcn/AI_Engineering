@@ -5,8 +5,9 @@ import re
 import time
 from datetime import datetime, timezone
 
-from .config import digest
-from .retrieval import SYSTEM, answer
+from .config import EXPERIMENT, digest, make_llm, model_config
+from .retrieval import DashScopeReranker
+from .service import SYSTEM, answer
 
 
 def canonical(text):
@@ -54,11 +55,11 @@ def retrieval_metrics(hits, evidence):
 
 def raw_metrics(hits, evidence):
     """按原始索引片段计召回，单独衡量邻节扩展带来的证据覆盖。"""
-    from .retrieval import Hit
+    from .retrieval import RetrievalHit
     original = []
     for h in hits:
         text = h.node.metadata.get('matched_text', h.node.text)
-        original.append(Hit(h.node.model_copy(update={'text': text}), h.score))
+        original.append(RetrievalHit(h.node.model_copy(update={'text': text}), h.score))
     return retrieval_metrics(original, evidence)
 
 
@@ -116,3 +117,29 @@ def evaluate(retriever, cases, modes, top_k=5, candidate_k=20, llm=None, budget=
             'generation_prompt_fingerprint': digest(SYSTEM) if llm is not None else None,
             'top_k': top_k, 'candidate_k': candidate_k, 'context_budget': budget,
             'summary': summary, 'results': rows}
+
+
+def evaluate_service(service, modes, top_k, candidate_k, context_budget, generate, llm_provider):
+    """在当前问答服务使用的索引上评估多种检索方式。"""
+    retriever = service.copy_retriever_for_evaluation()
+    retriever.reranker = (
+        DashScopeReranker() if any(m.endswith("_rerank") for m in modes) else None
+    )
+    cases = read_cases(
+        EXPERIMENT / "evaluation" / "questions.jsonl", retriever.nodes
+    )
+    config = model_config(provider=llm_provider) if generate else None
+    report = evaluate(
+        retriever,
+        cases,
+        list(dict.fromkeys(modes)),
+        top_k,
+        candidate_k,
+        make_llm(config) if config else None,
+        context_budget,
+        config.identity if config else None,
+    )
+    report["rerank_model"] = (
+        retriever.reranker.model if retriever.reranker else None
+    )
+    return report

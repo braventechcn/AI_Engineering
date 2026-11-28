@@ -3,14 +3,14 @@ from unittest.mock import Mock
 
 from llama_index.core.schema import TextNode
 from src.retrieval import DashScopeReranker
-from src.retrieval import Hit, Retriever
+from src.retrieval import RetrievalHit, HybridRetriever
 
 
 class RerankTests(unittest.TestCase):
     def test_service_index_maps_to_fused_pool_before_top_k(self):
         """检查重排返回的位置映射到完整融合候选池。"""
-        nodes = [Hit(TextNode(text=str(i), id_=str(i)), 3-i) for i in range(3)]
-        retriever = Retriever.__new__(Retriever)
+        nodes = [RetrievalHit(TextNode(text=str(i), id_=str(i)), 3-i) for i in range(3)]
+        retriever = HybridRetriever.__new__(HybridRetriever)
         retriever.dense = Mock(return_value=nodes)
         retriever.sparse = Mock(return_value=nodes)
         retriever.reranker = Mock()

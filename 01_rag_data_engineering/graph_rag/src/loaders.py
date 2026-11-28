@@ -31,24 +31,24 @@ def normalize(text):
     return text.strip()
 
 
-def source_files(root):
+def source_files(root, *, allow_empty=False):
     """枚举可读取的源文件，跳过隐藏目录、锁文件和符号链接，并按路径排序。"""
     root = Path(root).resolve()
     if not root.is_dir():
         raise ValueError("数据目录不存在")
     files = sorted(p for p in root.rglob("*") if p.is_file() and not p.is_symlink()
-                   and not p.name.startswith("~$") and p.suffix.lower() in READERS
+                   and not p.name.startswith("~$") and p.suffix.lower() in FILE_LOADERS
                    and not any(x.startswith(".") for x in p.relative_to(root).parts))
-    if not files:
+    if not files and not allow_empty:
         raise ValueError("数据目录没有受支持的源文件")
     return files
 
 
-def fingerprints(root):
+def fingerprints(root, *, allow_empty=False):
     """计算各源文件内容的 SHA-256，以相对路径为键检测增删改。"""
     root = Path(root).resolve()
     return {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in source_files(root)}
+            for p in source_files(root, allow_empty=allow_empty)}
 
 
 def table_records(rows):
@@ -153,7 +153,7 @@ class MarkdownLoader(BaseReader):
         return _documents_from_blocks(path, blocks, extra_info)
 
 
-class DocxLoader(BaseReader):
+class DOCXLoader(BaseReader):
     """按章节组织 Word 正文，为内嵌表格的每条记录保留列名与位置。
 
     LlamaIndex 的 DocxReader 用 docx2txt 将段落和单元格展开为整篇文本。
@@ -190,7 +190,7 @@ class DocxLoader(BaseReader):
         return _documents_from_blocks(path, blocks, extra_info)
 
 
-class PdfLoader(BaseReader):
+class PDFLoader(BaseReader):
     """从文本型 PDF 提取可按页引用的正文和可按行引用的规格记录。
 
     LlamaIndex 的 PDFReader 默认按页提取文本，表头和多行规格共享同一段页文本。
@@ -275,7 +275,7 @@ def _sheet_records(rows, path, sheet, extra_info):
         yield doc
 
 
-class CsvLoader(BaseReader):
+class CSVLoader(BaseReader):
     """读取 UTF-8 CSV，保留引号内的换行。"""
 
     def load_data(self, file: Path, extra_info: dict | None = None) -> list[Document]:
@@ -291,7 +291,7 @@ class CsvLoader(BaseReader):
         return docs
 
 
-class XlsxLoader(BaseReader):
+class XLSXLoader(BaseReader):
     """逐工作表读取 XLSX，保留公式表达式和单元格中的换行。"""
 
     def load_data(self, file: Path, extra_info: dict | None = None) -> list[Document]:
@@ -311,17 +311,21 @@ class XlsxLoader(BaseReader):
         return docs
 
 
-READERS = {
-    ".md": MarkdownLoader(), ".docx": DocxLoader(), ".pdf": PdfLoader(),
-    ".csv": CsvLoader(), ".xlsx": XlsxLoader(),
+FILE_LOADERS = {
+    ".md": MarkdownLoader(), ".docx": DOCXLoader(), ".pdf": PDFLoader(),
+    ".csv": CSVLoader(), ".xlsx": XLSXLoader(),
 }
 
 
-def load_documents(root: Path) -> list[Document]:
-    """按稳定顺序加载目录中的支持格式，以相对路径区分不同目录下的同名来源。"""
-    root = Path(root).resolve()
-    documents = []
-    for path in source_files(root):
-        reader = READERS[path.suffix.lower()]
-        documents.extend(reader.load_data(path, extra_info={"source": path.relative_to(root).as_posix()}))
-    return documents
+class DirectoryLoader(BaseReader):
+    """按扩展名选择文件加载器，并使用相对路径标识每个来源。"""
+
+    def load_data(self, directory: Path, extra_info: dict | None = None) -> list[Document]:
+        """按路径顺序读取目录，将调用方元数据一并传给文件加载器。"""
+        root = Path(directory).resolve()
+        documents = []
+        for path in source_files(root):
+            loader = FILE_LOADERS[path.suffix.lower()]
+            metadata = {**(extra_info or {}), "source": path.relative_to(root).as_posix()}
+            documents.extend(loader.load_data(path, extra_info=metadata))
+        return documents

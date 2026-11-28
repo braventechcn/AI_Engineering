@@ -31,6 +31,8 @@ def digest(value) -> str:
 
 @dataclass(frozen=True)
 class ModelConfig:
+    """一个模型服务的连接配置及可持久化的身份标识。"""
+
     provider: str
     model: str
     base_url: str = field(repr=False)

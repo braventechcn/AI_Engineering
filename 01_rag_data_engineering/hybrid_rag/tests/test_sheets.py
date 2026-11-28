@@ -5,9 +5,10 @@ from pathlib import Path
 
 from openpyxl import Workbook
 from llama_index.core.embeddings import MockEmbedding
-from src.loaders import load_documents
+from src.loaders import DirectoryLoader
 from src.pipeline import build_index
-from src.retrieval import Retriever, pack_evidence
+from src.retrieval import HybridRetriever
+from src.service import pack_evidence
 from src.evaluation import raw_metrics, retrieval_metrics
 
 
@@ -27,7 +28,7 @@ class MixedCorpusTests(unittest.TestCase):
             sheet.append(['项目','值'])
             sheet.append(['并发',8])
             book.save(data/'规则.xlsx')
-            docs = load_documents(data)
+            docs = DirectoryLoader().load_data(data)
             self.assertEqual(len(docs),5)
             self.assertTrue(any('含逗号,\n仅本地' in d.text and d.metadata['row_number']==2 for d in docs))
             self.assertTrue(any('数量：0；启用：False' in d.text for d in docs))
@@ -35,7 +36,7 @@ class MixedCorpusTests(unittest.TestCase):
             self.assertTrue(any('001' in d.text for d in docs))
             model = MockEmbedding(embed_dim=8)
             build_index(data,index,model,{'model':'test'})
-            result = Retriever(index,data).retrieve('蓝鲸套餐','bm25',1,5)
+            result = HybridRetriever(index,data).retrieve('蓝鲸套餐','bm25',1,5)
             self.assertEqual(result[0].node.metadata['source'],'套餐.csv')
             (data/'套餐.csv').unlink()
             updated = build_index(data,index,model,{'model':'test'})
@@ -50,7 +51,7 @@ class MixedCorpusTests(unittest.TestCase):
             (data/'指南.md').write_text('# 指南\n## 安装\n蓝鲸组件安装\n## 条件\n北斗芯片可用')
             (data/'other.md').write_text('# 独立规则\n其他规则')
             build_index(data, index, MockEmbedding(embed_dim=8), {'model':'test'})
-            retriever = Retriever(index, data)
+            retriever = HybridRetriever(index, data)
             hits = retriever.retrieve('蓝鲸', 'bm25', 1, 3)
             self.assertEqual(len(hits), 1)
             self.assertIn('北斗芯片', hits[0].node.text)
@@ -66,4 +67,4 @@ class MixedCorpusTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp)/'x.csv').write_text('编号,名称\n1,项目,额外值\n')
             with self.assertRaisesRegex(ValueError,'超出表头'):
-                load_documents(tmp)
+                DirectoryLoader().load_data(tmp)

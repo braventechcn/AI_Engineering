@@ -6,7 +6,7 @@ import json
 from .config import DATA, REPORT, digest
 from .pipeline import write_json
 from .evaluation import grade, summarize
-from .service import Experiment
+from .service import GraphQAService
 
 
 def main():
@@ -28,24 +28,24 @@ def main():
             parser.error(f"报告中没有此题 ID: {args.inspect}")
         print(json.dumps(case, ensure_ascii=False, indent=2))
         return
-    run = Experiment()
+    service = GraphQAService.from_corpus()
     if args.question:
-        print(json.dumps(run.query(args.question), ensure_ascii=False, indent=2))
+        print(json.dumps(service.query(args.question), ensure_ascii=False, indent=2))
         return
     cases = [
         json.loads(s) for s in (DATA / "evaluation.jsonl").read_text().splitlines()
     ]
     # 单线程先加载只读向量索引，避免并发首查重复加载存储。
-    run.retriever.dense(cases[0]["question"], 20)
+    service.retriever.dense(cases[0]["question"], 20)
     rows = []
     with ThreadPoolExecutor(max_workers=args.workers) as workers:
         for case, result in zip(
-            cases, workers.map(run.query, [c["question"] for c in cases]), strict=True
+            cases, workers.map(service.query, [c["question"] for c in cases]), strict=True
         ):
             rows.append(grade(case, result))
             print(f"{len(rows)}/{len(cases)} {case['id']}", flush=True)
     report = dict(
-        settings=run.settings,
+        settings=service.settings,
         group_sizes={k: sum(c["group"] == k for c in cases) for k in ("new", "demo")},
         dataset_digest=digest(cases),
         summary=summarize(rows),

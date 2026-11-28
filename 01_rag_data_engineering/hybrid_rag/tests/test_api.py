@@ -2,15 +2,18 @@
 
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from threading import Event
 from time import monotonic, sleep
 from unittest import TestCase
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from fastapi.testclient import TestClient
 from llama_index.core.embeddings import MockEmbedding
 
 from api import create_app
 from src.config import ModelConfig
+from src.knowledge_base import KnowledgeBase, IndexNotReadyError
+from src.service import HybridQAService
 
 
 class HybridApiTests(TestCase):
@@ -63,14 +66,39 @@ class HybridApiTests(TestCase):
                 response = client.post("/v1/queries", json=params).json()
                 self.assertEqual(response["revision"], updated["revision"])
                 self.assertIn("Replacement", response["outputs"]["hits"][0]["text"])
+                # 同时修改有效文档并写入坏文件，区分旧索引和磁盘上的新正文。
                 (corpus / "broken.docx").write_bytes(b"invalid")
-                self.wait(client, "error")
+                (corpus / "example.md").write_text("# A\nNew value")
+                failed = self.wait(client, "error")
+                self.assertTrue(failed["serving"])
+                self.assertEqual(failed["revision"], updated["revision"])
                 self.assertEqual(
-                    client.post("/v1/queries", json=params).json()["revision"],
-                    updated["revision"],
+                    client.get("/v1/documents").json()["documents"], ["example.md"]
                 )
+                reranked = dict(params, mode="hybrid_rerank", generate=True)
+                llm = Mock()
+                llm.chat.return_value.message.content = (
+                    '{"status":"answered","answer":"Replacement [1]","citations":[1]}'
+                )
+                with (
+                    patch("src.service.DashScopeReranker") as make_reranker,
+                    patch("src.service.make_llm", return_value=llm),
+                ):
+                    make_reranker.return_value.rank.return_value = [(0, 0.9)]
+                    old = client.post("/v1/queries", json=reranked)
+                    self.assertEqual(old.status_code, 200)
+                    self.assertEqual(old.json()["revision"], updated["revision"])
+                    outputs = old.json()["outputs"]
+                    self.assertIn("rerank", outputs["hits"][0]["routes"])
+                    generation = outputs["generation"]
+                    self.assertEqual(generation["citations"], [1])
+                    self.assertIn("Replacement", generation["evidence"][0]["text"])
+                    self.assertNotIn("New value", llm.chat.call_args.args[0][1].content)
                 (corpus / "broken.docx").unlink()
-                self.wait(client)
+                recovered = self.wait(client, previous=updated["revision"])
+                current = client.post("/v1/queries", json=params).json()
+                self.assertEqual(current["revision"], recovered["revision"])
+                self.assertIn("New value", current["outputs"]["hits"][0]["text"])
                 settings = {"chunk_size": 256, "overlap": 32}
                 self.assertEqual(
                     client.put(
@@ -85,7 +113,7 @@ class HybridApiTests(TestCase):
                     ).status_code,
                     202,
                 )
-                tuned = self.wait(client, previous=updated["revision"])
+                tuned = self.wait(client, previous=recovered["revision"])
                 (corpus / "extra.md").write_text("# B\nExtra data")
                 extra = self.wait(client, previous=tuned["revision"])
                 self.assertEqual(extra["index_settings"]["chunk_size"], 256)
@@ -99,3 +127,61 @@ class HybridApiTests(TestCase):
                 self.assertEqual(
                     client.post("/v1/queries", json=params).status_code, 503
                 )
+
+    def test_failed_settings_change_keeps_serving_and_retries(self):
+        """直接调用知识库，复查配置重建失败、保留已有查询及无须重新提交的重试。"""
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            corpus = root / "corpus"
+            corpus.mkdir()
+            (corpus / "guide.md").write_text("# Limits\n\nMaximum size is 15 MB.")
+            fail_build = Event()
+            cfg = ModelConfig("dashscope", "test", "http://localhost", "test")
+
+            def build(corpus, storage, **options):
+                """只对显式重建注入故障，正常的构建与查询走生产代码。"""
+                if options.get("rebuild") and fail_build.is_set():
+                    raise OSError("index storage unavailable")
+                return HybridQAService.from_corpus(corpus, storage, **options)
+
+            kb = KnowledgeBase(corpus, root / "storage", 0.05, build)
+
+            def await_state(state):
+                """直接通过知识库状态等待后台构建结束。"""
+                end = monotonic() + 8
+                while monotonic() < end:
+                    if kb.status()["state"] == state:
+                        return
+                    sleep(0.01)
+                self.fail(kb.status())
+
+            with (
+                patch(
+                    "src.service.make_embedding",
+                    return_value=MockEmbedding(embed_dim=8),
+                ),
+                patch("src.service.model_config", return_value=cfg),
+            ):
+                with self.assertRaises(IndexNotReadyError):
+                    kb.get_query_service()
+                kb.start()
+                try:
+                    await_state("ready")
+                    original = kb.get_query_service()
+                    fail_build.set()
+                    kb.update_index_settings(chunk_size=256, overlap=32, rebuild=True)
+                    await_state("error")
+                    self.assertIs(kb.get_query_service(), original)
+                    old = kb.get_query_service().query("Maximum size", generate=False)
+                    self.assertIn("15 MB", old["hits"][0]["text"])
+                    fail_build.clear()
+                    await_state("ready")
+                    current = kb.get_query_service()
+                    self.assertNotEqual(
+                        current.settings["index_revision"],
+                        original.settings["index_revision"],
+                    )
+                    self.assertEqual(current.settings["index_spec"]["chunk_size"], 256)
+                    self.assertEqual(original.settings["index_spec"]["chunk_size"], 512)
+                finally:
+                    kb.close()

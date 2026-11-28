@@ -32,6 +32,8 @@ def digest(value) -> str:
 
 @dataclass(frozen=True)
 class ModelConfig:
+    """一个模型服务的连接配置及可持久化的身份标识。"""
+
     provider: str
     model: str
     base_url: str = field(repr=False)
@@ -70,8 +72,8 @@ def make_embedding(config):
                               embed_batch_size=8, max_retries=1, timeout=45)
 
 
-class JsonModel:
-    """两组共用相同的模型配置和结构化回答接口。"""
+class JSONChatClient:
+    """调用聊天模型并将回答解码为 JSON，供关系抽取和证据问答使用。"""
 
     def __init__(self):
         """从项目配置读取模型与凭据；客户端只保存在进程中。"""

@@ -13,7 +13,7 @@ from llama_index.core import StorageContext, load_index_from_storage
 from llama_index.core.schema import QueryBundle, TextNode
 
 from .loaders import fingerprints
-from .pipeline import read_snapshot, token_count, validate_vectors
+from .pipeline import read_index_version, validate_vectors
 
 jieba.setLogLevel(logging.ERROR)
 STOPWORDS = {"的", "了", "吗", "呢", "我", "你", "它", "请", "一下", "一个", "怎么", "如何", "可以", "是否"}
@@ -26,7 +26,9 @@ def tokenize(text):
 
 
 @dataclass
-class Hit:
+class RetrievalHit:
+    """检索命中的文本片段、得分，以及召回或重排的来源。"""
+
     node: TextNode
     score: float
     routes: dict = field(default_factory=dict)
@@ -49,17 +51,19 @@ def reciprocal_rank_fusion(rankings, top_k, k=60):
             if identity in seen:
                 continue
             seen.add(identity)
-            item = fused.setdefault(identity, Hit(hit.node, 0.0, {}))
+            item = fused.setdefault(identity, RetrievalHit(hit.node, 0.0, {}))
             item.score += 1 / (k + rank)
             item.routes[route] = {"rank": rank, "score": hit.score}
     # 同分时按稳定 ID 排序，避免依赖字典或文件系统遍历顺序。
     return sorted(fused.values(), key=lambda h: (-h.score, h.node.node_id))[:top_k]
 
 
-class Retriever:
+class HybridRetriever:
+    """在同一索引版本上执行向量召回、BM25 检索及排名融合。"""
+
     def __init__(self, index_dir, data_dir, embed_model=None, embedding_identity=None):
         """载入并核对当前索引快照，为词项检索和延迟向量查询准备状态。"""
-        self.revision, self.manifest, self.nodes = read_snapshot(index_dir)
+        self.revision, self.manifest, self.nodes = read_index_version(index_dir)
         if self.manifest['files'] != fingerprints(Path(data_dir).resolve()):
             raise ValueError("源文件已变化，索引过期；请先执行 build 更新")
         self.embedding = embed_model
@@ -86,7 +90,7 @@ class Retriever:
             self.query_vectors[question] = vector
         query = QueryBundle(query_str=question, embedding=self.query_vectors[question])
         hits = self.index.as_retriever(similarity_top_k=limit).retrieve(query)
-        return [Hit(h.node, float(h.score), {"vector": {"rank": i, "score": float(h.score)}})
+        return [RetrievalHit(h.node, float(h.score), {"vector": {"rank": i, "score": float(h.score)}})
                 for i, h in enumerate(hits, 1)]
 
     def sparse(self, question, limit):
@@ -94,7 +98,7 @@ class Retriever:
         scores = self.bm25.get_scores(tokenize(question))
         order = sorted(range(len(scores)), key=lambda i: (-scores[i], self.nodes[i].node_id))
         selected = [i for i in order if np.isfinite(scores[i]) and scores[i] > 0][:limit]
-        return [Hit(self.nodes[i], float(scores[i]), {"bm25": {"rank": rank, "score": float(scores[i])}})
+        return [RetrievalHit(self.nodes[i], float(scores[i]), {"bm25": {"rank": rank, "score": float(scores[i])}})
                 for rank, i in enumerate(selected, 1)]
 
     def retrieve(self, question, limit=20):
@@ -116,27 +120,5 @@ class Retriever:
             meta.update(matched_locator=meta['locator'], matched_text=hit.node.text,
                         locator=window['locator'], section=window['section'], unit_ids=window['unit_ids'])
             node = hit.node.model_copy(update={'text': window['text'], 'metadata': meta})
-            result.append(Hit(node, hit.score, hit.routes))
+            result.append(RetrievalHit(node, hit.score, hit.routes))
         return result
-
-
-def pack_evidence(hits, budget=4096):
-    """按排名去重并装入完整片段，返回编号证据文本和编号对应的命中列表。"""
-    if budget < 64:
-        raise ValueError("证据预算不能小于 64 tokens")
-    selected, blocks, seen, used = [], [], set(), 0
-    for hit in hits:
-        # 来源相同的重复正文只放入一次；不同来源的同文保留其独立溯源。
-        key = (hit.node.metadata['source'], hit.node.text)
-        if key in seen:
-            continue
-        m = hit.node.metadata
-        block = f"[{len(selected) + 1}] {m['source']} | {m['locator']}\n{hit.node.text}"
-        cost = token_count(block + '\n\n')
-        if used + cost > budget:
-            continue
-        used += cost
-        seen.add(key)
-        selected.append(hit)
-        blocks.append(block)
-    return '\n\n'.join(blocks), selected

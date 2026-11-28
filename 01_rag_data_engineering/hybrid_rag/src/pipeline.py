@@ -22,7 +22,7 @@ from llama_index.core.node_parser import SentenceSplitter
 from llama_index.core.schema import NodeRelationship, RelatedNodeInfo, TextNode
 
 from .config import digest
-from .loaders import PARSER_VERSION, fingerprints, load_documents
+from .loaders import PARSER_VERSION, fingerprints, DirectoryLoader
 
 TOKENIZER = tiktoken.get_encoding("cl100k_base")
 SCHEMA_VERSION = 1
@@ -99,7 +99,7 @@ def split_documents(documents, chunk_size=512, overlap=64):
 
 def parse_nodes(root, chunk_size, overlap):
     """读取源目录并切片，同时返回原始 Document 和供索引使用的 Node。"""
-    docs = load_documents(root)
+    docs = DirectoryLoader().load_data(root)
     return docs, split_documents(docs, chunk_size, overlap)
 
 
@@ -138,7 +138,7 @@ def current_revision(index_dir):
     return Path(index_dir) / "revisions" / revision
 
 
-def read_snapshot(index_dir):
+def read_index_version(index_dir):
     """校验清单、节点摘要和向量维度，返回快照目录、清单及节点。"""
     revision = current_revision(index_dir)
     meta = json.loads((revision / "manifest.json").read_text())
@@ -194,7 +194,7 @@ def build_index(data_dir, index_dir, embed_model, embedding_identity, chunk_size
         old_meta, old_nodes = {}, []
         if (index_dir / 'CURRENT').exists():
             try:
-                _, old_meta, old_nodes = read_snapshot(index_dir)
+                _, old_meta, old_nodes = read_index_version(index_dir)
             except (ValueError, OSError, KeyError):
                 if not rebuild:
                     raise

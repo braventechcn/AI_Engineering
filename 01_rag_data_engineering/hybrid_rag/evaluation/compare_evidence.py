@@ -10,7 +10,8 @@ from llama_index.core.schema import TextNode
 
 from src.config import EXPERIMENT, digest
 from src.evaluation import retrieval_metrics
-from src.retrieval import Hit, pack_evidence
+from src.retrieval import RetrievalHit
+from src.service import pack_evidence
 from src.pipeline import token_count
 
 
@@ -25,7 +26,7 @@ def summarize(path):
     for row in report['results']:
         if not gold[row['id']]:
             continue
-        evidence = [Hit(TextNode(text=h['text'], metadata=h['metadata']), h['score'])
+        evidence = [RetrievalHit(TextNode(text=h['text'], metadata=h['metadata']), h['score'])
                     for h in row['hits']]
         text, selected = pack_evidence(evidence, report['context_budget'])
         metrics = retrieval_metrics(selected, gold[row['id']])

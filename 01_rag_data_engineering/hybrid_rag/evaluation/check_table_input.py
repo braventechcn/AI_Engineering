@@ -12,7 +12,7 @@ from docx import Document
 from llama_index.core import SimpleDirectoryReader
 
 from src.config import PROJECT
-from src.loaders import load_documents
+from src.loaders import DirectoryLoader
 
 
 def check():
@@ -49,7 +49,7 @@ def check():
             cells = table.add_row().cells
             cells[0].text, cells[1].text = name, condition
         doc.save(word_dir / '示例.docx')
-        result['docx_multiline_explicit'] = [d.text for d in load_documents(word_dir)]
+        result['docx_multiline_explicit'] = [d.text for d in DirectoryLoader().load_data(word_dir)]
     return result
 
 

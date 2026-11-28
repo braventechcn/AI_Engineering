@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from .retrieval import Hit
+from .retrieval import RetrievalHit
 from .config import DATA, GRAPH, digest
 from .pipeline import write_json
 
@@ -32,7 +32,7 @@ def normalized(text):
 
 
 @dataclass(frozen=True)
-class Edge:
+class GraphEdge:
     """带有关系方向、索引片段及原句位置的边。"""
 
     source: str
@@ -147,7 +147,7 @@ def extract_batch(batch, model):
                     raise ValueError("无效关系标签")
                 m = batch[row["id"]]
                 edges.append(
-                    Edge(
+                    GraphEdge(
                         m["source"],
                         m["target"],
                         label,
@@ -200,7 +200,7 @@ class GraphRetriever:
         for node in nodes:
             self.nodes[node.metadata["source"]].append(node)
         for item in graph["edges"]:
-            e = Edge(**item)
+            e = GraphEdge(**item)
             self.adj[e.source].append((e.target, e, True))
             self.adj[e.target].append((e.source, e, False))
 
@@ -244,7 +244,7 @@ class GraphRetriever:
                 target_node=n.node_id,
                 edge=asdict(edge),
             )
-            result.append(Hit(n, priority[0], {"graph": trace}))
+            result.append(RetrievalHit(n, priority[0], {"graph": trace}))
             paths.append(trace)
             seen.add(n.node_id)
             sources.add(target)

@@ -11,7 +11,8 @@ from openai import APIError
 from .config import INDEX_DIR, REPORTS, DATA, EXPERIMENT, make_embedding, make_llm, model_config
 from .evaluation import evaluate, read_cases
 from .pipeline import build_index, inspect_documents, write_json
-from .retrieval import MODES, DashScopeReranker, Retriever, answer
+from .retrieval import MODES, DashScopeReranker, HybridRetriever
+from .service import HybridQAService
 
 
 def parser():
@@ -75,15 +76,15 @@ def main(argv=None):
                 raise ValueError('需满足 1 <= top_k <= candidate_k <= 100')
             modes = [args.mode] if args.command == 'query' else args.modes
             config = model_config(embedding=True) if any(m != 'bm25' for m in modes) else None
-            retriever = Retriever(args.index_dir, args.data_dir, make_embedding(config) if config else None,
+            retriever = HybridRetriever(args.index_dir, args.data_dir, make_embedding(config) if config else None,
                                   config.identity if config else None,
                                   DashScopeReranker() if any(m.endswith("_rerank") for m in modes) else None)
             if args.command == 'query':
-                hits = retriever.retrieve(args.question, args.mode, args.top_k, args.candidate_k)
-                result = {'question': args.question, 'mode': args.mode,
-                          'revision': retriever.manifest['revision'], 'hits': [h.record() for h in hits]}
-                if not args.retrieve_only:
-                    result['generation'] = answer(make_llm(model_config()), args.question, hits, args.context_budget)
+                service = HybridQAService(retriever)
+                outputs = service.query(args.question, mode=args.mode, top_k=args.top_k,
+                                        candidate_k=args.candidate_k, context_budget=args.context_budget,
+                                        generate=not args.retrieve_only)
+                result = {'question': args.question, 'revision': service.settings['index_revision'], **outputs}
                 if args.output:
                     save(args.output, result)
             else:

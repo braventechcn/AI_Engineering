@@ -6,8 +6,8 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 
 from llama_index.core.schema import TextNode
-from src.retrieval import Hit
-from src.graph import Edge, GraphRetriever, candidate_mentions
+from src.retrieval import RetrievalHit
+from src.graph import GraphEdge, GraphRetriever, candidate_mentions
 from src.evaluation import answer_scores, evidence_scores
 
 
@@ -47,14 +47,14 @@ class GraphTests(TestCase):
         nearby = node("nearby", "Park.md", "A park.")
         arena = node("arena", "Arena.md", "The arena is located in City.")
         other = node("other", "Arena.md", "The arena opened long ago.")
-        edge = Edge("Arena.md", "City.md", "is located in", "arena", 0, arena.text)
+        edge = GraphEdge("Arena.md", "City.md", "is located in", "arena", 0, arena.text)
         graph = GraphRetriever({"edges": [asdict(edge)]}, [city, nearby, other, arena])
         hits, paths = graph.retrieve(
-            "Which arena is located in the city?", [Hit(city, 1), Hit(nearby, 0.5)]
+            "Which arena is located in the city?", [RetrievalHit(city, 1), RetrievalHit(nearby, 0.5)]
         )
         self.assertEqual([h.node.node_id for h in hits], ["city", "nearby", "arena"])
         self.assertEqual(paths[0]["edge"]["quote"], arena.text)
-        hits, paths = graph.retrieve("Which city?", [Hit(other, 1), Hit(nearby, 0.5)])
+        hits, paths = graph.retrieve("Which city?", [RetrievalHit(other, 1), RetrievalHit(nearby, 0.5)])
         self.assertEqual(paths, [])
         self.assertEqual(len(hits), 2)
 
