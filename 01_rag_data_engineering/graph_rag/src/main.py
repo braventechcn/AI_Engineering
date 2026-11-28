@@ -3,8 +3,8 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
-from hybrid_rag.src.config import digest
-from .config import DATA, REPORT, save_json
+from .config import DATA, REPORT, digest
+from .pipeline import write_json
 from .evaluation import grade, summarize
 from .service import Experiment
 
@@ -52,7 +52,7 @@ def main():
         new_only=summarize([r for r in rows if r["group"] == "new"]),
         rows=rows,
     )
-    save_json(REPORT, report)
+    write_json(REPORT, report)
     print(json.dumps(report["summary"], indent=2))
 
 

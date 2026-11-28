@@ -11,7 +11,8 @@ from llama_index.embeddings.openai_like import OpenAILikeEmbedding
 from llama_index.llms.openai_like import OpenAILike
 
 EXPERIMENT = Path(__file__).resolve().parents[1]
-PROJECT = EXPERIMENT.parents[1]
+# 在课程仓库中使用统一的数据目录，单独复制实验时以实验目录作为根目录。
+PROJECT = EXPERIMENT.parent.parent if EXPERIMENT.parent.name == "01_rag_data_engineering" else EXPERIMENT
 DATA = PROJECT / "data" / "huawei_xiaoyi"
 INDEX_DIR = EXPERIMENT / "storage" / "knowledge_base"
 REPORTS = EXPERIMENT / "reports"

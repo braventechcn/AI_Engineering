@@ -13,6 +13,7 @@ import uuid
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 import numpy as np
 import tiktoken
@@ -113,8 +114,17 @@ def inspect_documents(data_dir, chunk_size, overlap):
 
 
 def write_json(path, value):
-    """以 UTF-8 写入可读 JSON，并拒绝非有限数值。"""
-    path.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    """先写好临时文件再原子替换目标，使读取方始终看到完整 JSON。"""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile("w", dir=path.parent, delete=False, encoding="utf-8") as output:
+        temporary = Path(output.name)
+        try:
+            json.dump(value, output, ensure_ascii=False, indent=2, allow_nan=False)
+            output.write("\n")
+            output.close()
+            os.replace(temporary, path)
+        finally:
+            temporary.unlink(missing_ok=True)
 
 
 def current_revision(index_dir):

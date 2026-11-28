@@ -40,7 +40,7 @@ STYLE = """
 
 
 def setup(title, icon):
-    """初始化页面尺寸和两个实验共用的蓝色样式。"""
+    """初始化页面尺寸和本实验的蓝色样式。"""
     st.set_page_config(page_title=title, page_icon=icon, layout="wide")
     st.html(STYLE)
 
@@ -105,7 +105,7 @@ def status(api):
 
 
 def knowledge_base(api):
-    """通过共享 REST 接口上传文档、检查更新并列出已发布的文件。"""
+    """通过本实验的 REST 接口上传文档、检查更新并列出已发布的文件。"""
     state = status(api)
     if state is None:
         return None
@@ -158,7 +158,7 @@ def _read_report(api, folder, name, version, offline):
 
 
 def saved_report(api, folder, names, select=True):
-    """优先读取服务端报告；后端不可达时，两页均支持只读本地复查。"""
+    """优先读取服务端报告；后端不可达时，可只读复查本地报告。"""
     try:
         entries = (
             httpx.get(api + "/v1/reports", timeout=3)

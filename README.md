@@ -31,7 +31,7 @@ deactivate
 | [HybridRAG](01_rag_data_engineering/hybrid_rag/README.md) | [文档问答与 Rerank](http://127.0.0.1:8517/) | [接口文档](http://127.0.0.1:8516/docs) |
 | [GraphRAG](01_rag_data_engineering/graph_rag/README.md) | [多跳问答与图路径](http://127.0.0.1:8518/) | [接口文档](http://127.0.0.1:8519/docs) |
 
-两个实验均以 `app.py` 提供 Streamlit 页面、`api.py` 提供 FastAPI 接口、`src/` 实现检索与评估。共享的知识库监听、HTTP 协议和页面组件位于 `01_rag_data_engineering/rag_shared/`。各实验 README 提供启动命令。
+两个实验均以 `app.py` 提供 Streamlit 页面、`api.py` 提供 FastAPI 接口、`src/` 实现检索与评估。每个实验都包含自己的依赖清单、知识库监听、文档读取与页面组件。可单独复制任一实验目录，按其 README 安装依赖并启动。仓库内使用根目录的 `.env` 和 `data/`；单独运行时，两者都放在该实验目录下。
 
 ## 本地文件
 

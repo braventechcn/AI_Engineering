@@ -8,7 +8,7 @@ HotpotQA 的 bridge 题经常省略中间实体。例如，问题只提到演出
 
 ## 两条检索路径
 
-1. **建立共享片段索引。** 复用 `hybrid_rag` 的 Markdown Reader、LlamaIndex 文本切分、向量索引和 BM25。两组读取同一份索引，片段上限 512 tokens，重叠 64 tokens。索引存储在本实验内。
+1. **建立共享片段索引。** 本实验在 `src/loaders.py` 读取文档，`src/pipeline.py` 完成 LlamaIndex 文本切分与建库，`src/retrieval.py` 实现向量与 BM25 融合召回。两组读取同一份索引，片段上限 512 tokens，重叠 64 tokens。索引存储在本实验内。
 2. **从文章建图。** 每个条目标题代表一个实体。先匹配正文中出现的其他条目标题或无歧义别名，再让模型根据出现位置和前一句判断是否存在有方向的关系。每条边保存两端实体、关系标签、来源片段、句子序号和原句。图以 JSON 持久化，查询时构造正向和反向邻接表。标题匹配决定了关系抽取的上限，语料中没有独立条目的概念不能作为图的中间顶点。
 3. **按同一原题检索。** 向量和 BM25 各取 20 个候选，复用原实验的倒数排名融合（RRF）得到前 20。混合组直接取前 5。图组保留前 2 个种子片段，沿有出处的边查一层邻居，至多加入 2 个不同的邻接条目，再按原混合排名补足 5 个片段。候选邻居先按问题与关系原句、谓词的共有词数排序，同分时参考原片段排名和种子排名。邻居可以来自混合前 20 以外。
 4. **在相同预算下生成答案。** 两组使用同一证据打包器、4096-token 上限和同一英文短答案提示词，均关闭 Rerank。模型只收到编号文章片段和原题，边标签用于检索，不作为额外事实传入。证据完全相同时复用同一次回答。最后再按标准答案和原句标注评分。
@@ -19,22 +19,23 @@ HotpotQA 的 bridge 题经常省略中间实体。例如，问题只提到演出
 
 ## 运行与复查
 
-在项目根目录激活虚拟环境。依赖与 `hybrid_rag/requirements.txt` 共用，模型凭据从项目根目录的 `.env` 获取。实测使用 DashScope 的 `text-embedding-v4` 与 `qwen-plus`。
+在实验目录运行以下命令（Python 3.13）。在仓库中使用项目根目录的 `.env` 和 `data/`；单独复制本实验时，在当前目录放置这两个路径。也可直接在进程环境中提供凭据。使用 DashScope 时配置 `DASHSCOPE_API_KEY` 及控制台提供的 `DASHSCOPE_BASE_URL`。固定题集使用前述本地语料和标注，实时知识库可从空目录开始上传文档。
 
 ```bash
+python3 -m venv .venv
 source .venv/bin/activate
-cd 01_rag_data_engineering
+python -m pip install -r requirements.txt
 export EMBEDDING_PROVIDER=dashscope LLM_PROVIDER=dashscope
-python -m graph_rag.src.main
+python -m src.main
 ```
 
-首次执行会建立 `storage/hybrid_index/` 和 `storage/graph.json`。后续运行复用兼容索引与关系图，重新执行问答并写入 逐题报告 `reports/comparison.json`。云端模型更新可能改变重新抽取的边或新生成的回答。
+首次执行会建立 `storage/hybrid_index/` 和 `storage/graph.json`。后续运行复用兼容索引与关系图，重新执行问答并写入逐题报告 `reports/comparison.json`。云端模型更新可能改变重新抽取的边或新生成的回答。
 
 要查看一次已完成的问答，可离线复查场馆案例。也可提交一条新问题实时查询。
 
 ```bash
-python -m graph_rag.src.main --inspect 5a8b63fa55429950cd6afcd7
-python -m graph_rag.src.main --question "What is the nickname of the city where Darling's Waterfront Pavilion is located?"
+python -m src.main --inspect 5a8b63fa55429950cd6afcd7
+python -m src.main --question "What is the nickname of the city where Darling's Waterfront Pavilion is located?"
 ```
 
 `hybrid.candidate_pool` 保存融合前 20 名及其通道分数，`ranking` 是每组送入打包器的排名，`evidence` 是实际传入生成器的有序片段。引用编号从 1 开始，按 `evidence` 的顺序解释。`graph.paths` 记录种子、候选片段、原边的方向及关系原句。关系边的 `sentence` 和标注的 `sentence_index` 均从 0 开始。
@@ -43,19 +44,19 @@ python -m graph_rag.src.main --question "What is the nickname of the city where 
 
 有评估报告时，蓝色工作台默认展示已保存的场馆问答，支持按图扩展的得失筛题、展开两组原文、查看图边及其出处，以及对照全部题与新增题的指标。“实时提问”经 HTTP 调用 FastAPI，并显示该次查询的知识库版本。[工作台](http://127.0.0.1:8518/) · [API 文档与交互调试](http://127.0.0.1:8519/docs)
 
-从项目根目录分别启动两个进程。首次使用先在虚拟环境中安装 `01_rag_data_engineering/graph_rag/requirements.txt`。
+两个终端都进入本实验目录，使用同一虚拟环境。
 
 ```bash
-# 后端，终端一
+# 终端一：后端
 source .venv/bin/activate
-cd 01_rag_data_engineering
-EMBEDDING_PROVIDER=dashscope LLM_PROVIDER=dashscope python -m uvicorn graph_rag.api:app --host 127.0.0.1 --port 8519
+EMBEDDING_PROVIDER=dashscope LLM_PROVIDER=dashscope python -m uvicorn api:app --host 127.0.0.1 --port 8519
 
-# 页面，终端二，从项目根目录运行
+# 终端二：页面
 source .venv/bin/activate
-cd 01_rag_data_engineering/graph_rag
 streamlit run app.py
 ```
+
+在本目录执行 `python -m unittest discover -s tests` 可运行离线测试。蓝色主题位于 `.streamlit/config.toml` 和 `src/ui.py`，热更新逻辑位于 `src/knowledge_base.py`。
 
 | 方法与资源 | 行为 |
 | --- | --- |

@@ -1,6 +1,5 @@
 """蓝色 GraphRAG 工作台，支持离线复查配对实验和实时双路查询。"""
 
-import sys
 import os
 from html import escape
 from pathlib import Path
@@ -8,11 +7,9 @@ from pathlib import Path
 
 import streamlit as st
 
+from src import ui
+
 ROOT = Path(__file__).resolve().parent
-# Streamlit 将 app.py 所在目录加入导入路径；共享组件位于两个实验的父目录。
-if str(ROOT.parent) not in sys.path:
-    sys.path.insert(0, str(ROOT.parent))
-from rag_shared import ui  # noqa: E402 (Streamlit script entry point)
 
 REPORT = ROOT / "reports" / "comparison.json"
 API = os.getenv("GRAPH_RAG_API_URL", "http://127.0.0.1:8519").rstrip("/")

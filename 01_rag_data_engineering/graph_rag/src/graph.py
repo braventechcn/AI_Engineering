@@ -9,9 +9,9 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from hybrid_rag.src.config import digest
-from hybrid_rag.src.retrieval import Hit
-from .config import DATA, GRAPH, save_json
+from .retrieval import Hit
+from .config import DATA, GRAPH, digest
+from .pipeline import write_json
 
 EXTRACT = """Extract directed relations using only the quoted Wikipedia excerpts.
 Each item has a source article (the subject), a target article (the object) and a sentence
@@ -186,7 +186,7 @@ def build_graph(retriever, model, corpus=DATA / "corpus", path=GRAPH):
         vertices=sorted({n.metadata["source"] for n in retriever.nodes}),
         edges=edges,
     )
-    save_json(path, graph)
+    write_json(path, graph)
     return graph
 
 

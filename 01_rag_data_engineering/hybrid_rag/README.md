@@ -14,6 +14,8 @@ hybrid_rag/
 ├── api.py                # FastAPI 入口
 ├── src/
 │   ├── config.py          # 根目录 .env、模型适配器与配置指纹
+│   ├── knowledge_base.py  # 文档 API、监听和版本切换
+│   ├── ui.py              # 蓝色页面组件与 HTTP 客户端
 │   ├── service.py         # 绑定索引版本、模型与查询
 │   ├── loaders.py         # 五种文件 Reader、表格行与来源定位
 │   ├── pipeline.py        # Document → Node、向量复用、索引版本发布
@@ -41,15 +43,15 @@ hybrid_rag/
 
 ## 安装与运行
 
-先在项目根目录执行：
+在本实验目录执行以下命令（Python 3.13）。在仓库中使用项目根目录的 `.env` 和 `data/`；单独复制本实验时，在当前目录放置这两个路径。也可在进程环境中提供凭据。使用 DashScope 时配置 `DASHSCOPE_API_KEY` 及控制台提供的 `DASHSCOPE_BASE_URL`。
 
 ```bash
+python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r 01_rag_data_engineering/hybrid_rag/requirements.txt
-cd 01_rag_data_engineering/hybrid_rag
+python -m pip install -r requirements.txt
 ```
 
-以下命令均在实验目录执行。路径默认通过代码位置解析，数据和 `.env` 不依赖当前工作目录；`python -m src.main` 的模块入口需要在本目录运行。
+以下命令均在本实验目录运行。
 
 ### 1. 检查解析与切片
 
@@ -126,15 +128,15 @@ python -m src.main query --mode hybrid \
 
 ## 页面与可选重排
 
-在项目根目录激活虚拟环境，安装 `01_rag_data_engineering/hybrid_rag/requirements.txt`。两个终端分别启动后端和页面。
+两个终端都进入本实验目录，使用同一虚拟环境。
 
 ```bash
-# 终端一，从项目根目录运行
-cd 01_rag_data_engineering
-EMBEDDING_PROVIDER=dashscope LLM_PROVIDER=dashscope python -m uvicorn hybrid_rag.api:app --host 127.0.0.1 --port 8516
+# 终端一：后端
+source .venv/bin/activate
+EMBEDDING_PROVIDER=dashscope LLM_PROVIDER=dashscope python -m uvicorn api:app --host 127.0.0.1 --port 8516
 
-# 终端二，从项目根目录运行
-cd 01_rag_data_engineering/hybrid_rag
+# 终端二：页面
+source .venv/bin/activate
 streamlit run app.py
 ```
 

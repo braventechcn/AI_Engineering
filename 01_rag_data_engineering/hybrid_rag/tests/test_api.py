@@ -1,7 +1,6 @@
 """通过 HTTP 验证 Hybrid 真实索引的热更新、切分选项与上传保护。"""
 
 from pathlib import Path
-import sys
 from tempfile import TemporaryDirectory
 from time import monotonic, sleep
 from unittest import TestCase
@@ -10,9 +9,8 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 from llama_index.core.embeddings import MockEmbedding
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from hybrid_rag.api import create_app
-from hybrid_rag.src.config import ModelConfig
+from api import create_app
+from src.config import ModelConfig
 
 
 class HybridApiTests(TestCase):
@@ -38,10 +36,10 @@ class HybridApiTests(TestCase):
             cfg = ModelConfig("dashscope", "test", "http://localhost", "test")
             with (
                 patch(
-                    "hybrid_rag.src.service.make_embedding",
+                    "src.service.make_embedding",
                     return_value=MockEmbedding(embed_dim=8),
                 ),
-                patch("hybrid_rag.src.service.model_config", return_value=cfg),
+                patch("src.service.model_config", return_value=cfg),
                 TestClient(
                     create_app(corpus, root / "storage", 0.05, reports=root / "reports")
                 ) as client,

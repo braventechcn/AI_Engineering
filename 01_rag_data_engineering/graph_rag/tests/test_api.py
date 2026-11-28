@@ -6,9 +6,9 @@ from time import monotonic, sleep
 from types import SimpleNamespace
 from unittest import TestCase
 from fastapi.testclient import TestClient
-from hybrid_rag.src.config import digest
-from hybrid_rag.src.loaders import fingerprints
-from graph_rag.api import create_app
+from src.config import digest
+from src.loaders import fingerprints
+from api import create_app
 
 
 class LocalSnapshot:

@@ -6,9 +6,9 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 
 from llama_index.core.schema import TextNode
-from hybrid_rag.src.retrieval import Hit
-from graph_rag.src.graph import Edge, GraphRetriever, candidate_mentions
-from graph_rag.src.evaluation import answer_scores, evidence_scores
+from src.retrieval import Hit
+from src.graph import Edge, GraphRetriever, candidate_mentions
+from src.evaluation import answer_scores, evidence_scores
 
 
 def node(identity, source, text):

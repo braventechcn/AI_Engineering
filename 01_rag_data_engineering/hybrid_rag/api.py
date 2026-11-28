@@ -6,11 +6,19 @@ from typing import Literal
 
 from fastapi import HTTPException
 from pydantic import BaseModel, Field, model_validator
-from rag_shared.api import Query, base_app, report_routes, run_query
-from rag_shared.reports import save_json
-from .src.config import DATA, INDEX_DIR, REPORTS
-from .src.pipeline import inspect_documents
-from .src.service import HybridSnapshot
+
+# 支持实验目录内启动，以及从父目录按 Python 包启动。
+if __package__:
+    from .src.knowledge_base import Query, base_app, report_routes, run_query
+    from .src.config import DATA, INDEX_DIR, REPORTS
+    from .src.pipeline import inspect_documents, write_json
+    from .src.service import HybridSnapshot
+else:
+    from src.knowledge_base import Query, base_app, report_routes, run_query
+    from src.config import DATA, INDEX_DIR, REPORTS
+    from src.pipeline import inspect_documents, write_json
+    from src.service import HybridSnapshot
+
 
 Mode = Literal["vector", "bm25", "hybrid", "vector_rerank", "hybrid_rerank"]
 Provider = Literal["dashscope", "openai", "glm", "deepseek"]
@@ -70,7 +78,7 @@ class BuildOptions(Chunking):
 def create_app(
     corpus=None, storage=None, interval=None, factory=HybridSnapshot, reports=REPORTS
 ):
-    """安装共享知识库资源以及 Hybrid 特有的实验接口。"""
+    """安装知识库资源以及 Hybrid 特有的实验接口。"""
     corpus = Path(corpus or os.getenv("HYBRID_RAG_CORPUS") or DATA).resolve()
     app = base_app(
         "HybridRAG Knowledge Base",
@@ -128,7 +136,7 @@ def create_app(
         except Exception as exc:
             raise HTTPException(502, "检索或模型服务未完成评估") from exc
         dest = Path(reports) / "evaluation" / "ui_evaluation.json"
-        save_json(dest, report)
+        write_json(dest, report)
         return {
             "summary": report["summary"],
             "revision": report["revision"],

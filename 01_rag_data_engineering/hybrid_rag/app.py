@@ -2,14 +2,12 @@
 
 import os
 from pathlib import Path
-import sys
 
 import streamlit as st
 
+from src import ui
+
 ROOT = Path(__file__).resolve().parent
-if str(ROOT.parent) not in sys.path:
-    sys.path.insert(0, str(ROOT.parent))
-from rag_shared import ui  # noqa: E402 (Streamlit script entry point)
 
 API = os.getenv("HYBRID_RAG_API_URL", "http://127.0.0.1:8516").rstrip("/")
 MODES = {

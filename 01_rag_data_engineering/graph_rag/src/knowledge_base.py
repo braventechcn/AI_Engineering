@@ -1,4 +1,4 @@
-"""两个实验共用的知识库生命周期、文档资源和版本化查询协议。"""
+"""知识库自动更新、文档资源与版本化查询协议。"""
 
 import os
 from contextlib import asynccontextmanager
@@ -10,11 +10,11 @@ from time import time
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field, field_validator
-from hybrid_rag.src.loaders import READERS, fingerprints
+from .loaders import READERS, fingerprints
 
 
 class Query(BaseModel):
-    """一次查询同时比较两条路径，便于使用完全相同的查询向量。"""
+    """带有非空问题校验的查询请求。"""
 
     question: str = Field(min_length=1)
 
