@@ -1,0 +1,1 @@
+-r ../hybrid_rag/requirements.txt

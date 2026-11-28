@@ -46,3 +46,15 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Local corpora, evaluation records and third-party course materials
+/data/
+/references/
+/week03代码合集/
+/01_rag_data_engineering/hybrid_rag/evaluation/questions.jsonl
+
+# Per-experiment indexes, model caches and generated reports
+/01_rag_data_engineering/*/storage/
+/01_rag_data_engineering/*/reports/
+.cache/
+.streamlit/secrets.toml

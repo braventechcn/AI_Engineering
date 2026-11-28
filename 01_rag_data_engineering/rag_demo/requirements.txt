@@ -1,0 +1,6 @@
+# 直接依赖版本；兼容性验证环境为 Python 3.13。
+llama-index-core==0.14.26
+llama-index-readers-file==0.8.0
+llama-index-llms-openai-like==0.9.0
+llama-index-embeddings-openai-like==0.5.0
+python-dotenv==1.2.4
