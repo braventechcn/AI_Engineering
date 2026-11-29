@@ -90,6 +90,9 @@ class WerewolfGame:
         builder = StateGraph(GameProgress)
         nodes = {
             "night": self._run_player_turn,
+            "seer": self._run_player_turn,
+            "witch": self._run_player_turn,
+            "hunter": self._run_player_turn,
             "dawn": self._announce_dawn,
             "speech": self._run_player_turn,
             "vote": self._run_player_turn,
@@ -118,9 +121,12 @@ class WerewolfGame:
         game_id: str | None = None,
         *,
         settings: dict | None = None,
+        special_roles: tuple[str, ...] | list[str] = (),
     ) -> dict:
         """按模式创建新牌局，保存身份、性格和第一夜的状态。"""
-        game = Moderator.create_game(mode, seed, game_id or uuid4().hex)
+        game = Moderator.create_game(
+            mode, seed, game_id or uuid4().hex, special_roles=special_roles
+        )
         if settings is not None:
             game["settings"] = settings
         self.store.save(game, create=True)
@@ -234,9 +240,16 @@ class WerewolfGame:
                     c for a in game["failed_attempts"] for c in a["calls"]
                 ],
             }
+        public_phase = game["phase"]
+        if public_phase in ("seer", "witch"):
+            public_phase = "night"
+        elif public_phase == "hunter":
+            # 猎人是否发动技能尚未公开，观众仍停留在刚才的天亮或计票公告。
+            public_phase = "dawn" if game["after_hunter"] == "speech" else "tally"
         return {
             **replay,
             "visibility": "public",
+            "phase": public_phase,
             "players": [
                 {"seat": p["seat"], "personality": p["personality"]}
                 for p in game["players"]

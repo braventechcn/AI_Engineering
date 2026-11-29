@@ -1,56 +1,57 @@
-# 多智能体狼人杀
+# 月夜狼人杀 · LangGraph
 
-一个由 LangGraph 编排的多轮社交推理游戏。每个座位有独立的身份、性格和可见历史。主持人依次收集夜间行动、公布死亡、组织发言、封存选票，再根据确定性规则结算。默认教学局可离线运行，标准局可使用 GLM 或 DeepSeek 驱动全部八个玩家。
+主持人用 `StateGraph` 推进游戏阶段，轮到某个座位时，从裁判账本生成该席的可见历史并请求行动。 两种编排实现使用相同的游戏规则、决策提示和公开回放结构。
 
-## 开局与回放
+## 启动
 
-在本目录运行，要求 Python 3.11 或更高版本。
+在本目录运行，使用 Python 3.11 或更高版本。两个终端分别启动 API 和牌桌。
 
 ```bash
 uv sync --frozen --extra ui --extra test
-.venv/bin/python -m cli play --mode teaching --provider local --game-id my-first-table
-.venv/bin/python -m uvicorn api:app --port 8540      # 终端一
-.venv/bin/python -m streamlit run app.py            # 终端二
+.venv/bin/python -m uvicorn api:app --host 127.0.0.1 --port 8540
+.venv/bin/python -m streamlit run app.py
 ```
 
-也可使用 `python3 -m venv .venv` 和 `.venv/bin/python -m pip install -e '.[ui,test]'` 安装依赖。蓝色工作台按日期和事件回放公开发言、出处和票型，提供 RAG 对照与用量统计。[公开回放](http://127.0.0.1:8541/) · [API 文档](http://127.0.0.1:8540/docs)
+在侧栏选择牌组并点击「发牌开局」，本机脚本玩家会完成一局。按天和事件浏览发言、出局和票型，点击「跳到终局」后可揭晓身份牌。[游戏页面](http://127.0.0.1:8541/) · [API 文档](http://127.0.0.1:8540/docs)
 
-五人教学局为 3 村民、2 狼人，首夜只讨论。八人标准局为 6 村民、2 狼人，首夜正常行动。全部狼人出局时村民获胜，狼人人数达到在场村民人数时狼人获胜。白天平票在并列候选中复投一次，再平票则无人出局。夜间意见持平由当夜轮值狼人决定。
-
-根目录 `.env` 中的 `DEEPSEEK_API_KEY` 或 `GLM_API_KEY` 用于真实对局；相应的 `*_BASE_URL`、`*_MODEL` 支持覆盖默认配置。发牌种子只控制身份和性格，模型发言存在采样差异。
+命令行支持脚本、GLM 和 DeepSeek。真实对局从仓库根目录 `.env` 读取 `GLM_API_KEY` 或 `DEEPSEEK_API_KEY` 及对应的 `*_MODEL`、`*_BASE_URL`。省略 `--roles` 可使用普通牌组。
 
 ```bash
-.venv/bin/python -m cli play --mode standard --provider deepseek --game-id my-match
-.venv/bin/python -m cli resume my-match
+.venv/bin/python -m cli play --mode teaching --provider local --game-id first-table
+.venv/bin/python -m cli play --mode standard --roles seer witch hunter --provider deepseek --game-id special-table
+.venv/bin/python -m cli resume special-table
 ```
 
-## 架构与信息边界
+## 牌局与桌规
 
-| 组件 | 职责 |
+五人教学局固定为两狼三民，首夜只相认和讨论。八人标准局固定为两狼六好人。每张特殊身份替换一名普通村民，三张牌可以任意组合。
+
+| 身份 | 行动 | 可见范围与结算 |
+| --- | --- | --- |
+| 🐺 狼人 | 夜间商议一个袭击目标 | 夜聊仅狼队可见，意见持平由当夜轮值狼人决定。 |
+| 🏮 村民 | 白天发言和投票 | 每人只读公开历史和自己的笔记。本轮所有选票收齐后一起公开。 |
+| 🔮 预言家 | 每夜查验一位其他存活玩家 | 只有预言家收到好人或狼人的阵营结果。 |
+| ⚗️ 女巫 | 解药与毒药各一瓶，每夜最多用一瓶，可跳过 | 持有解药时获知刀口，只能救当夜被袭击的他人。狼刀与毒药在天亮同时结算。 |
+| 🏹 猎人 | 遭狼刀或被公投出局时，可选择一名存活玩家开枪，也可弃枪 | 中毒时无法开枪，同夜刀毒重合按中毒处理。开枪公开猎人和目标，弃枪保密。 |
+
+本桌夜序为狼队、预言家、女巫、天亮。猎人有开枪权时先结算技能，再判胜。所有狼人出局则好人获胜。存活狼数达到或超过好人数则狼人获胜。白天平票复投一次，再平票无人出局。阵营查验、禁止自救、暗牌和人数判胜均按本桌约定执行。原版身份牌、药水及猎人触发条件见[发行方规则书](https://www.zygomatic-games.com/wp-content/uploads/2020/04/werewolvesofmillershollow_en_rules_compressed.pdf)。
+
+## 架构与验证
+
+| 入口 | 职责 |
 | --- | --- |
-| [WerewolfGame 与 GameStore](src/game.py) | LangGraph 路由各阶段。SQLite 在每个已接受动作之后保存局面和下一步游标，文件锁限定每局只有一个执行者。 |
-| [Moderator](src/moderator.py) | 洗牌、生成单座位视角、校验存活状态和目标、结算胜负。同轮选票在计票时一起公开。 |
-| [PlayerAgent](src/players.py) | 组合身份、性格和当前决策所需的材料。狼人可以私下商议，村民通过公开证据提问；可校验动作由 Pydantic 定义。 |
-| [EventMemory](src/memory.py) | 先按对局、座位与时刻限定信息，再融合关键词、局内词频权重、同义概念、座位和轮次。最近历史与 RAG 共用相同字符预算。 |
-| [回放与用量](src/replays.py) | 将公开事件与裁判存档分别写入；统计模型实报的 token、缓存命中、重试与耗时。 |
+| [WerewolfGame](src/game.py) | 用图节点和条件边推进夜间行动、天亮结算、发言、投票、猎人反击与胜负判定，按已接受动作写入 SQLite。 |
+| [Moderator](src/moderator.py) | 管理角色、药量和阶段游标，校验合法目标、同时结算夜间死亡并封存本轮投票。 |
+| [PlayerAgent](src/players.py) · [EventMemory](src/memory.py) | 组合身份卡、性格、局面和检索到的事件，按座位、受众与时间限制可用证据。 |
+| [回放与用量](src/replays.py) · [RAG 评估](src/evaluation.py) | 导出公开事件、裁判记录和成本指标。在冻结的第二天发言上，用同一字符预算比较最近历史与检索。 |
 
-公开发言和已揭晓选票使用 `E` 编号，狼队夜聊和个人笔记使用独立的私有编号。角色卡和狼队关系直接进入对应玩家的视角。个人猜测保留为该座位的笔记。公开引用须指向已经发生且实际进入本次提示的公开事件。重开新局会重新发牌，不继承上一局的身份和猜测。
-
-## 实验与调试
-
-命令会在仓库根目录 `data/werewolf_game/replays/<game-id>/` 生成 `public.json`、`referee.json` 和 `metrics.json`。裁判存档保存动作前视角、实际提示、简短依据、模型调用和主持人结算。用下列命令在本机查看裁判记录，按座位和行动追溯；公开 API 只提供观众数据。
+回放在仓库根目录 `data/werewolf_game/replays/<game-id>/`。公开接口只返回观众可见的材料。终局亮牌接口只返回座号和身份。完整提示、简短决策依据与私聊保存在本地裁判档案。可设置 `WEREWOLF_REFEREE_VIEW=1` 并绑定回环地址打开裁判复盘。用量面板区分请求次数、重试、token 和时延，开局传 `--rates HIT MISS OUTPUT` 可按每百万 token 的人民币单价估算费用。云服务未披露的 GPU 时间记为空。每次检索对本席可见的 N 条事件排序，开销为 O(N log N)。逐步保存完整观察的裁判档案在长局中可能按行动数的平方增长。
 
 ```bash
-WEREWOLF_REFEREE_VIEW=1 .venv/bin/python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8542
-```
-
-从同局第二天的村民视角抽取问题，对照两种记忆策略。默认将冻结场景和两组原始结果写入 `data/werewolf_game/evaluation/`。一个样例衡量特定决策点的证据使用，阵营胜率需要独立的多局实验。
-
-```bash
-.venv/bin/python -m src.evaluation --provider glm --budget 420 \
-  --replay ../data/werewolf_game/replays/my-match/referee.json \
-  --public-replay ../data/werewolf_game/replays/my-match/public.json
 .venv/bin/python -m pytest -q
+.venv/bin/python -m src.evaluation --provider glm --budget 420 \
+  --replay ../data/werewolf_game/replays/special-table/referee.json \
+  --public-replay ../data/werewolf_game/replays/special-table/public.json
 ```
 
-用量面板提供请求数、输入输出 token、平均及 P95 时延。开局可传 `--rates HIT MISS OUTPUT`，按每百万 token 的人民币单价估算费用，计入重试。云端服务没有公开单次推理的 GPU 配置；本机检索与回放使用 CPU。若评估自行部署所需显存，权重下界约为参数量乘以每参数字节数，另需给 KV cache 和运行时留空间。每次检索对可见的事件排序，排序开销随事件数 N 按 O(N log N) 增长。裁判存档保存逐次观察，长局的历史副本可增长至平方规模。
+具有相同规则的定向消息实现与逐轮对照见 [AutoGen Core 版本](../Werewolf_Game_AutoGen/README.md)。

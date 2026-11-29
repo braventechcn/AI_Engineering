@@ -12,6 +12,6 @@ AI 应用工程实践仓库，按主题组织代码与文档。当前收录检�
 
 ## 多智能体游戏
 
-[Werewolf_Game](Werewolf_Game/README.md) 实现多智能体狼人杀、可见记忆检索、完整回放与调用成本评估。
+[LangGraph 狼人杀](Werewolf_Game/README.md) 用状态图组织牌局。[AutoGen 狼人杀](Werewolf_Game_AutoGen/README.md) 用定向消息协调主持人与玩家。两版均支持可选的预言家、女巫、猎人和交互式回放牌桌。
 
 各模块的 README 提供环境配置、启动方式和使用示例。

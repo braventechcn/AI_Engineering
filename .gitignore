@@ -61,3 +61,4 @@ Thumbs.db
 
 # Persistent game state
 /Werewolf_Game/storage/
+/Werewolf_Game_AutoGen/storage/

@@ -1,33 +1,35 @@
-"""狼人杀公开赛后工作台，通过只读 API 浏览事件、实验对照和调用用量。"""
+"""狼人杀牌桌，在本机发牌并按时序回放玩家行动。"""
 
 import json
 import os
-from html import escape
 
 import httpx
 import streamlit as st
 
+from src.game_table import (
+    ACTION_LABELS,
+    PHASES,
+    ROLES,
+    game_setup,
+    render_board,
+    render_header,
+    role_guide,
+)
 from src.replays import DATA_DIR, validate_game_id
 
 API_URL = os.getenv("WEREWOLF_API_URL", "http://127.0.0.1:8540").rstrip("/")
-EVENT_LABELS = {
-    "game_opened": "开局",
-    "dawn": "天亮",
-    "speech": "发言",
-    "vote": "选票",
-    "vote_tie": "平票",
-    "exile": "公投",
-    "game_over": "终局",
-}
-WINNERS = {"wolves": "狼人", "villagers": "村民"}
 st.set_page_config(page_title="狼人杀 · 对局回放", page_icon="🌙", layout="wide")
 
 
-def request_api(path: str, *, optional: bool = False):
+def request_api(path: str, *, optional: bool = False, body: dict | None = None):
     """从配套服务取得公开数据，区分未生成样例和连接中断。"""
     try:
-        with httpx.Client(timeout=8, trust_env=False) as client:
-            response = client.get(API_URL + path)
+        with httpx.Client(timeout=30, trust_env=False) as client:
+            response = (
+                client.get(API_URL + path)
+                if body is None
+                else client.post(API_URL + path, json=body)
+            )
         if optional and response.status_code == 404:
             return None
         response.raise_for_status()
@@ -40,47 +42,55 @@ def request_api(path: str, *, optional: bool = False):
 def render_timeline(game: dict) -> None:
     """按时间点重建当时的存活座位、发言与可见引文。"""
     days = sorted({e["day"] for e in game["events"]})
+    day_key = f"day-{game['game_id']}"
+    if game["events"][-1]["kind"] == "game_over" and st.button(
+        "跳到终局", key=f"end-{game['game_id']}"
+    ):
+        last = game["events"][-1]
+        st.session_state[day_key] = last["day"]
+        st.session_state[f"step-{game['game_id']}-{last['day']}"] = last["id"]
     day = st.segmented_control(
         "回合",
         days,
         format_func=lambda n: f"第 {n} 天",
-        default=days[0],
-        key=f"day-{game['game_id']}",
+        default=None if day_key in st.session_state else days[0],
+        key=day_key,
     )
     day = day or days[0]
     events = [e for e in game["events"] if e["day"] == day]
-    selected = st.select_slider(
-        "回放进度",
-        options=[e["id"] for e in events],
-        value=events[-1]["id"],
-        key=f"step-{game['game_id']}-{day}",
-        format_func=lambda key: key,
-    )
+    selected = events[0]["id"]
+    if len(events) > 1:
+        step_key = f"step-{game['game_id']}-{day}"
+        selected = st.select_slider(
+            "回放进度",
+            options=[e["id"] for e in events],
+            value=None if step_key in st.session_state else events[0]["id"],
+            key=step_key,
+            format_func=lambda key: key,
+        )
     position = next(i for i, e in enumerate(game["events"]) if e["id"] == selected)
     prefix = game["events"][: position + 1]
     visible = {e["id"]: e for e in prefix}
-    eliminated = {
-        e["target"] for e in prefix if e["kind"] in {"dawn", "exile"} and e["target"]
-    }
-    timeline, board = st.columns([2, 1])
+    # 公开开枪的猎人身份从该事件起可见；完整亮牌必须到达终局事件后由用户主动开启。
+    roles = {e["actor"]: "hunter" for e in prefix if e["kind"] == "hunter_shot"}
+    if prefix[-1]["kind"] == "game_over":
+        st.success(prefix[-1]["text"])
+        if st.toggle("终局亮牌", key=f"reveal-{game['game_id']}"):
+            revealed = request_api(f"/v1/games/{game['game_id']}/roles")
+            roles.update(
+                {player["seat"]: player["role"] for player in revealed["players"]}
+            )
+    board, timeline = st.columns([1.3, 1], gap="medium")
     with board:
-        st.subheader("座位")
-        seats = "".join(
-            f'<div class="seat {"out" if p["seat"] in eliminated else ""}"><b>{p["seat"]:02d}</b>'
-            f"<span>{'已出局' if p['seat'] in eliminated else '存活'}</span></div>"
-            for p in game["players"]
-        )
-        st.markdown(f'<div class="seats">{seats}</div>', unsafe_allow_html=True)
-        st.caption(
-            f"当前 {len(game['players']) - len(eliminated)} 人存活 · 截至 {selected}"
-        )
+        render_board(game["players"], prefix, roles)
+        role_guide()
     with timeline:
         st.subheader("公开事件")
         for event in reversed([e for e in prefix if e["day"] == day]):
             actor = f" · {event['actor']} 号" if event.get("actor") else ""
             with st.container(border=True):
                 st.caption(
-                    f"{event['id']}  /  {EVENT_LABELS.get(event['kind'], event['kind'])}{actor}"
+                    f"{event['id']}  /  {PHASES.get(event['kind'], event['kind'])}{actor}"
                 )
                 st.text(event["text"])
                 sources = [
@@ -175,12 +185,12 @@ def render_referee(game_id: str) -> None:
         "选择裁判记录",
         list(actions),
         format_func=lambda k: f"{k} · 第 {actions[k]['day']} 天 · {actions[k]['seat']} 号 · "
-        + {"night": "夜间讨论", "vote": "投票", "speech": "发言"}[actions[k]["kind"]],
+        + ACTION_LABELS[actions[k]["kind"]],
     )
     record = actions[selected]
     move, trace, view = record["action"], record["trace"], record["view"]
     st.caption(
-        f"{view['seat']} 号 · {'狼人' if view['role'] == 'wolf' else '村民'} · {view['personality']}"
+        f"{view['seat']} 号 · {ROLES[view['role']][0]} {ROLES[view['role']][1]} · {view['personality']}"
     )
     st.subheader("当时的观察")
     included = set(trace["included_event_ids"])
@@ -197,37 +207,30 @@ def render_referee(game_id: str) -> None:
         st.json({"messages": trace["messages"], "calls": trace["calls"]})
 
 
-st.markdown(
-    """<style>
-.seats{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
-.seat{display:flex;align-items:center;justify-content:space-between;padding:.7rem 1rem;background:#e7f1fe;border:1px solid #abcaeb;border-radius:8px;color:#194d88}
-.seat b{font-size:1.4rem;font-variant-numeric:tabular-nums}.seat span{font-size:.85rem}
-.seat.out{background:#f0f2f5;border-color:#d3dbe4;color:#586778}
-.game-header{background:#164675;color:#fff;border-radius:12px;padding:1.2rem 1.7rem;margin-bottom:1rem}
-.game-header h2{color:#fff;margin:0;padding:0 0 .4rem}.game-header span{color:#dceeff}
-</style>""",
-    unsafe_allow_html=True,
-)
-st.title("狼人杀回放")
+render_header("LangGraph")
+with st.sidebar:
+    game_setup(lambda settings: request_api("/v1/games", body=settings))
 games = request_api("/v1/games")
 if not games:
-    st.info("暂无已完成对局。在项目目录运行 python -m cli play 生成第一局。")
+    st.info("请在侧栏发牌，或通过 CLI 导入一局。")
+    role_guide()
     st.stop()
 with st.sidebar:
+    st.divider()
     st.subheader("对局档案")
     index = {g["game_id"]: g for g in games}
+    requested = st.query_params.get("game")
+    if "archive_pick" not in st.session_state and requested in index:
+        st.session_state["archive_pick"] = requested
     game_id = st.selectbox(
         "选择对局",
         list(index),
+        key="archive_pick",
         format_func=lambda k: f"{'八人标准局' if index[k]['mode'] == 'standard' else '五人教学局'} · {k}",
     )
+if st.query_params.get("game") != game_id:
+    st.query_params["game"] = game_id
 game = request_api(f"/v1/games/{game_id}/replay")
-name = "八人标准局" if game["mode"] == "standard" else "五人教学局"
-st.markdown(
-    f'<div class="game-header"><h2>{name}</h2><span>{escape(game_id)} · {game["day"]} 天 · '
-    f"{WINNERS.get(game['winner'], '未知')}阵营获胜</span></div>",
-    unsafe_allow_html=True,
-)
 sections = ["事件回放", "RAG 对照", "成本与耗时"]
 if os.getenv("WEREWOLF_REFEREE_VIEW") == "1" and st.get_option("server.address") in {
     "127.0.0.1",

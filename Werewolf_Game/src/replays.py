@@ -41,8 +41,10 @@ def read_public_replay(data_dir: Path, game_id: str) -> dict:
     """只打开公开导出，并检查事件受众，防止误把裁判存档作为公开回放。"""
     path = data_dir / "replays" / validate_game_id(game_id) / "public.json"
     replay = json.loads(path.read_text(encoding="utf-8"))
-    if replay.get("visibility") != "public" or any(
-        e["audience"] is not None for e in replay["events"]
+    if (
+        replay.get("game_id") != game_id
+        or replay.get("visibility") != "public"
+        or any(e["audience"] is not None for e in replay["events"])
     ):
         raise ValueError("回放的受众与公开发布范围不一致")
     public_fields = {
@@ -68,12 +70,25 @@ def read_public_replay(data_dir: Path, game_id: str) -> dict:
         "audience",
         "evidence_ids",
     }
-    if (
-        set(replay) != public_fields
-        or any(set(p) != {"seat", "personality"} for p in replay["players"])
-        or any(set(e) != event_fields for e in replay["events"])
+    if set(replay) != public_fields or any(
+        set(p) != {"seat", "personality"} for p in replay["players"]
     ):
         raise ValueError("公开存档与观众视图格式不符")
+    seats = {p["seat"] for p in replay["players"]}
+    for event in replay["events"]:
+        if set(event) == event_fields:
+            continue
+        if event.get("kind") != "dawn" or set(event) != event_fields | {
+            "eliminated_seats"
+        }:
+            raise ValueError("公开事件存在未知字段")
+        out = event["eliminated_seats"]
+        if (
+            not isinstance(out, list)
+            or any(type(seat) is not int or seat not in seats for seat in out)
+            or len(set(out)) != len(out)
+        ):
+            raise ValueError("清晨的出局名单包含无效或重复席位")
     return replay
 
 

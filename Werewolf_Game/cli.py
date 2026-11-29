@@ -30,6 +30,13 @@ def parse_args() -> argparse.Namespace:
     )
     play.add_argument("--model", help="覆盖根目录 .env 中的模型配置")
     play.add_argument("--seed", type=int, help="固定发牌和性格分配，默认每局随机")
+    play.add_argument(
+        "--roles",
+        nargs="+",
+        choices=["seer", "witch", "hunter"],
+        default=[],
+        help="标准八人局可选身份，每种替换一名普通村民",
+    )
     play.add_argument("--no-rag", action="store_true")
     play.add_argument(
         "--rates",
@@ -59,6 +66,7 @@ async def run(args: argparse.Namespace) -> None:
             raise ValueError("模型单价必须是非负有限数")
         settings = {
             "mode": args.mode,
+            "special_roles": args.roles,
             "provider": args.provider,
             "model": args.model,
             "seed": args.seed if args.seed is not None else secrets.randbits(63),
@@ -88,6 +96,7 @@ async def run(args: argparse.Namespace) -> None:
                 seed=settings["seed"],
                 game_id=game_id,
                 settings=settings,
+                special_roles=settings["special_roles"],
             )
         print(f"对局 {game_id} · {settings['mode']} · {provider}", flush=True)
         await game.run_game(game_id)

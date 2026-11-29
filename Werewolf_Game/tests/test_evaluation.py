@@ -182,3 +182,13 @@ def test_request_audit_separates_retry_prefixes_and_unrecorded_failures():
         v.get("attempt") for v in broken["violations"] if v.get("record_id") == "F0002"
     ]
     assert 3 in failed_indices and 1 not in failed_indices and 2 not in failed_indices
+
+
+def test_direct_address_quote_still_requires_correct_speaker_and_original_words():
+    """现场发言可直接对席位说“你”，同时保留说话人和引文核验。"""
+    from src.evaluation import _quotes_speaker
+
+    words = "自己却只拿理由来定性，也没说怀疑谁"
+    assert _quotes_speaker(f"请问3号：你第一天说“{words}”", 3, words)
+    assert not _quotes_speaker(f"请问3号：5号第一天说“{words}”", 3, words)
+    assert not _quotes_speaker("请问3号：你第一天说“另一段没有出现的话”", 3, words)
