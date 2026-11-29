@@ -75,7 +75,9 @@ class GameStore:
                    json_extract(state, '$.public_turn.day'),
                    json_extract(state, '$.public_turn.phase'),
                    json_extract(state, '$.settings.created_at'),
-                   json_extract(state, '$.special_roles')
+                   json_extract(state, '$.special_roles'),
+                   coalesce(json_extract(state, '$.settings.provider'), 'local'),
+                   coalesce(json_extract(state, '$.settings.model'), 'scripted')
             FROM games
             WHERE json_extract(state, '$.public_turn.phase') <> 'finished'
             ORDER BY rowid DESC
@@ -88,10 +90,14 @@ class GameStore:
                     "day": day,
                     "phase": phase,
                     "winner": None,
+                    "provider": provider,
+                    "player_model": model,
                     "created_at": created_at,
                     "special_roles": json.loads(roles) if roles else [],
                 }
-                for game_id, mode, day, phase, created_at, roles in db.execute(query)
+                for game_id, mode, day, phase, created_at, roles, provider, model in db.execute(
+                    query
+                )
             ]
 
     @contextmanager

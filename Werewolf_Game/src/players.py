@@ -21,7 +21,7 @@ ROLE_PROMPTS = {
 ACTIONS = {
     "speech": "轮到你白天公开发言。用60到120字自然中文回应眼前局势，提出明确追问或有依据的判断。target 为 null。",
     "vote": "投票是密封的，其他人的本轮选票暂不可见。在 legal_targets 中选一个号码作为 target。text 可以为空。",
-    "night": "在狼队私聊中给出一句建议，在 legal_targets 中选一个号码作为今晚建议目标。",
+    "night": "夜间轮到你行动。在 target 填入 legal_targets 中的一个座位号，在 text 填写一句简短建议。即使队友已出局，text 仍须为非空字符串。",
     "seer": "私下查验 legal_targets 中的一人，返回其号码作为 target。可以结合已查记录选择尚未查验的人。",
     "witch": "查看 potion_options，用 potion 填 heal、poison 或 pass。用药时 target 必须属于该药允许的座位；pass 时 target 为 null。",
     "hunter": "这是出局后唯一的开枪机会。选 legal_targets 中一名存活者作为 target，或以 null 弃枪。请依据公开发言和票型做决定。",
@@ -369,6 +369,10 @@ class PlayerAgent:
                     feedback = "以下字段未通过动作格式校验：" + "、".join(
                         sorted(fields)
                     )
+                    if "text" in fields:
+                        feedback += (
+                            '。text 须用双引号包住一句简短发言，例如 "我先观察这一席"。'
+                        )
                 else:
                     feedback = str(error)
                 messages.append(

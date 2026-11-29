@@ -289,3 +289,28 @@ def test_role_facts_can_be_retrieved_after_leaving_recent_history(role, kind, qu
     assert fact.id not in [e.id for e in recent.events]
     assert fact.id in result.retrieved_event_ids
     assert foreign.id not in [e.id for e in result.events]
+
+
+def test_night_retry_explains_the_text_field_and_keeps_the_real_action():
+    """夜间模型返回非字符串建议时，要求原玩家更正并保留两次调用记录。"""
+
+    async def run():
+        requests = []
+        client = fake_client(
+            [{"text": None, "target": 3}, {"text": "建议选3号。", "target": 3}],
+            requests,
+        )
+        try:
+            view = seat_view("wolf").model_copy(update={"phase": "night"})
+            decision = await PlayerAgent(client).decide(view, "night", [3])
+            feedback = requests[1]["messages"][-1]["content"]
+            assert "text" in feedback and "双引号" in feedback
+            assert decision.action.text == "建议选3号。" and decision.action.target == 3
+            assert [call["success"] for call in decision.trace["calls"]] == [
+                False,
+                True,
+            ]
+        finally:
+            await client.aclose()
+
+    asyncio.run(run())

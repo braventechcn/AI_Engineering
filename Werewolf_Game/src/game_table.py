@@ -72,7 +72,17 @@ def open_table(game_id: str | None = None, *, view: str | None = None) -> None:
     st.rerun()
 
 
-def game_setup(create_game) -> None:
+def player_model_name(provider: str | None, model: str | None) -> str:
+    """显示本局实际选择的渠道和型号，也能标识缺少模型记录的旧局。"""
+    if provider == "local" or model == "scripted":
+        return "本地脚本"
+    channel = {"glm": "GLM", "deepseek": "DeepSeek"}.get(provider)
+    if channel and model:
+        return f"{channel} · {model}"
+    return model or channel or "型号未记录"
+
+
+def game_setup(create_game, models: list[dict]) -> None:
     """选择阵容并发牌，等主持人推进后才开始处理夜间行动。"""
     st.subheader("组建牌局")
     mode = st.radio(
@@ -94,18 +104,40 @@ def game_setup(create_game) -> None:
         )
     else:
         st.caption("2 狼人 · 3 村民 · 首夜平安")
+    catalogue = {item["provider"]: item for item in models}
+    providers = [key for key in ("glm", "deepseek", "local") if key in catalogue]
+    ready = next(key for key in providers if catalogue[key]["available"])
+    provider = st.radio(
+        "玩家模型",
+        providers,
+        index=providers.index(ready),
+        horizontal=True,
+        format_func=lambda key: player_model_name(key, catalogue[key]["model"]),
+        help="所选模型驱动本局全部座位。凭据由后端读取。",
+    )
+    available = catalogue[provider]["available"]
+    if not available:
+        st.info(
+            f"要使用该渠道，请在仓库根目录 .env 中配置 {provider.upper()}_API_KEY。"
+        )
     rag_enabled = st.toggle(
         "启用 RAG 记忆检索",
         value=True,
         help="开启时按当前问题召回本席可见的发言与票型。关闭时只读取最近历史。",
     )
-    if st.button("开始新游戏", type="primary"):
+    if st.button("开始新游戏", type="primary", disabled=not available):
         with st.spinner("正在洗牌、分配座位…"):
             game = create_game(
-                {"mode": mode, "roles": selected, "rag_enabled": rag_enabled}
+                {
+                    "mode": mode,
+                    "roles": selected,
+                    "rag_enabled": rag_enabled,
+                    "provider": provider,
+                }
             )
-        open_table(game["game_id"])
-    st.caption("你担任主持人，玩家由本地脚本驱动。牌局会停在第一夜，等你推进。")
+        if game is not None:
+            open_table(game["game_id"])
+    st.caption("发牌后停在第一夜。你推进游戏时，所选玩家才开始行动。")
 
 
 def render_game_list(games: list[dict], *, replay: bool) -> None:

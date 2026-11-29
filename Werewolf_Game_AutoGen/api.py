@@ -17,7 +17,14 @@ from src.evaluation import (
     freeze_day_two,
     public_evaluation,
 )
+from src.evidence import read_game_evidence
 from src.game import GameBusyError, WerewolfGame
+from src.model_client import (
+    ModelConfig,
+    ModelConfigurationError,
+    ModelDecisionError,
+    StructuredChatClient,
+)
 from src.players import PlayerAgent
 from src.replays import (
     DATA_DIR,
@@ -30,7 +37,7 @@ from src.replays import (
 
 
 class GameRequest(BaseModel):
-    """本地脚本局的可选阵容和发牌种子。"""
+    """开局时固定玩家渠道、阵容、记忆策略和发牌种子。"""
 
     model_config = ConfigDict(extra="forbid")
     mode: Literal["teaching", "standard"] = "teaching"
@@ -39,6 +46,7 @@ class GameRequest(BaseModel):
     )
     seed: int | None = Field(default=None, strict=True)
     rag_enabled: bool = Field(default=True, strict=True)
+    provider: Literal["local", "glm", "deepseek"] = "local"
 
 
 class AdvanceRequest(BaseModel):
@@ -74,32 +82,61 @@ def create_app(data_dir: Path = DATA_DIR, storage_dir: Path | None = None) -> Fa
         referee = live_engine().export_replay(game_id, public=False)
         write_json(archive / "referee.json", referee)
         metrics = summarize_usage(referee)
-        metrics["created_at"] = live_engine().get_game(game_id)["settings"][
-            "created_at"
-        ]
+        settings = live_engine().get_game(game_id)["settings"]
+        metrics.update(
+            created_at=settings["created_at"],
+            provider=settings.get("provider", "local"),
+            player_model=settings.get("model") or "scripted",
+            rag_enabled=settings.get("rag_enabled", True),
+        )
         write_json(archive / "metrics.json", metrics)
         write_json(archive / "public.json", public)
 
-    def with_cursor(public: dict, rag_enabled: bool) -> dict:
-        """将当前公开事件指针一起交给牌桌，用于去重和跨页面恢复。"""
+    def with_cursor(public: dict, settings: dict) -> dict:
+        """将公开事件指针和本局不可变设置交给现场页面。"""
         return {
             **public,
             "cursor": public["events"][-1]["id"],
-            "rag_enabled": rag_enabled,
+            "rag_enabled": settings.get("rag_enabled", True),
+            "provider": settings.get("provider", "local"),
+            "player_model": settings.get("model") or "scripted",
         }
+
+    @app.get("/v1/models")
+    def list_models() -> list[dict]:
+        """列出可选择的本机渠道与配置模型，无需向服务商发请求。"""
+        models = [{"provider": "local", "model": "scripted", "available": True}]
+        for provider in ("glm", "deepseek"):
+            config = ModelConfig.from_env(provider)
+            models.append(
+                {
+                    "provider": provider,
+                    "model": config.model,
+                    "available": bool(config.api_key),
+                }
+            )
+        return models
 
     @app.post("/v1/games", status_code=201)
     def start_game(request: GameRequest) -> dict:
         """发牌并保存首夜开局状态，等待主持人推进。"""
         seed = request.seed if request.seed is not None else secrets.randbits(63)
+        model = "scripted"
+        if request.provider != "local":
+            config = ModelConfig.from_env(request.provider)
+            try:
+                config.require_key()
+            except ModelConfigurationError as error:
+                raise HTTPException(503, str(error)) from None
+            model = config.model
         settings = {
             "interactive": True,
             "created_at": datetime.now(timezone.utc).isoformat(),
             "mode": request.mode,
             "seed": seed,
             "special_roles": request.roles,
-            "provider": "local",
-            "model": None,
+            "provider": request.provider,
+            "model": model,
             "rag_enabled": request.rag_enabled,
             "rates": None,
         }
@@ -121,10 +158,17 @@ def create_app(data_dir: Path = DATA_DIR, storage_dir: Path | None = None) -> Fa
             {
                 **{
                     key: game[key]
-                    for key in ("game_id", "mode", "day", "created_at", "special_roles")
+                    for key in (
+                        "game_id",
+                        "mode",
+                        "day",
+                        "created_at",
+                        "special_roles",
+                        "provider",
+                        "player_model",
+                    )
                 },
                 "saved_at": None,
-                "player_model": "scripted",
             }
             for game in live_engine().store.list_active()
         ]
@@ -135,13 +179,11 @@ def create_app(data_dir: Path = DATA_DIR, storage_dir: Path | None = None) -> Fa
         try:
             validate_game_id(game_id)
             public = live_engine().get_public_state(game_id)
-            rag_enabled = (
-                live_engine().get_game(game_id)["settings"].get("rag_enabled", True)
-            )
+            settings = live_engine().get_game(game_id)["settings"]
         except (ValueError, KeyError) as error:
             raise HTTPException(404, "找不到现场牌局") from error
         publish_finished(public)
-        return with_cursor(public, rag_enabled)
+        return with_cursor(public, settings)
 
     @app.post("/v1/games/{game_id}/advance")
     async def advance_game(game_id: str, request: AdvanceRequest) -> dict:
@@ -150,17 +192,37 @@ def create_app(data_dir: Path = DATA_DIR, storage_dir: Path | None = None) -> Fa
             validate_game_id(game_id)
         except ValueError as error:
             raise HTTPException(404, "找不到现场牌局") from error
+        client = None
         try:
             state = live_engine().get_game(game_id)
-            rag_enabled = state.get("settings", {}).get("rag_enabled", True)
-            engine = WerewolfGame(storage, PlayerAgent(rag_enabled=rag_enabled))
+            turn = state["public_turn"]
+            settings = state["settings"]
+            # 重复提交只读上一份公告，即使原渠道当前不可用也能恢复画面。
+            if turn["phase"] == "finished" or turn["cursor"] != request.cursor:
+                return game_state(game_id)
+            provider = settings.get("provider", "local")
+            if provider != "local":
+                client = StructuredChatClient.from_env(provider, settings["model"])
+            engine = WerewolfGame(
+                storage,
+                PlayerAgent(client, rag_enabled=settings.get("rag_enabled", True)),
+            )
             public = await engine.advance_public(game_id, request.cursor)
         except KeyError as error:
             raise HTTPException(404, "找不到现场牌局") from error
         except GameBusyError as error:
             raise HTTPException(409, "本局正在推进，请刷新牌桌") from error
+        except ModelConfigurationError as error:
+            raise HTTPException(503, str(error)) from None
+        except ModelDecisionError:
+            raise HTTPException(
+                502, "玩家模型本次未能返回合法动作。原局进度已保存，可用同一按钮重试。"
+            ) from None
+        finally:
+            if client is not None:
+                await client.aclose()
         publish_finished(public)
-        return with_cursor(public, rag_enabled)
+        return with_cursor(public, settings)
 
     def get_public_game(game_id: str) -> dict:
         """验证编号并取得可以展示给旁观者的事件。"""
@@ -221,12 +283,19 @@ def create_app(data_dir: Path = DATA_DIR, storage_dir: Path | None = None) -> Fa
                 metrics = json.loads(
                     (path.parent / "metrics.json").read_text(encoding="utf-8")
                 )
-                models = [
-                    key.partition("/")[2]
+                sources = [
+                    key.split("/", 1)
                     for key, count in metrics.get("provider_calls", {}).items()
                     if count and "/" in key
                 ]
-                player_model = (
+                models = [model for _, model in sources]
+                provider = metrics.get("provider") or (
+                    "local"
+                    if metrics.get("model_calls") == 0
+                    else " / ".join(dict.fromkeys(source for source, _ in sources))
+                    or None
+                )
+                player_model = metrics.get("player_model") or (
                     "scripted"
                     if metrics.get("model_calls") == 0
                     else " / ".join(models) or None
@@ -238,11 +307,13 @@ def create_app(data_dir: Path = DATA_DIR, storage_dir: Path | None = None) -> Fa
             except (OSError, ValueError, TypeError, AttributeError):
                 created_at = None
                 player_model = None
+                provider = None
             games.append(
                 {
                     **{key: game[key] for key in ("game_id", "mode", "day", "winner")},
                     "special_roles": special_roles,
                     "player_model": player_model,
+                    "provider": provider,
                     "created_at": created_at,
                     "saved_at": datetime.fromtimestamp(
                         path.stat().st_mtime, timezone.utc
@@ -303,7 +374,7 @@ def create_app(data_dir: Path = DATA_DIR, storage_dir: Path | None = None) -> Fa
             raise HTTPException(404, "暂无用量记录")
         return json.loads(path.read_text(encoding="utf-8"))
 
-    def finished_for_evaluation(game_id: str) -> dict:
+    def finished_game(game_id: str) -> dict:
         """仅使用有公开终局的对局，对进行中的牌桌返回可解释的冲突状态。"""
         game = archived_or_live(game_id)
         if (
@@ -311,13 +382,22 @@ def create_app(data_dir: Path = DATA_DIR, storage_dir: Path | None = None) -> Fa
             or not game["events"]
             or game["events"][-1]["kind"] != "game_over"
         ):
-            raise HTTPException(409, "请在本局结束后生成 RAG 对照")
+            raise HTTPException(409, "本局尚未结束，赛后记录将在公开终局后开放")
         return game
+
+    @app.get("/v1/games/{game_id}/evidence")
+    def get_evidence(game_id: str) -> dict:
+        """仅在终局后展示本场已接受行动实际使用的公开发言证据。"""
+        public = finished_game(game_id)
+        try:
+            return read_game_evidence(data_dir, public)
+        except (OSError, ValueError, KeyError, TypeError):
+            raise HTTPException(404, "找不到本局可核验的行动证据") from None
 
     @app.get("/v1/games/{game_id}/evaluation")
     def get_evaluation(game_id: str) -> dict:
         """读取当前牌局的既有评估，不触发新的发言。"""
-        result = cached_evaluation(data_dir, finished_for_evaluation(game_id))
+        result = cached_evaluation(data_dir, finished_game(game_id))
         if result is None:
             raise HTTPException(404, "本局暂未进行 RAG 对照")
         return result
@@ -325,7 +405,7 @@ def create_app(data_dir: Path = DATA_DIR, storage_dir: Path | None = None) -> Fa
     @app.post("/v1/games/{game_id}/evaluation")
     async def evaluate_game(game_id: str) -> dict:
         """从本局的第二天真实视图生成同预算的本地对照，按局缓存结果。"""
-        public = finished_for_evaluation(game_id)
+        public = finished_game(game_id)
         existing = cached_evaluation(data_dir, public)
         if existing is not None:
             return existing

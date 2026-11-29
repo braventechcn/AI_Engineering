@@ -244,6 +244,7 @@ def test_legacy_archives_use_public_lineup_and_saved_time(client, tmp_path):
             "created_at",
             "saved_at",
             "player_model",
+            "provider",
         }
         for g in games
     )

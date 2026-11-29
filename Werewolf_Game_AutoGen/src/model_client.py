@@ -3,13 +3,62 @@
 import json
 import os
 import re
+from dataclasses import dataclass, field
 from pathlib import Path
 from time import perf_counter
 
-from dotenv import load_dotenv
+from dotenv import dotenv_values
 from openai import AsyncOpenAI
 
 from .schemas import PlayerAction
+
+_PROVIDERS = {
+    "glm": ("https://open.bigmodel.cn/api/paas/v4/", "glm-4.6"),
+    "deepseek": ("https://api.deepseek.com", "deepseek-flash"),
+}
+ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
+
+
+class ModelConfigurationError(ValueError):
+    """公开给牌桌的配置错误，消息仅包含提供方和配置项名称。"""
+
+
+@dataclass(frozen=True)
+class ModelConfig:
+    """读取一个提供方的连接配置。凭据只留在当前服务进程。"""
+
+    provider: str
+    model: str
+    base_url: str
+    api_key: str = field(repr=False)
+
+    @classmethod
+    def from_env(cls, provider: str) -> "ModelConfig":
+        """环境变量优先；读取最新根目录 .env，使更换密钥后可以继续原局。"""
+        if provider not in _PROVIDERS:
+            raise ModelConfigurationError("可选择的模型渠道为 glm、deepseek")
+        base, model = _PROVIDERS[provider]
+        values = dotenv_values(ENV_FILE)
+        prefix = provider.upper()
+
+        def setting(suffix: str) -> str:
+            """按提供方读取所需的单个配置项。"""
+            key = f"{prefix}_{suffix}"
+            return (os.environ.get(key, values.get(key)) or "").strip()
+
+        return cls(
+            provider,
+            setting("MODEL") or model,
+            setting("BASE_URL") or base,
+            setting("API_KEY"),
+        )
+
+    def require_key(self) -> None:
+        """缺少凭据时停止开局或续跑，保留原本选择的渠道。"""
+        if not self.api_key:
+            raise ModelConfigurationError(
+                f"请在项目根目录 .env 中配置 {self.provider.upper()}_API_KEY"
+            )
 
 
 def _parse_action(content: str, call: dict) -> PlayerAction:
@@ -63,25 +112,20 @@ class StructuredChatClient:
         cls, provider: str = "glm", model: str | None = None
     ) -> "StructuredChatClient":
         """读取仓库根目录配置，环境变量优先；不将凭据传入玩家提示词。"""
-        load_dotenv(Path(__file__).resolve().parents[2] / ".env", override=False)
-        configs = {
-            "glm": ("https://open.bigmodel.cn/api/paas/v4/", "glm-4.6"),
-            "deepseek": ("https://api.deepseek.com", "deepseek-flash"),
-        }
-        if provider not in configs:
-            raise ValueError("可选择的模型渠道为 glm、deepseek")
-        base, default_model = configs[provider]
-        prefix = provider.upper()
-        api_key = os.getenv(f"{prefix}_API_KEY")
-        if not api_key:
-            raise ValueError(f"缺少 {prefix}_API_KEY，请在根目录 .env 中配置")
-        selected = model or os.getenv(f"{prefix}_MODEL") or default_model
-        client = AsyncOpenAI(
-            api_key=api_key,
-            base_url=os.getenv(f"{prefix}_BASE_URL") or base,
-            timeout=55,
-            max_retries=0,
-        )
+        config = ModelConfig.from_env(provider)
+        config.require_key()
+        selected = model or config.model
+        try:
+            client = AsyncOpenAI(
+                api_key=config.api_key,
+                base_url=config.base_url,
+                timeout=55,
+                max_retries=0,
+            )
+        except ValueError:
+            raise ModelConfigurationError(
+                f"请检查 {provider.upper()}_BASE_URL 配置"
+            ) from None
         return cls(client, provider, selected)
 
     async def generate_action(

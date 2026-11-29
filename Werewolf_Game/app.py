@@ -2,6 +2,7 @@
 
 import json
 import os
+from collections import Counter
 
 import httpx
 import streamlit as st
@@ -12,6 +13,7 @@ from src.game_table import (
     ROLES,
     game_setup,
     open_table,
+    player_model_name,
     render_board,
     render_game_list,
     render_header,
@@ -26,7 +28,9 @@ st.set_page_config(page_title="狼人杀 · 游戏大厅", page_icon="🌙", lay
 def request_api(path: str, *, optional: bool = False, body: dict | None = None):
     """从配套服务取得公开数据，区分未生成样例和连接中断。"""
     try:
-        with httpx.Client(timeout=30, trust_env=False) as client:
+        # 一次揭票须等所有存活玩家完成。各模型请求的超时由后端独立控制。
+        timeout = httpx.Timeout(30.0, read=None) if path.endswith("/advance") else 30.0
+        with httpx.Client(timeout=timeout, trust_env=False) as client:
             response = (
                 client.get(API_URL + path)
                 if body is None
@@ -36,6 +40,9 @@ def request_api(path: str, *, optional: bool = False, body: dict | None = None):
             return None
         if response.status_code == 409 and path.endswith("/advance"):
             st.toast("另一张牌桌正在推进，已刷新公开进度。")
+            st.rerun()
+        if body is not None and response.status_code in (502, 503):
+            st.error(response.json()["detail"])
             return None
         if path.endswith("/evaluation") and response.status_code in (409, 422):
             st.info(response.json()["detail"])
@@ -124,9 +131,11 @@ def render_live_game(game: dict) -> None:
     title = "本局已结束" if finished else "现场牌桌"
     st.subheader(title)
     if finished:
-        replay, evaluation = st.columns(2)
+        replay, evidence, evaluation = st.columns(3)
         if replay.button("回看整局"):
             open_table(game_id, view="replay")
+        if evidence.button("查看本局发言证据", type="primary"):
+            open_table(game_id, view="evidence")
         if evaluation.button("查看本局 RAG 对照"):
             open_table(game_id, view="rag")
     else:
@@ -140,12 +149,14 @@ def render_live_game(game: dict) -> None:
             label = "收齐复投并揭晓"
         if st.button(label, type="primary", key=f"advance-{game_id}-{game['cursor']}"):
             with st.spinner("主持人正在处理本次行动…"):
-                request_api(
+                advanced = request_api(
                     f"/v1/games/{game_id}/advance", body={"cursor": game["cursor"]}
                 )
-            st.rerun()
+            if advanced is not None:
+                st.rerun()
     st.caption(
-        "本局记忆方式　"
+        player_model_name(game.get("provider"), game.get("player_model"))
+        + "　·　"
         + (
             "开启 RAG · 按当前问题检索本席可见历史"
             if game.get("rag_enabled", True)
@@ -154,6 +165,98 @@ def render_live_game(game: dict) -> None:
     )
     stage = "终局" if finished else f"第 {game['day']} 天　/　{phase_label}"
     render_public_table(game, game["events"], game["events"][-1]["day"], stage=stage)
+
+
+def render_game_evidence(game_id: str) -> None:
+    """按已接受的发言和已揭晓的选票显示本局真实记忆记录。"""
+    report = request_api(f"/v1/games/{game_id}/evidence", optional=True)
+    if report is None:
+        st.info("这盘回放缺少可核验的行动记录。")
+        return
+    actions = report["actions"]
+    if not actions:
+        st.info("本局没有可核验的公开发言或投票记录。")
+        return
+    st.subheader("本局发言证据")
+    with st.expander("全局公开发言使用情况"):
+        st.caption(
+            "次数按有记录的白天发言与已揭晓选票统计。每个行动对一条发言最多计一次。"
+        )
+        columns = {"retrieved_ids": "召回", "included_ids": "读入", "cited_ids": "引用"}
+        counts = {
+            name: Counter(key for action in actions for key in action[field] or [])
+            for field, name in columns.items()
+        }
+        rows = []
+        for key, speech in report["speeches"].items():
+            rows.append(
+                {
+                    "编号": key,
+                    "游戏日": speech["day"],
+                    "座位": speech["seat"],
+                    **{name: count[key] for name, count in counts.items()},
+                    "公开发言": speech["text"],
+                }
+            )
+        if rows:
+            st.dataframe(rows, hide_index=True, width="stretch")
+        if any(action[field] is None for action in actions for field in columns):
+            st.caption("部分旧行动缺少记录，表中统计仅覆盖可核实的部分。")
+    kind = st.radio(
+        "行动类型",
+        ["speech", "vote"],
+        horizontal=True,
+        format_func=lambda k: "白天发言" if k == "speech" else "已揭晓投票",
+    )
+    turns = {a["event_id"]: a for a in actions if a["kind"] == kind}
+    if not turns:
+        st.info("本局没有这类行动。")
+        return
+    ids = list(turns)
+    first_citation = next(
+        (n for n, key in enumerate(ids) if turns[key]["cited_ids"]), 0
+    )
+    selected = st.selectbox(
+        "选择行动",
+        ids,
+        index=first_citation,
+        key=f"evidence-{game_id}-{kind}",
+        format_func=lambda k: f"第 {turns[k]['day']} 天 · {turns[k]['seat']} 号 · {turns[k]['event_id']}",
+    )
+    turn = turns[selected]
+    rag = {True: "RAG 开启", False: "RAG 关闭", None: "RAG 状态未记录"}[
+        turn["rag_enabled"]
+    ]
+    input_source = {
+        "model_request": "成功的模型请求",
+        "local_context": "本地决策上下文",
+    }.get(turn["input_source"], "输入记录不完整")
+    st.caption(
+        f"{player_model_name(turn['provider'], turn['model'])}　·　{rag}　·　{input_source}"
+    )
+    st.text(turn["text"])
+    stages = (
+        ("检索召回", turn["retrieved_ids"]),
+        ("进入输入", turn["included_ids"]),
+        ("最终引用", turn["cited_ids"]),
+    )
+    for col, (label, keys) in zip(st.columns(3), stages, strict=True):
+        col.metric(label + "的发言", len(keys) if keys is not None else "未记录")
+    st.caption("下方列出本次行动涉及的公开发言原文。同一条发言可同时出现在多个环节。")
+    sources = {key for _, keys in stages for key in keys or []}
+    if not sources:
+        st.info("现有记录中，这次行动没有可展示的历史公开发言。")
+    for key, speech in report["speeches"].items():
+        if key not in sources:
+            continue
+        marks = " · ".join(
+            label for label, keys in stages if keys is not None and key in keys
+        )
+        with st.container(border=True):
+            st.caption(
+                f"{key}　·　第 {speech['day']} 天　·　{speech['seat']} 号　｜　{marks}"
+            )
+            st.text(speech["text"])
 
 
 def render_evaluation(game_id: str) -> None:
@@ -294,7 +397,10 @@ if not game_id:
     elif section == "继续对局":
         render_game_list(request_api("/v1/games/live"), replay=False)
     else:
-        game_setup(lambda settings: request_api("/v1/games", body=settings))
+        game_setup(
+            lambda settings: request_api("/v1/games", body=settings),
+            request_api("/v1/models"),
+        )
         role_guide()
     st.stop()
 
@@ -311,7 +417,7 @@ except ValueError:
     st.error("对局链接无效。请返回游戏大厅选择牌局。")
     st.stop()
 
-if st.query_params.get("view") not in ("replay", "rag"):
+if st.query_params.get("view") not in ("replay", "rag", "evidence"):
     live = request_api(f"/v1/games/{game_id}/state", optional=True)
     if live is not None:
         render_live_game(live)
@@ -321,7 +427,7 @@ if game is None:
     st.info("找不到这份回放。可以在游戏大厅继续尚未结束的对局。")
     st.stop()
 st.subheader("历史回放")
-sections = ["事件回放", "RAG 对照", "成本与耗时"]
+sections = ["事件回放", "本局发言证据", "RAG 对照", "成本与耗时"]
 if os.getenv("WEREWOLF_REFEREE_VIEW") == "1" and st.get_option("server.address") in {
     "127.0.0.1",
     "localhost",
@@ -331,10 +437,14 @@ if os.getenv("WEREWOLF_REFEREE_VIEW") == "1" and st.get_option("server.address")
 section = st.segmented_control(
     "工作台",
     sections,
-    default="RAG 对照" if st.query_params.get("view") == "rag" else "事件回放",
+    default={"rag": "RAG 对照", "evidence": "本局发言证据"}.get(
+        st.query_params.get("view"), "事件回放"
+    ),
     key=f"archive_panel_{game_id}",
 )
-if section == "RAG 对照":
+if section == "本局发言证据":
+    render_game_evidence(game_id)
+elif section == "RAG 对照":
     render_evaluation(game_id)
 elif section == "成本与耗时":
     render_cost(game_id)
