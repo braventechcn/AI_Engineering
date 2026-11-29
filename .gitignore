@@ -58,3 +58,6 @@ Thumbs.db
 /01_rag_data_engineering/*/reports/
 .cache/
 .streamlit/secrets.toml
+
+# Persistent game state
+/Werewolf_Game/storage/
