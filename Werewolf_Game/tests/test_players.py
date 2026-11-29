@@ -7,7 +7,7 @@ import httpx
 import pytest
 from openai import AsyncOpenAI
 
-from src.memory import EventMemory
+from src.memory import EventMemory, render_event
 from src.model_client import ModelDecisionError, StructuredChatClient
 from src.players import PlayerAgent
 from src.schemas import GameEvent, PlayerView
@@ -249,3 +249,43 @@ def test_invalid_json_outside_canonical_id_array_requires_regeneration(raw):
             await client.aclose()
 
     asyncio.run(run())
+
+
+@pytest.mark.parametrize(
+    "role,kind,query",
+    [
+        ("seer", "seer_result", "历次查验与公开票型"),
+        ("witch", "witch_action", "以前使用过什么药"),
+        ("witch", "witch_status", "过去的药箱记录"),
+        ("villager", "hunter_shot", "猎人上次开枪带走谁"),
+    ],
+)
+def test_role_facts_can_be_retrieved_after_leaving_recent_history(role, kind, query):
+    """早期神职事实能按问题召回，其他座位的私有记录始终不进入检索。"""
+    seat = 2
+    fact = event(
+        1,
+        kind,
+        "猎人开枪" if kind == "hunter_shot" else "本席技能结算。",
+        seat,
+        audience=None if kind == "hunter_shot" else [seat],
+    )
+    foreign = event(2, "seer_result", "其他座位的秘密查验。", 1, audience=[1])
+    later = [
+        event(i, "speech", "我先听其他人说明自己的想法，再补充我的观点。", 3)
+        for i in range(3, 20)
+    ]
+    view = seat_view().model_copy(
+        update={
+            "role": role,
+            "seat": seat,
+            "phase": role if role in ("witch", "seer") else "speech",
+            "events": [fact, foreign, *later],
+        }
+    )
+    budget = len(render_event(later[-1])) * 2 + 1
+    recent = EventMemory.select(view, query, rag_enabled=False, budget=budget)
+    result = EventMemory.select(view, query, rag_enabled=True, budget=budget)
+    assert fact.id not in [e.id for e in recent.events]
+    assert fact.id in result.retrieved_event_ids
+    assert foreign.id not in [e.id for e in result.events]

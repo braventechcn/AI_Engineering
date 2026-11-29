@@ -114,6 +114,24 @@ class Moderator:
         game["events"].append(event.model_dump())
 
     @staticmethod
+    def publish_turn(game: dict) -> None:
+        """将完整的公开节点与玩家行动一同提交，夜间私聊和未揭晓选票不影响游标。"""
+        if "public_turn" not in game or game["phase"] == "hunter":
+            return
+        # 若猎人尚可反击，维持上一次公告；开枪或弃枪后再一起公开并判胜。
+        cursor = next(
+            e["id"] for e in reversed(game["events"]) if e["audience"] is None
+        )
+        if cursor != game["public_turn"].get("cursor"):
+            game["public_turn"] = {
+                "cursor": cursor,
+                "day": game["day"],
+                "phase": game["phase"],
+                "alive": list(game["alive"]),
+                "winner": game["winner"],
+            }
+
+    @staticmethod
     def living_wolves(game: dict) -> list[int]:
         """从裁判身份表中选出当前能参与狼队行动的座位。"""
         return [

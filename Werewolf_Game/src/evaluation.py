@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .model_client import StructuredChatClient
 from .players import PlayerAgent
-from .replays import write_json
+from .replays import validate_game_id, write_json
 from .schemas import GameEvent, PlayerView
 
 DEFAULT_OUTPUT = (
@@ -416,6 +416,85 @@ async def compare_memory(
     }
 
 
+def public_evaluation(game: dict, scene: dict, result: dict) -> dict:
+    """发布同一局的可验证证据、两组发言及用量，只保留可公开的事件编号。"""
+    public_events = {event["id"]: event for event in game["events"]}
+    labels = scene["labels"]
+    evidence = [
+        public_events[labels[key]] for key in ("speech_event_id", "vote_event_id")
+    ]
+    return {
+        "day": result["day"],
+        "seat": result["seat"],
+        "question": scene["question"],
+        "model": result["model"],
+        "provider": result["provider"],
+        "memory_budget": result["memory_budget_chars_per_arm"],
+        "evidence": evidence,
+        "arms": {
+            name: {
+                "text": arm["action"]["text"],
+                "included_public_ids": [
+                    key
+                    for key in arm["trace"]["included_event_ids"]
+                    if key in public_events
+                ],
+                "retrieved_public_ids": [
+                    key
+                    for key in arm["trace"]["retrieved_event_ids"]
+                    if key in public_events
+                ],
+                "citations": [
+                    e for e in arm["action"]["evidence_ids"] if e in public_events
+                ],
+                "metrics": {
+                    key: arm["metrics"][key]
+                    for key in (
+                        "gold_events_in_context",
+                        "both_events_cited",
+                        "supported_answer",
+                    )
+                },
+                "memory_chars": arm["trace"]["memory_chars"],
+            }
+            for name in ("recent_only", "rag")
+            for arm in (result["arms"][name],)
+        },
+    }
+
+
+def cached_evaluation(data_dir: Path, game: dict) -> dict | None:
+    """读取本局报告和兼容的旧全局报告，若有真实模型样例优先返回。"""
+    local = None
+    game_id = game["game_id"]
+    base = data_dir / "evaluation"
+    for directory in (base / game_id, base):
+        try:
+            scene = json.loads(
+                (directory / "day2_scene.json").read_text(encoding="utf-8")
+            )
+            result = json.loads(
+                (directory / "rag_comparison.json").read_text(encoding="utf-8")
+            )
+            if (
+                result["game_id"] != game_id
+                or scene["view"]["game_id"] != game_id
+                or scene["provenance"].get("kind") != "replay"
+                or scene["provenance"] != result["provenance"]
+                or scene["view"]["seat"] != result["seat"]
+                or scene["view"]["day"] != result["day"]
+            ):
+                continue
+            report = public_evaluation(game, scene, result)
+            if report["provider"] != "local":
+                return report
+            if local is None:
+                local = report
+        except (FileNotFoundError, ValueError, KeyError, TypeError):
+            continue
+    return local
+
+
 async def run_evaluation(args: argparse.Namespace) -> dict:
     """从实际回放或明确标记的教学样例生成冻结场景和对照结果。"""
     audit = None
@@ -430,7 +509,10 @@ async def run_evaluation(args: argparse.Namespace) -> dict:
         )
         scene = freeze_day_two(full)
         audit = audit_information_boundaries(full, public)
-    write_json(args.output_dir / "day2_scene.json", scene)
+    # 显式目录用于自定义实验，默认以对局编号隔离生成结果。
+    directory = args.output_dir or DEFAULT_OUTPUT / (
+        "fixtures" if args.fixture else validate_game_id(scene["view"]["game_id"])
+    )
     client = (
         StructuredChatClient.from_env(provider=args.provider, model=args.model)
         if args.provider != "local"
@@ -443,7 +525,8 @@ async def run_evaluation(args: argparse.Namespace) -> dict:
             await client.aclose()
     if audit is not None:
         report["privacy_audit"] = audit
-    write_json(args.output_dir / "rag_comparison.json", report)
+    write_json(directory / "day2_scene.json", scene)
+    write_json(directory / "rag_comparison.json", report)
     return report
 
 
@@ -456,7 +539,7 @@ def main() -> None:
     parser.add_argument(
         "--public-replay", type=Path, help="同一局的公开回放，供信息隔离审计"
     )
-    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--output-dir", type=Path, help="覆盖按对局编号划分的评估目录")
     parser.add_argument(
         "--provider", choices=["local", "glm", "deepseek"], default="local"
     )

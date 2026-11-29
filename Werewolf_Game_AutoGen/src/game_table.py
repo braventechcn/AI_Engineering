@@ -1,6 +1,7 @@
 """狼人杀牌桌界面。座位只使用截至所选事件已经公开的身份。"""
 
 import base64
+from datetime import datetime
 from html import escape
 from pathlib import Path
 
@@ -58,8 +59,21 @@ def render_header(framework: str) -> None:
     )
 
 
+def open_table(game_id: str | None = None, *, view: str | None = None) -> None:
+    """让当前牌局可通过浏览器地址恢复；无编号时回到新游戏大厅。"""
+    if game_id is None:
+        st.query_params.clear()
+        st.session_state["lobby_section"] = "新游戏"
+    else:
+        params = {"game": game_id}
+        if view:
+            params["view"] = view
+        st.query_params.from_dict(params)
+    st.rerun()
+
+
 def game_setup(create_game) -> None:
-    """选择人数和可选身份，再由本机脚本玩家打完一局并打开回放。"""
+    """选择阵容并发牌，等主持人推进后才开始处理夜间行动。"""
     st.subheader("组建牌局")
     mode = st.radio(
         "玩法",
@@ -80,17 +94,56 @@ def game_setup(create_game) -> None:
         )
     else:
         st.caption("2 狼人 · 3 村民 · 首夜平安")
-    if st.button(
-        "发牌开局",
-        type="primary",
-        width="stretch",
-        help="由本地脚本玩家自动运行完整对局",
-    ):
-        with st.spinner("主持人正在运行牌局…"):
-            result = create_game({"mode": mode, "roles": selected})
-        if result:
-            st.session_state["archive_pick"] = result["game_id"]
-            st.rerun()
+    rag_enabled = st.toggle(
+        "启用 RAG 记忆检索",
+        value=True,
+        help="开启时按当前问题召回本席可见的发言与票型。关闭时只读取最近历史。",
+    )
+    if st.button("开始新游戏", type="primary"):
+        with st.spinner("正在洗牌、分配座位…"):
+            game = create_game(
+                {"mode": mode, "roles": selected, "rag_enabled": rag_enabled}
+            )
+        open_table(game["game_id"])
+    st.caption("你担任主持人，玩家由本地脚本驱动。牌局会停在第一夜，等你推进。")
+
+
+def render_game_list(games: list[dict], *, replay: bool) -> None:
+    """按阵容、玩家模型和时间列出牌局，编号仅用于打开对应记录。"""
+    if not games:
+        st.info("暂无历史回放。" if replay else "暂无进行中的对局。")
+        return
+    for game in games:
+        eight = game["mode"] == "standard"
+        roster = "、".join(ROLES[role][1] for role in game["special_roles"])
+        title = f"八人局 · {roster or '两狼六民'}" if eight else "五人教学局 · 两狼三民"
+        timestamp = game.get("saved_at" if replay else "created_at")
+        subtitle = []
+        model = game.get("player_model")
+        if model:
+            subtitle.append("本地脚本" if model == "scripted" else model)
+        if timestamp:
+            moment = datetime.fromisoformat(
+                timestamp.replace("Z", "+00:00")
+            ).astimezone()
+            subtitle.append(
+                moment.strftime("%Y-%m-%d %H:%M:%S") + (" 归档" if replay else " 开局")
+            )
+        subtitle.append(f"第 {game['day']} 天")
+        if replay:
+            subtitle.append(
+                {"villagers": "好人获胜", "wolves": "狼人获胜"}.get(
+                    game.get("winner"), "阶段回放"
+                )
+            )
+        with st.container(border=True):
+            info, action = st.columns([3, 1], vertical_alignment="center")
+            info.markdown(f"**{title}**")
+            info.caption("　·　".join(subtitle))
+            if action.button(
+                "打开回放" if replay else "回到牌桌", key=f"open-{game['game_id']}"
+            ):
+                open_table(game["game_id"], view="replay" if replay else None)
 
 
 def role_guide() -> None:
@@ -115,12 +168,17 @@ def eliminated_seats(events: list[dict]) -> set[int]:
 
 
 def render_board(
-    players: list[dict], events: list[dict], roles: dict[int, str]
+    players: list[dict],
+    events: list[dict],
+    roles: dict[int, str],
+    *,
+    stage: str | None = None,
 ) -> None:
     """显示各席存活状态；未公开的身份统一绘制为牌背。"""
     event = events[-1]
     out = eliminated_seats(events)
     active = event.get("actor")
+    heading = stage or f"第 {event['day']} 天　/　{PHASES.get(event['kind'], '行动')}"
     cards = []
     for player in players:
         seat = player["seat"]
@@ -141,7 +199,7 @@ def render_board(
         )
     st.markdown(
         '<section class="village-table"><div class="board-toolbar"><span>◈　议事牌桌</span>'
-        f"<span>第 {event['day']} 天　/　{PHASES.get(event['kind'], '行动')}　·　{len(players) - len(out)} 人在场</span></div>"
+        f"<span>{escape(heading)}　·　{len(players) - len(out)} 人在场</span></div>"
         f'<div class="card-grid">{"".join(cards)}</div></section>',
         unsafe_allow_html=True,
     )

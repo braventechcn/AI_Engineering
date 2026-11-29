@@ -157,7 +157,19 @@ class EventMemory:
             candidates = [
                 e
                 for e in visible
-                if e.kind in {"speech", "vote", "note", "wolf_chat", "exile", "dawn"}
+                if e.kind
+                in {
+                    "speech",
+                    "vote",
+                    "note",
+                    "wolf_chat",
+                    "exile",
+                    "dawn",
+                    "seer_result",
+                    "witch_status",
+                    "witch_action",
+                    "hunter_shot",
+                }
             ]
             features = {e.id: _terms(render_event(e)) for e in candidates}
             frequency = Counter(term for tokens in features.values() for term in tokens)
@@ -179,7 +191,16 @@ class EventMemory:
                 day_match = 3.0 if e.day == old_day else 0.0
                 return lexical + 2.5 * semantic + owner + related + day_match
 
-            ranked = sorted(reversed(candidates), key=score, reverse=True)
+            # 神职当夜行动首先需要已获准读取的查验、库存与用药事实。
+            skill_history = {
+                "seer": {"seer_result"},
+                "witch": {"witch_status", "witch_action"},
+            }.get(view.phase, set())
+            ranked = sorted(
+                reversed(candidates),
+                key=lambda e: (e.kind in skill_history, score(e)),
+                reverse=True,
+            )
             # 同时询问立场与票型时，为两类事实各保留一个匹配的事件。
             preferred = []
             if (

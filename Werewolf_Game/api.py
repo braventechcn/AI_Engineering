@@ -2,13 +2,22 @@
 
 import json
 import secrets
+from datetime import datetime, timezone
+from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
+from filelock import FileLock, Timeout
 from pydantic import BaseModel, ConfigDict, Field
 
-from src.game import WerewolfGame
+from src.evaluation import (
+    cached_evaluation,
+    compare_memory,
+    freeze_day_two,
+    public_evaluation,
+)
+from src.game import GameBusyError, WerewolfGame
 from src.players import PlayerAgent
 from src.replays import (
     DATA_DIR,
@@ -28,6 +37,14 @@ class GameRequest(BaseModel):
         default_factory=list, max_length=3
     )
     seed: int | None = Field(default=None, strict=True)
+    rag_enabled: bool = Field(default=True, strict=True)
+
+
+class AdvanceRequest(BaseModel):
+    """只有与当前公开事件相符的点击才会推进牌局。"""
+
+    model_config = ConfigDict(extra="forbid")
+    cursor: str = Field(pattern=r"^E[0-9]{4,}$", max_length=20)
 
 
 def create_app(data_dir: Path = DATA_DIR, storage_dir: Path | None = None) -> FastAPI:
@@ -40,22 +57,53 @@ def create_app(data_dir: Path = DATA_DIR, storage_dir: Path | None = None) -> Fa
         else data_dir / "storage"
     )
 
+    @lru_cache(maxsize=1)
+    def live_engine() -> WerewolfGame:
+        """延迟打开用于创建、读取与导出的本地对局库。"""
+        return WerewolfGame(storage, PlayerAgent())
+
+    def publish_finished(public: dict) -> None:
+        """终局后原子发布回放；中断后可再次请求同一状态以补齐归档。"""
+        if public["phase"] != "finished":
+            return
+        game_id = public["game_id"]
+        archive = data_dir / "replays" / game_id
+        if (archive / "public.json").is_file():
+            return
+        referee = live_engine().export_replay(game_id, public=False)
+        write_json(archive / "referee.json", referee)
+        metrics = summarize_usage(referee)
+        metrics["created_at"] = live_engine().get_game(game_id)["settings"][
+            "created_at"
+        ]
+        write_json(archive / "metrics.json", metrics)
+        write_json(archive / "public.json", public)
+
+    def with_cursor(public: dict, rag_enabled: bool) -> dict:
+        """将当前公开事件指针一起交给牌桌，用于去重和跨页面恢复。"""
+        return {
+            **public,
+            "cursor": public["events"][-1]["id"],
+            "rag_enabled": rag_enabled,
+        }
+
     @app.post("/v1/games", status_code=201)
-    async def start_game(request: GameRequest) -> dict:
-        """为当前观众新开本地脚本局，按设定阵容跑到胜负并发布回放。"""
+    def start_game(request: GameRequest) -> dict:
+        """发牌并保存首夜开局状态，等待主持人推进。"""
         seed = request.seed if request.seed is not None else secrets.randbits(63)
-        engine = WerewolfGame(storage, PlayerAgent())
         settings = {
+            "interactive": True,
+            "created_at": datetime.now(timezone.utc).isoformat(),
             "mode": request.mode,
             "seed": seed,
             "special_roles": request.roles,
             "provider": "local",
             "model": None,
-            "rag_enabled": True,
+            "rag_enabled": request.rag_enabled,
             "rates": None,
         }
         try:
-            state = engine.create_game(
+            state = live_engine().create_game(
                 request.mode,
                 seed,
                 special_roles=request.roles,
@@ -63,16 +111,55 @@ def create_app(data_dir: Path = DATA_DIR, storage_dir: Path | None = None) -> Fa
             )
         except ValueError as error:
             raise HTTPException(422, str(error)) from error
-        game_id = state["game_id"]
-        final = await engine.run_game(game_id)
-        if final["phase"] != "finished" or not final["winner"]:
-            raise RuntimeError("对局尚未完成，无法发布回放")
-        archive = data_dir / "replays" / game_id
-        referee = engine.export_replay(game_id, public=False)
-        write_json(archive / "referee.json", referee)
-        write_json(archive / "metrics.json", summarize_usage(referee))
-        write_json(archive / "public.json", engine.export_replay(game_id, public=True))
-        return {"game_id": game_id}
+        return {"game_id": state["game_id"]}
+
+    @app.get("/v1/games/live")
+    def list_live_games() -> list[dict]:
+        """列出可在本机恢复的进行中牌局，只公布已发布边界的游戏日。"""
+        return [
+            {
+                **{
+                    key: game[key]
+                    for key in ("game_id", "mode", "day", "created_at", "special_roles")
+                },
+                "saved_at": None,
+                "player_model": "scripted",
+            }
+            for game in live_engine().store.list_active()
+        ]
+
+    @app.get("/v1/games/{game_id}/state")
+    def game_state(game_id: str) -> dict:
+        """公开最近一次完整公告，刷新不会执行玩家行动。"""
+        try:
+            validate_game_id(game_id)
+            public = live_engine().get_public_state(game_id)
+            rag_enabled = (
+                live_engine().get_game(game_id)["settings"].get("rag_enabled", True)
+            )
+        except (ValueError, KeyError) as error:
+            raise HTTPException(404, "找不到现场牌局") from error
+        publish_finished(public)
+        return with_cursor(public, rag_enabled)
+
+    @app.post("/v1/games/{game_id}/advance")
+    async def advance_game(game_id: str, request: AdvanceRequest) -> dict:
+        """推进至下一次公开公告，过期游标返回已发布状态。"""
+        try:
+            validate_game_id(game_id)
+        except ValueError as error:
+            raise HTTPException(404, "找不到现场牌局") from error
+        try:
+            state = live_engine().get_game(game_id)
+            rag_enabled = state.get("settings", {}).get("rag_enabled", True)
+            engine = WerewolfGame(storage, PlayerAgent(rag_enabled=rag_enabled))
+            public = await engine.advance_public(game_id, request.cursor)
+        except KeyError as error:
+            raise HTTPException(404, "找不到现场牌局") from error
+        except GameBusyError as error:
+            raise HTTPException(409, "本局正在推进，请刷新牌桌") from error
+        publish_finished(public)
+        return with_cursor(public, rag_enabled)
 
     def get_public_game(game_id: str) -> dict:
         """验证编号并取得可以展示给旁观者的事件。"""
@@ -80,6 +167,16 @@ def create_app(data_dir: Path = DATA_DIR, storage_dir: Path | None = None) -> Fa
             return read_public_replay(data_dir, game_id)
         except (FileNotFoundError, ValueError, KeyError) as exc:
             raise HTTPException(404, "找不到可用的公开回放") from exc
+
+    def archived_or_live(game_id: str) -> dict:
+        """优先读已发布回放，正在进行的牌局读取最近公开边界。"""
+        try:
+            validate_game_id(game_id)
+        except ValueError as error:
+            raise HTTPException(404, "找不到对局") from error
+        if (data_dir / "replays" / game_id / "public.json").is_file():
+            return get_public_game(game_id)
+        return game_state(game_id)
 
     @app.get("/health")
     def health() -> dict:
@@ -95,13 +192,53 @@ def create_app(data_dir: Path = DATA_DIR, storage_dir: Path | None = None) -> Fa
                 game = read_public_replay(data_dir, path.parent.name)
             except (OSError, ValueError, KeyError):
                 continue
+            # 旧回放的开局公告已声明特殊身份配置，不需要打开含座位身份的裁判记录。
+            opening = next(
+                (e["text"] for e in game["events"] if e["kind"] == "game_opened"), ""
+            )
+            special_roles = [
+                key
+                for key, label in (
+                    ("seer", "预言家"),
+                    ("witch", "女巫"),
+                    ("hunter", "猎人"),
+                )
+                if label in opening
+            ]
+            try:
+                metrics = json.loads(
+                    (path.parent / "metrics.json").read_text(encoding="utf-8")
+                )
+                models = [
+                    key.partition("/")[2]
+                    for key, count in metrics.get("provider_calls", {}).items()
+                    if count and "/" in key
+                ]
+                player_model = (
+                    "scripted"
+                    if metrics.get("model_calls") == 0
+                    else " / ".join(models) or None
+                )
+                stamp = metrics.get("created_at")
+                created_at = (
+                    datetime.fromisoformat(stamp).isoformat() if stamp else None
+                )
+            except (OSError, ValueError, TypeError, AttributeError):
+                created_at = None
+                player_model = None
             games.append(
-                {key: game[key] for key in ("game_id", "mode", "day", "winner")}
+                {
+                    **{key: game[key] for key in ("game_id", "mode", "day", "winner")},
+                    "special_roles": special_roles,
+                    "player_model": player_model,
+                    "created_at": created_at,
+                    "saved_at": datetime.fromtimestamp(
+                        path.stat().st_mtime, timezone.utc
+                    ).isoformat(),
+                }
             )
         return sorted(
-            games,
-            key=lambda game: (game["mode"] == "standard", game["game_id"]),
-            reverse=True,
+            games, key=lambda game: (game["saved_at"], game["game_id"]), reverse=True
         )
 
     @app.get("/v1/games/{game_id}/replay")
@@ -112,7 +249,7 @@ def create_app(data_dir: Path = DATA_DIR, storage_dir: Path | None = None) -> Fa
     @app.get("/v1/games/{game_id}/roles")
     def reveal_roles(game_id: str) -> dict:
         """公开终局之后展示席位身份；从本机裁判存档仅投影身份名单。"""
-        game = get_public_game(game_id)
+        game = archived_or_live(game_id)
         if (
             game["phase"] != "finished"
             or game["winner"] not in ("wolves", "villagers")
@@ -154,53 +291,63 @@ def create_app(data_dir: Path = DATA_DIR, storage_dir: Path | None = None) -> Fa
             raise HTTPException(404, "暂无用量记录")
         return json.loads(path.read_text(encoding="utf-8"))
 
+    def finished_for_evaluation(game_id: str) -> dict:
+        """仅使用有公开终局的对局，对进行中的牌桌返回可解释的冲突状态。"""
+        game = archived_or_live(game_id)
+        if (
+            game["phase"] != "finished"
+            or not game["events"]
+            or game["events"][-1]["kind"] != "game_over"
+        ):
+            raise HTTPException(409, "请在本局结束后生成 RAG 对照")
+        return game
+
     @app.get("/v1/games/{game_id}/evaluation")
     def get_evaluation(game_id: str) -> dict:
-        """展示同一局面的两种发言与公开证据；模型消息仅在裁判存档中查看。"""
-        game = get_public_game(game_id)
-        directory = data_dir / "evaluation"
-        try:
-            scene = json.loads(
-                (directory / "day2_scene.json").read_text(encoding="utf-8")
-            )
-            result = json.loads(
-                (directory / "rag_comparison.json").read_text(encoding="utf-8")
-            )
-        except FileNotFoundError as exc:
-            raise HTTPException(404, "本局暂未进行 RAG 对照") from exc
-        if result["game_id"] != game_id or scene["view"]["game_id"] != game_id:
+        """读取当前牌局的既有评估，不触发新的发言。"""
+        result = cached_evaluation(data_dir, finished_for_evaluation(game_id))
+        if result is None:
             raise HTTPException(404, "本局暂未进行 RAG 对照")
-        public_events = {event["id"]: event for event in game["events"]}
-        labels = scene["labels"]
-        evidence = [
-            public_events[labels[key]] for key in ("speech_event_id", "vote_event_id")
-        ]
-        return {
-            "day": result["day"],
-            "seat": result["seat"],
-            "question": scene["question"],
-            "model": result["model"],
-            "memory_budget": result["memory_budget_chars_per_arm"],
-            "evidence": evidence,
-            "arms": {
-                name: {
-                    "text": arm["action"]["text"],
-                    "citations": [
-                        e for e in arm["action"]["evidence_ids"] if e in public_events
-                    ],
-                    "metrics": {
-                        key: arm["metrics"][key]
-                        for key in (
-                            "gold_events_in_context",
-                            "both_events_cited",
-                            "supported_answer",
-                        )
-                    },
-                    "memory_chars": arm["trace"]["memory_chars"],
-                }
-                for name, arm in result["arms"].items()
-            },
-        }
+        return result
+
+    @app.post("/v1/games/{game_id}/evaluation")
+    async def evaluate_game(game_id: str) -> dict:
+        """从本局的第二天真实视图生成同预算的本地对照，按局缓存结果。"""
+        public = finished_for_evaluation(game_id)
+        existing = cached_evaluation(data_dir, public)
+        if existing is not None:
+            return existing
+        directory = data_dir / "evaluation" / game_id
+        directory.mkdir(parents=True, exist_ok=True)
+        try:
+            with FileLock(directory / "evaluation.lock", timeout=0):
+                existing = cached_evaluation(data_dir, public)
+                if existing is not None:
+                    return existing
+                archive = data_dir / "replays" / game_id / "referee.json"
+                try:
+                    referee = json.loads(archive.read_text(encoding="utf-8"))
+                    if (
+                        referee["game_id"] != game_id
+                        or referee["phase"] != "finished"
+                        or referee["visibility"] != "referee"
+                        or referee["winner"] != public["winner"]
+                    ):
+                        raise ValueError("裁判档案与公开对局不符")
+                    scene = freeze_day_two(referee)
+                    if scene["view"]["game_id"] != game_id:
+                        raise ValueError("发言场景与本局不符")
+                except (OSError, ValueError, KeyError, TypeError) as error:
+                    raise HTTPException(
+                        422, "本局缺少可核验的第二天村民发言及首日发言、选票对"
+                    ) from error
+                report = await compare_memory(scene, client=None, budget=420)
+                result = public_evaluation(public, scene, report)
+                write_json(directory / "day2_scene.json", scene)
+                write_json(directory / "rag_comparison.json", report)
+                return result
+        except Timeout as error:
+            raise HTTPException(409, "本局的 RAG 对照正在生成") from error
 
     return app
 

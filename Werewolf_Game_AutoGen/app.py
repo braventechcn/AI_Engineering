@@ -1,4 +1,4 @@
-"""狼人杀牌桌，在本机发牌并按时序回放玩家行动。"""
+"""狼人杀牌桌，在本机发牌、主持现场对局并回看已公开的行动。"""
 
 import json
 import os
@@ -11,7 +11,9 @@ from src.game_table import (
     PHASES,
     ROLES,
     game_setup,
+    open_table,
     render_board,
+    render_game_list,
     render_header,
     role_guide,
 )
@@ -19,7 +21,7 @@ from src.replays import DATA_DIR, validate_game_id
 
 API_URL = os.getenv("AUTOGEN_WEREWOLF_API_URL", "http://127.0.0.1:8550").rstrip("/")
 st.set_page_config(
-    page_title="AutoGen 狼人杀 · 对局回放", page_icon="🌙", layout="wide"
+    page_title="AutoGen 狼人杀 · 游戏大厅", page_icon="🌙", layout="wide"
 )
 
 
@@ -34,10 +36,16 @@ def request_api(path: str, *, optional: bool = False, body: dict | None = None):
             )
         if optional and response.status_code == 404:
             return None
+        if response.status_code == 409 and path.endswith("/advance"):
+            st.toast("另一张牌桌正在推进，已刷新公开进度。")
+            return None
+        if path.endswith("/evaluation") and response.status_code in (409, 422):
+            st.info(response.json()["detail"])
+            return None
         response.raise_for_status()
         return response.json()
     except (httpx.HTTPError, ValueError):
-        st.error("无法读取回放服务，请确认 API 已启动。")
+        st.error("无法连接牌桌服务或请求未完成。刷新页面可恢复已保存的进度。")
         st.stop()
 
 
@@ -72,6 +80,13 @@ def render_timeline(game: dict) -> None:
         )
     position = next(i for i, e in enumerate(game["events"]) if e["id"] == selected)
     prefix = game["events"][: position + 1]
+    render_public_table(game, prefix, day)
+
+
+def render_public_table(
+    game: dict, prefix: list[dict], day: int, *, stage: str | None = None
+) -> None:
+    """用同一公开事件前缀绘制现场牌面或回放选中的历史画面。"""
     visible = {e["id"]: e for e in prefix}
     # 公开开枪的猎人身份从该事件起可见；完整亮牌必须到达终局事件后由用户主动开启。
     roles = {e["actor"]: "hunter" for e in prefix if e["kind"] == "hunter_shot"}
@@ -84,7 +99,7 @@ def render_timeline(game: dict) -> None:
             )
     board, timeline = st.columns([1.3, 1], gap="medium")
     with board:
-        render_board(game["players"], prefix, roles)
+        render_board(game["players"], prefix, roles, stage=stage)
         role_guide()
     with timeline:
         st.subheader("公开事件")
@@ -104,15 +119,62 @@ def render_timeline(game: dict) -> None:
                             st.text(f"{item['id']}  {item['text']}")
 
 
+def render_live_game(game: dict) -> None:
+    """一次只提交本屏所见的公开游标；刷新与重新打开链接均只读取现场。"""
+    game_id, phase = game["game_id"], game["phase"]
+    finished = phase == "finished"
+    title = "本局已结束" if finished else "现场牌桌"
+    st.subheader(title)
+    if finished:
+        replay, evaluation = st.columns(2)
+        if replay.button("回看整局"):
+            open_table(game_id, view="replay")
+        if evaluation.button("查看本局 RAG 对照"):
+            open_table(game_id, view="rag")
+    else:
+        instructions = {
+            "night": ("夜间行动", "执行夜间行动"),
+            "speech": ("白天发言", "请下一位发言"),
+            "vote": ("密封投票", "收齐选票并揭晓"),
+        }
+        phase_label, label = instructions.get(phase, ("主持人结算", "推进游戏"))
+        if phase == "vote" and game["events"][-1]["kind"] == "vote_tie":
+            label = "收齐复投并揭晓"
+        if st.button(label, type="primary", key=f"advance-{game_id}-{game['cursor']}"):
+            with st.spinner("主持人正在处理本次行动…"):
+                request_api(
+                    f"/v1/games/{game_id}/advance", body={"cursor": game["cursor"]}
+                )
+            st.rerun()
+    st.caption(
+        "本局记忆方式　"
+        + (
+            "开启 RAG · 按当前问题检索本席可见历史"
+            if game.get("rag_enabled", True)
+            else "关闭 RAG · 只取最近可见历史"
+        )
+    )
+    stage = "终局" if finished else f"第 {game['day']} 天　/　{phase_label}"
+    render_public_table(game, game["events"], game["events"][-1]["day"], stage=stage)
+
+
 def render_evaluation(game_id: str) -> None:
     """并排显示固定场景下的原文、选票、模型发言和证据命中。"""
     report = request_api(f"/v1/games/{game_id}/evaluation", optional=True)
     if report is None:
-        st.info("这局没有第二天发言的对照样例。")
-        return
+        st.write(
+            "用同一位村民第二天发言前的记忆、同一个问题和相同的字符预算，比较最近历史与检索。"
+        )
+        if not st.button("用本局生成 RAG 对照", type="primary"):
+            return
+        with st.spinner("正在冻结发言视图并核对两组证据…"):
+            report = request_api(f"/v1/games/{game_id}/evaluation", body={})
+        if report is None:
+            return
     st.subheader(f"第 {report['day']} 天 · {report['seat']} 号发言")
     st.write(report["question"])
-    st.caption(f"{report['model']} · 每组最多 {report['memory_budget']} 个记忆字符")
+    model = "本地脚本玩家" if report["model"] == "scripted" else report["model"]
+    st.caption(f"{model} · 同一局面 · 每组最多 {report['memory_budget']} 个记忆字符")
     for event in report["evidence"]:
         st.text(f"{event['id']}  {event['text']}")
     for (key, label), column in zip(
@@ -123,6 +185,17 @@ def render_evaluation(game_id: str) -> None:
             st.subheader(label)
             st.metric("找回标注证据", f"{arm['metrics']['gold_events_in_context']} / 2")
             st.write(arm["text"])
+            with st.expander("进入本次输入的公开证据"):
+                st.write(
+                    "输入中的公开事件　"
+                    + ("、".join(arm.get("included_public_ids", [])) or "无")
+                )
+                if key == "rag":
+                    st.write(
+                        "其中按主题检索召回　"
+                        + ("、".join(arm.get("retrieved_public_ids", [])) or "无")
+                    )
+
             st.caption(
                 f"引用 {'、'.join(arm['citations']) or '无'} · 使用 {arm['memory_chars']} 个记忆字符"
             )
@@ -255,30 +328,46 @@ def render_referee(game_id: str) -> None:
 
 
 render_header("AutoGen Core")
-with st.sidebar:
-    game_setup(lambda settings: request_api("/v1/games", body=settings))
-games = request_api("/v1/games")
-if not games:
-    st.info("请在侧栏发牌，或通过 CLI 导入一局。")
-    role_guide()
-    render_comparisons()
-    st.stop()
-with st.sidebar:
-    st.divider()
-    st.subheader("对局档案")
-    index = {g["game_id"]: g for g in games}
-    requested = st.query_params.get("game")
-    if "archive_pick" not in st.session_state and requested in index:
-        st.session_state["archive_pick"] = requested
-    game_id = st.selectbox(
-        "选择对局",
-        list(index),
-        key="archive_pick",
-        format_func=lambda k: f"{'八人标准局' if index[k]['mode'] == 'standard' else '五人教学局'} · {k}",
+game_id = st.query_params.get("game")
+if not game_id:
+    section = st.segmented_control(
+        "游戏大厅",
+        ["新游戏", "继续对局", "历史回放"],
+        default=None if "lobby_section" in st.session_state else "新游戏",
+        key="lobby_section",
     )
-if st.query_params.get("game") != game_id:
-    st.query_params["game"] = game_id
-game = request_api(f"/v1/games/{game_id}/replay")
+    if section == "历史回放":
+        render_game_list(request_api("/v1/games"), replay=True)
+    elif section == "继续对局":
+        render_game_list(request_api("/v1/games/live"), replay=False)
+    else:
+        game_setup(lambda settings: request_api("/v1/games", body=settings))
+        role_guide()
+    st.stop()
+
+back, restart = st.columns(2)
+if back.button("切换对局"):
+    st.query_params.clear()
+    st.session_state["lobby_section"] = "继续对局"
+    st.rerun()
+if restart.button("新开一局", type="primary"):
+    open_table()
+try:
+    validate_game_id(game_id)
+except ValueError:
+    st.error("对局链接无效。请返回游戏大厅选择牌局。")
+    st.stop()
+
+if st.query_params.get("view") not in ("replay", "rag"):
+    live = request_api(f"/v1/games/{game_id}/state", optional=True)
+    if live is not None:
+        render_live_game(live)
+        st.stop()
+game = request_api(f"/v1/games/{game_id}/replay", optional=True)
+if game is None:
+    st.info("找不到这份回放。可以在游戏大厅继续尚未结束的对局。")
+    st.stop()
+st.subheader("历史回放")
 sections = ["事件回放", "框架对照", "RAG 对照", "成本与耗时"]
 if os.getenv("AUTOGEN_WEREWOLF_REFEREE_VIEW") == "1" and st.get_option(
     "server.address"
@@ -288,7 +377,12 @@ if os.getenv("AUTOGEN_WEREWOLF_REFEREE_VIEW") == "1" and st.get_option(
     "::1",
 }:
     sections.append("裁判复盘")
-section = st.segmented_control("工作台", sections, default="事件回放")
+section = st.segmented_control(
+    "工作台",
+    sections,
+    default="RAG 对照" if st.query_params.get("view") == "rag" else "事件回放",
+    key=f"archive_panel_{game_id}",
+)
 if section == "RAG 对照":
     render_evaluation(game_id)
 elif section == "框架对照":

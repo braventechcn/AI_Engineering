@@ -3,7 +3,7 @@
 import hashlib
 import json
 import sqlite3
-from contextlib import closing
+from contextlib import closing, contextmanager
 from pathlib import Path
 from typing import Literal, Protocol, TypedDict
 from uuid import uuid4
@@ -71,6 +71,46 @@ class GameStore:
             raise KeyError(game_id)
         return json.loads(row[0])
 
+    def list_active(self) -> list[dict]:
+        """只列出网页开局且尚未结束的牌桌，从最近公开的进度读取摘要。"""
+        query = """
+            SELECT id, json_extract(state, '$.mode'),
+                   json_extract(state, '$.public_turn.day'),
+                   json_extract(state, '$.public_turn.phase'),
+                   json_extract(state, '$.settings.created_at'),
+                   json_extract(state, '$.special_roles')
+            FROM games
+            WHERE json_extract(state, '$.public_turn.phase') <> 'finished'
+            ORDER BY rowid DESC
+        """
+        with closing(sqlite3.connect(self.database)) as db:
+            return [
+                {
+                    "game_id": game_id,
+                    "mode": mode,
+                    "day": day,
+                    "phase": phase,
+                    "winner": None,
+                    "created_at": created_at,
+                    "special_roles": json.loads(roles) if roles else [],
+                }
+                for game_id, mode, day, phase, created_at, roles in db.execute(query)
+            ]
+
+    @contextmanager
+    def writer(self, game_id: str):
+        """在进程间串行化游标校验、玩家行动与公开发布。"""
+        key = hashlib.sha256(game_id.encode()).hexdigest()
+        lock = FileLock(self.directory / f"{key}.lock", timeout=0)
+        try:
+            lock.acquire()
+        except Timeout as error:
+            raise GameBusyError("该局已有运行者") from error
+        try:
+            yield
+        finally:
+            lock.release()
+
 
 class GameProgress(TypedDict):
     """LangGraph 只接收阶段和游标，身份及私聊仅在节点内部按席位投影。"""
@@ -78,6 +118,7 @@ class GameProgress(TypedDict):
     game_id: str
     phase: str
     remaining: int | None
+    public_cursor: str | None
 
 
 class WerewolfGame:
@@ -129,6 +170,9 @@ class WerewolfGame:
         )
         if settings is not None:
             game["settings"] = settings
+            if settings.get("interactive"):
+                game["public_turn"] = {}
+                Moderator.publish_turn(game)
         self.store.save(game, create=True)
         return game
 
@@ -138,12 +182,19 @@ class WerewolfGame:
 
     def _commit_step(self, progress: GameProgress, game: dict) -> GameProgress:
         """写入已接受的行动及下一席位后再交给下一个图节点。"""
+        Moderator.publish_turn(game)
         self.store.save(game)
         remaining = progress["remaining"]
+        cursor = progress["public_cursor"]
+        if cursor is not None and game["public_turn"]["cursor"] != cursor:
+            remaining = 0
+        elif remaining is not None:
+            remaining -= 1
         return GameProgress(
             game_id=game["game_id"],
             phase=game["phase"],
-            remaining=None if remaining is None else remaining - 1,
+            remaining=remaining,
+            public_cursor=cursor,
         )
 
     async def _run_player_turn(self, progress: GameProgress) -> GameProgress:
@@ -197,25 +248,46 @@ class WerewolfGame:
         """从已提交的位置运行；进程间文件锁防止同一席位被重复执行。"""
         if max_steps is not None and max_steps < 0:
             raise ValueError("max_steps 不能为负数")
-        key = hashlib.sha256(game_id.encode()).hexdigest()
-        lock = FileLock(self.store.directory / f"{key}.lock", timeout=0)
-        try:
-            lock.acquire()
-        except Timeout as error:
-            raise GameBusyError("该局已有运行者") from error
-        try:
+        with self.store.writer(game_id):
+            return await self._run_locked(self.store.load(game_id), max_steps)
+
+    async def advance_public(self, game_id: str, cursor: str) -> dict:
+        """仅当游标仍有效时推进至下一次公开公告，重复请求返回当前牌桌。"""
+        with self.store.writer(game_id):
             game = self.store.load(game_id)
-            progress = GameProgress(
-                game_id=game_id, phase=game["phase"], remaining=max_steps
-            )
-            await self.graph.ainvoke(progress, config={"recursion_limit": 500})
-            return self.store.load(game_id)
-        finally:
-            lock.release()
+            if "public_turn" not in game:
+                raise KeyError(game_id)
+            if game["phase"] != "finished" and game["public_turn"]["cursor"] == cursor:
+                game = await self._run_locked(game, None, public_cursor=cursor)
+            return self._export_state(game, public=True)
+
+    async def _run_locked(
+        self, game: dict, max_steps: int | None, *, public_cursor: str | None = None
+    ) -> dict:
+        """执行节点直到终局、给定步数或下一个可发布的公开局面。"""
+        progress = GameProgress(
+            game_id=game["game_id"],
+            phase=game["phase"],
+            remaining=max_steps,
+            public_cursor=public_cursor,
+        )
+        await self.graph.ainvoke(progress, config={"recursion_limit": 500})
+        return self.store.load(game["game_id"])
+
+    def get_public_state(self, game_id: str) -> dict:
+        """从一次 SQLite 读取中取得实时牌桌最近完成发布的局面。"""
+        game = self.store.load(game_id)
+        if "public_turn" not in game:
+            raise KeyError(game_id)
+        return self._export_state(game, public=True)
 
     def export_replay(self, game_id: str, *, public: bool) -> dict:
         """导出观众可见事件，或包含私有行动与实际模型输入的裁判归档。"""
-        game = self.store.load(game_id)
+        return self._export_state(self.store.load(game_id), public=public)
+
+    @staticmethod
+    def _export_state(game: dict, *, public: bool) -> dict:
+        """用同一份状态导出完整记录，或只导出已公开边界以前的事件。"""
         replay = {
             k: game[k]
             for k in (
@@ -246,13 +318,20 @@ class WerewolfGame:
         elif public_phase == "hunter":
             # 猎人是否发动技能尚未公开，观众仍停留在刚才的天亮或计票公告。
             public_phase = "dawn" if game["after_hunter"] == "speech" else "tally"
+        replay["phase"] = public_phase
+        events = [e for e in game["events"] if e["audience"] is None]
+        if turn := game.get("public_turn"):
+            replay.update(
+                {key: turn[key] for key in ("day", "phase", "alive", "winner")}
+            )
+            # E 序号只计公开事件，从 1 连续递增。
+            events = events[: int(turn["cursor"][1:])]
         return {
             **replay,
             "visibility": "public",
-            "phase": public_phase,
             "players": [
                 {"seat": p["seat"], "personality": p["personality"]}
                 for p in game["players"]
             ],
-            "events": [e for e in game["events"] if e["audience"] is None],
+            "events": events,
         }
