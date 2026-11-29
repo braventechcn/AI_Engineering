@@ -423,6 +423,31 @@ def public_evaluation(game: dict, scene: dict, result: dict) -> dict:
     evidence = [
         public_events[labels[key]] for key in ("speech_event_id", "vote_event_id")
     ]
+    arms = {}
+    for name in ("recent_only", "rag"):
+        arm = result["arms"][name]
+        trace, action = arm["trace"], arm["action"]
+        arms[name] = {
+            "text": action["text"],
+            "included_public_ids": [
+                key for key in trace["included_event_ids"] if key in public_events
+            ],
+            "retrieved_public_ids": [
+                key for key in trace["retrieved_event_ids"] if key in public_events
+            ],
+            "citations": [
+                key for key in action["evidence_ids"] if key in public_events
+            ],
+            "metrics": {
+                key: arm["metrics"][key]
+                for key in (
+                    "gold_events_in_context",
+                    "both_events_cited",
+                    "supported_answer",
+                )
+            },
+            "memory_chars": trace["memory_chars"],
+        }
     return {
         "day": result["day"],
         "seat": result["seat"],
@@ -431,35 +456,7 @@ def public_evaluation(game: dict, scene: dict, result: dict) -> dict:
         "provider": result["provider"],
         "memory_budget": result["memory_budget_chars_per_arm"],
         "evidence": evidence,
-        "arms": {
-            name: {
-                "text": arm["action"]["text"],
-                "included_public_ids": [
-                    key
-                    for key in arm["trace"]["included_event_ids"]
-                    if key in public_events
-                ],
-                "retrieved_public_ids": [
-                    key
-                    for key in arm["trace"]["retrieved_event_ids"]
-                    if key in public_events
-                ],
-                "citations": [
-                    e for e in arm["action"]["evidence_ids"] if e in public_events
-                ],
-                "metrics": {
-                    key: arm["metrics"][key]
-                    for key in (
-                        "gold_events_in_context",
-                        "both_events_cited",
-                        "supported_answer",
-                    )
-                },
-                "memory_chars": arm["trace"]["memory_chars"],
-            }
-            for name in ("recent_only", "rag")
-            for arm in (result["arms"][name],)
-        },
+        "arms": arms,
     }
 
 
