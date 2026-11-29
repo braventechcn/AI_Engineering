@@ -44,7 +44,7 @@ python -m src.main --question "What is the nickname of the city where Darling's 
 
 ## 逐步复查一条完整的两跳查询
 
-下面使用本地 HotpotQA 示例和已有的 `reports/comparison.json`。有这些实验产物时，按顺序运行单元即可复查，无需再次调用模型。新环境需要先准备示例语料和题集，再运行 `python -m src.main --workers 3` 生成报告。单题模式只打印当次输出。下列数字来自已有报告，另一次建库或模型回答可能产生不同结果
+下面使用本地 HotpotQA 示例和已有的 `reports/comparison.json`。有这些实验产物时，按顺序运行单元即可复查，无需再次调用模型。完整克隆仓库后即可使用随附的语料、索引和报告。要用自己的模型重新生成报告，运行 `python -m src.main --workers 3`。单题模式只打印当次输出。下列数字来自已有报告，另一次建库或模型回答可能产生不同结果
 
 ### Step 1 · 找到种子节点，看清 metadata 和索引版本
 

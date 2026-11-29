@@ -1,0 +1,50 @@
+{
+  "query": "核对3号昨天的发言、立场与最后投票。",
+  "memory_budget": 900,
+  "memory_chars": 882,
+  "retrieved_event_ids": [
+    "E0005",
+    "E0012",
+    "E0009",
+    "E0003",
+    "E0007",
+    "E0008",
+    "E0011"
+  ],
+  "sdk_history_event_ids": [
+    "E0003",
+    "E0005",
+    "E0007",
+    "E0008",
+    "E0009",
+    "E0011",
+    "E0012",
+    "E0013",
+    "E0014",
+    "E0015",
+    "E0016",
+    "E0017",
+    "E0018"
+  ],
+  "public_citations": [
+    "E0005",
+    "E0012",
+    "E0011"
+  ],
+  "public_sources": {
+    "E0005": "2号追问1号有道理，但1号至少把要求说清了。我目前最在意的是2号：他要求1号给具体依据，自己却只拿“滑”来定性，也没说怀疑谁。我先问2号：除1号外，你第二怀疑谁，依据是哪句公开发言？别只盯一个人。",
+    "E0012": "3 号投票给 2 号。",
+    "E0011": "2 号投票给 3 号。"
+  },
+  "visible_view_events": 20,
+  "inaccessible_private_event_ids_checked": 28,
+  "verified_history_texts": 13,
+  "matched_source_and_visibility": true,
+  "request_sha256": "e0a5a21dac50da8656d00ae63d8379048436c561739ef2655fb9e30325da8035",
+  "provider_response_ids": [
+    "b5fabee9-8c7e-4a49-b21e-5d62b16085fe"
+  ],
+  "game_id": "live",
+  "action_id": "A0019",
+  "model": "deepseek-flash"
+}

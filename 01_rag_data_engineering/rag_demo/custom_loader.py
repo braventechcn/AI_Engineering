@@ -1,7 +1,7 @@
-"""将制度文本或 OCR 识别结果转换为带来源信息的 Document。
-
-支持 UTF-8 编码的 .txt/.md 文件及 ATX 标题层级。
-解析范围不包含代码围栏、复杂表格和完整 Markdown 语法。
+"""
+将制度文本或 OCR 识别结果转换为带来源信息的 Document
+    - 支持 UTF-8 编码的 .txt/.md 文件及 ATX 标题层级
+    - 解析范围不包含代码围栏、复杂表格和完整 Markdown 语法
 """
 
 from collections import Counter
@@ -17,25 +17,52 @@ from llama_index.core.readers.base import BaseReader
 
 
 class PolicyReader(BaseReader):
-    """按标题层级提取章节，保留来源位置并生成可重复的文档 ID。"""
+    """
+    按标题组织制度文本，把同一文件中可独立引用的章节读成多个 Document
+
+    标题从行首的 1 到 6 个 '#' 和随后的空白识别
+        - 相邻标题之间有有效正文时，该段正文形成一个 Document ，并保留完整标题路径
+            - 例如，"第二章"下面的 "### 病假"和"### 事假"各有正文时会生成两份文档；加粗的条款名则留在正文中。
+        - 后续切分器会在每份 Document 内相关规则（如 token 预算、重叠等）生成用于检索的 Node
+    """
 
     def load_data(
         self, file: str | Path, extra_info: dict[str, Any] | None = None
     ) -> list[Document]:
-        """读取文件并返回包含有效正文的章节文档。
+        r"""
+        读取一个制度文件，按原文顺序返回各章节的 Document
 
         Args:
-            file: 待解析的本地文本文件。
-            extra_info: 附加元数据；source 用作来源标识，默认取文件名。
+            file: UTF-8 编码的本地 .txt 或 .md 文件，支持 BOM。
+            extra_info: 复制到各章节的附加元数据。source 是来源标识，默认取文件名。
                 解析生成的章节和行号字段优先于同名附加字段。
 
         Returns:
-            按原文顺序排列的 Document；无有效正文时返回空列表。
-            行号从 1 开始，表示章节正文的起止位置。
+            每份 Document 的 text 由标题路径、空行和章节正文组成。metadata 中的
+            section 保存标题路径，line_start 和 line_end 是首末有效正文行在文件中的
+            行号（从 1 开始，含两端）。首个标题前的正文用文件名去掉扩展名作为
+            section。跳过仅含空白或分隔线 --- 的段落，整份文件无有效正文时返回 []。
+            文档 ID 由 source、标题路径及同名章节出现的序号生成。
 
         Raises:
             ValueError: 文件扩展名不受支持或内容无法按 UTF-8 解码。
             OSError: 文件不存在或读取失败。
+
+        例如，下面的文件只有一个来源，“休假”标题下的两条规定各生成一份 Document：
+
+        >>> from tempfile import TemporaryDirectory
+        >>> text = "## 休假\n### 病假\n提交病假申请。\n### 事假\n填写事假原因。"
+        >>> with TemporaryDirectory() as folder:
+        ...     path = Path(folder) / "手册.txt"
+        ...     _ = path.write_text(text, encoding="utf-8")
+        ...     docs = PolicyReader().load_data(path)
+        >>> [doc.metadata["section"] for doc in docs]
+        ['休假 / 病假', '休假 / 事假']
+        >>> doc = docs[1]
+        >>> doc.text
+        '休假 / 事假\n\n填写事假原因。'
+        >>> doc.metadata["source"], doc.metadata["line_start"], doc.metadata["line_end"]
+        ('手册.txt', 5, 5)
         """
         path = Path(file)
         if path.suffix.lower() not in {".txt", ".md"}:

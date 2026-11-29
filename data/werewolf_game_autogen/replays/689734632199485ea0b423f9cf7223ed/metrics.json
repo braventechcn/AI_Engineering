@@ -1,0 +1,36 @@
+{
+  "game_id": "689734632199485ea0b423f9cf7223ed",
+  "decisions": 12,
+  "by_action": {
+    "night": 2,
+    "speech": 5,
+    "vote": 5
+  },
+  "provider_calls": {
+    "deepseek/deepseek-flash": 13
+  },
+  "model_calls": 13,
+  "failed_requests": 1,
+  "calls_missing_usage": 0,
+  "calls_missing_cache_count": 0,
+  "input_tokens": 10279,
+  "output_tokens": 1439,
+  "cached_input_tokens": 1152,
+  "total_tokens": 11718,
+  "mean_latency_ms": 1502.1,
+  "p95_latency_ms": 3138.1,
+  "observed_request_seconds": 19.53,
+  "cny_per_million_tokens_hit_miss_output": null,
+  "estimated_cost_cny": null,
+  "gpu": {
+    "client_inference_gpu_count": 0,
+    "provider_gpu_seconds": null,
+    "note": "脚本玩家和检索使用 CPU。远端 API 未报告推理 GPU 型号、显存或占用时长。"
+  },
+  "public_events": 14,
+  "all_events": 28,
+  "created_at": "2026-11-29T12:10:15.698080+00:00",
+  "provider": "deepseek",
+  "player_model": "deepseek-flash",
+  "rag_enabled": false
+}

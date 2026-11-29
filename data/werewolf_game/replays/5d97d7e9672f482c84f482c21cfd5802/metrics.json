@@ -1,0 +1,33 @@
+{
+  "game_id": "5d97d7e9672f482c84f482c21cfd5802",
+  "decisions": 35,
+  "by_action": {
+    "night": 4,
+    "seer": 1,
+    "witch": 1,
+    "speech": 12,
+    "vote": 17
+  },
+  "provider_calls": {},
+  "model_calls": 0,
+  "failed_requests": 0,
+  "calls_missing_usage": 0,
+  "calls_missing_cache_count": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cached_input_tokens": 0,
+  "total_tokens": 0,
+  "mean_latency_ms": null,
+  "p95_latency_ms": null,
+  "observed_request_seconds": 0.0,
+  "cny_per_million_tokens_hit_miss_output": null,
+  "estimated_cost_cny": null,
+  "gpu": {
+    "client_inference_gpu_count": 0,
+    "provider_gpu_seconds": null,
+    "note": "脚本玩家和检索使用 CPU。远端 API 未报告推理 GPU 型号、显存或占用时长。"
+  },
+  "public_events": 36,
+  "all_events": 78,
+  "created_at": "2026-11-29T12:05:57.834952+00:00"
+}

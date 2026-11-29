@@ -1,0 +1,46 @@
+{
+  "scope": "临时副本，真实 Embedding 与检索；原始语料及正式索引不变",
+  "added": {
+    "status": "built",
+    "file_count": 11,
+    "document_count": 123,
+    "node_count": 132,
+    "embedded": 1,
+    "reused": 131,
+    "revision": "4104f8ddb8b74d21af617137e6dc9086",
+    "added": [
+      "99_增量验证.md"
+    ],
+    "modified": [],
+    "deleted": []
+  },
+  "modified": {
+    "status": "built",
+    "file_count": 11,
+    "document_count": 123,
+    "node_count": 132,
+    "embedded": 1,
+    "reused": 131,
+    "revision": "8c1ef5fee687483896a86601bf988812",
+    "added": [],
+    "modified": [
+      "99_增量验证.md"
+    ],
+    "deleted": []
+  },
+  "deleted": {
+    "status": "built",
+    "file_count": 10,
+    "document_count": 122,
+    "node_count": 131,
+    "embedded": 0,
+    "reused": 131,
+    "revision": "9f1f882d123842eab0a52b672ee2289f",
+    "added": [],
+    "modified": [],
+    "deleted": [
+      "99_增量验证.md"
+    ]
+  },
+  "passed": true
+}

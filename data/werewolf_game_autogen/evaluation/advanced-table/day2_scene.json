@@ -1,0 +1,299 @@
+{
+  "provenance": {
+    "kind": "replay",
+    "game_id": "advanced-table",
+    "action_id": "A0024",
+    "selection": "第二天首个合格村民发言输入，取有首日发言和有效票的最小其他存活座位。只依据历史选样。"
+  },
+  "view": {
+    "game_id": "advanced-table",
+    "seat": 4,
+    "role": "villager",
+    "personality": "擅长归纳，关注观点如何变化",
+    "wolf_teammates": [],
+    "alive": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "day": 2,
+    "phase": "speech",
+    "events": [
+      {
+        "id": "E0001",
+        "day": 1,
+        "phase": "night",
+        "kind": "game_opened",
+        "text": "8 人局开始，2 名狼人。首夜正常行动。狼队行动后，预言家每晚可查验其他存活玩家的好人或狼人阵营。女巫在狼队与查验阶段后行动；解药和毒药各一瓶，每夜至多使用一瓶。有解药才知刀口，不可自救，可毒任一存活席。猎人遭狼袭或被投出后可向一名存活玩家开枪，也可弃枪；中毒时无法开枪。同夜狼袭与中毒均命中按中毒处理。结算猎枪后判胜。天亮同时公布出局者。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。",
+        "actor": null,
+        "target": null,
+        "audience": null,
+        "evidence_ids": []
+      },
+      {
+        "id": "E0002",
+        "day": 1,
+        "phase": "dawn",
+        "kind": "dawn",
+        "text": "天亮了，昨夜无人出局。",
+        "actor": null,
+        "target": null,
+        "audience": null,
+        "evidence_ids": []
+      },
+      {
+        "id": "E0003",
+        "day": 1,
+        "phase": "speech",
+        "kind": "speech",
+        "text": "我先观察2号，暂时没有足够证据下结论。请大家说清具体怀疑谁，投票后方便核对。",
+        "actor": 1,
+        "target": null,
+        "audience": null,
+        "evidence_ids": []
+      },
+      {
+        "id": "E0004",
+        "day": 1,
+        "phase": "speech",
+        "kind": "speech",
+        "text": "1号刚才说“我先观察2号，暂时没有足够证据下结论。请”。我想听听判断的根据，尤其是能对应哪条公开发言。",
+        "actor": 2,
+        "target": null,
+        "audience": null,
+        "evidence_ids": [
+          "E0003"
+        ]
+      },
+      {
+        "id": "E0005",
+        "day": 1,
+        "phase": "speech",
+        "kind": "speech",
+        "text": "2号刚才说“1号刚才说“我先观察2号，暂时没有足够证”。我想听听判断的根据，尤其是能对应哪条公开发言。",
+        "actor": 3,
+        "target": null,
+        "audience": null,
+        "evidence_ids": [
+          "E0004"
+        ]
+      },
+      {
+        "id": "E0006",
+        "day": 1,
+        "phase": "speech",
+        "kind": "speech",
+        "text": "3号刚才说“2号刚才说“1号刚才说“我先观察2号，暂”。我想听听判断的根据，尤其是能对应哪条公开发言。",
+        "actor": 4,
+        "target": null,
+        "audience": null,
+        "evidence_ids": [
+          "E0005"
+        ]
+      },
+      {
+        "id": "H0013",
+        "day": 1,
+        "phase": "speech",
+        "kind": "note",
+        "text": "通过公开追问保留次日可核对的说法。",
+        "actor": 4,
+        "target": null,
+        "audience": [
+          4
+        ],
+        "evidence_ids": []
+      },
+      {
+        "id": "E0007",
+        "day": 1,
+        "phase": "speech",
+        "kind": "speech",
+        "text": "4号刚才说“3号刚才说“2号刚才说“1号刚才说“我先”。我想听听判断的根据，尤其是能对应哪条公开发言。",
+        "actor": 5,
+        "target": null,
+        "audience": null,
+        "evidence_ids": [
+          "E0006"
+        ]
+      },
+      {
+        "id": "E0008",
+        "day": 1,
+        "phase": "speech",
+        "kind": "speech",
+        "text": "5号刚才说“4号刚才说“3号刚才说“2号刚才说“1号”。我想听听判断的根据，尤其是能对应哪条公开发言。",
+        "actor": 6,
+        "target": null,
+        "audience": null,
+        "evidence_ids": [
+          "E0007"
+        ]
+      },
+      {
+        "id": "E0009",
+        "day": 1,
+        "phase": "speech",
+        "kind": "speech",
+        "text": "6号刚才说“5号刚才说“4号刚才说“3号刚才说“2号”。我想听听判断的根据，尤其是能对应哪条公开发言。",
+        "actor": 7,
+        "target": null,
+        "audience": null,
+        "evidence_ids": [
+          "E0008"
+        ]
+      },
+      {
+        "id": "E0010",
+        "day": 1,
+        "phase": "speech",
+        "kind": "speech",
+        "text": "7号刚才说“6号刚才说“5号刚才说“4号刚才说“3号”。我想听听判断的根据，尤其是能对应哪条公开发言。",
+        "actor": 8,
+        "target": null,
+        "audience": null,
+        "evidence_ids": [
+          "E0009"
+        ]
+      },
+      {
+        "id": "H0021",
+        "day": 1,
+        "phase": "vote",
+        "kind": "note",
+        "text": "按测试策略从可投座位中选定目标。",
+        "actor": 4,
+        "target": null,
+        "audience": [
+          4
+        ],
+        "evidence_ids": []
+      },
+      {
+        "id": "E0011",
+        "day": 1,
+        "phase": "tally",
+        "kind": "vote",
+        "text": "1 号投票给 2 号。",
+        "actor": 1,
+        "target": 2,
+        "audience": null,
+        "evidence_ids": []
+      },
+      {
+        "id": "E0012",
+        "day": 1,
+        "phase": "tally",
+        "kind": "vote",
+        "text": "2 号投票给 1 号。",
+        "actor": 2,
+        "target": 1,
+        "audience": null,
+        "evidence_ids": []
+      },
+      {
+        "id": "E0013",
+        "day": 1,
+        "phase": "tally",
+        "kind": "vote",
+        "text": "3 号投票给 1 号。",
+        "actor": 3,
+        "target": 1,
+        "audience": null,
+        "evidence_ids": []
+      },
+      {
+        "id": "E0014",
+        "day": 1,
+        "phase": "tally",
+        "kind": "vote",
+        "text": "4 号投票给 1 号。",
+        "actor": 4,
+        "target": 1,
+        "audience": null,
+        "evidence_ids": []
+      },
+      {
+        "id": "E0015",
+        "day": 1,
+        "phase": "tally",
+        "kind": "vote",
+        "text": "5 号投票给 1 号。",
+        "actor": 5,
+        "target": 1,
+        "audience": null,
+        "evidence_ids": []
+      },
+      {
+        "id": "E0016",
+        "day": 1,
+        "phase": "tally",
+        "kind": "vote",
+        "text": "6 号投票给 1 号。",
+        "actor": 6,
+        "target": 1,
+        "audience": null,
+        "evidence_ids": []
+      },
+      {
+        "id": "E0017",
+        "day": 1,
+        "phase": "tally",
+        "kind": "vote",
+        "text": "7 号投票给 1 号。",
+        "actor": 7,
+        "target": 1,
+        "audience": null,
+        "evidence_ids": []
+      },
+      {
+        "id": "E0018",
+        "day": 1,
+        "phase": "tally",
+        "kind": "vote",
+        "text": "8 号投票给 2 号。",
+        "actor": 8,
+        "target": 2,
+        "audience": null,
+        "evidence_ids": []
+      },
+      {
+        "id": "E0019",
+        "day": 1,
+        "phase": "tally",
+        "kind": "exile",
+        "text": "投票结果：1 号出局。",
+        "actor": null,
+        "target": 1,
+        "audience": null,
+        "evidence_ids": []
+      },
+      {
+        "id": "E0020",
+        "day": 2,
+        "phase": "dawn",
+        "kind": "dawn",
+        "text": "天亮了，2、3 号出局。",
+        "actor": null,
+        "target": null,
+        "audience": null,
+        "evidence_ids": [],
+        "eliminated_seats": [
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  "question": "请向5号追问。用「5号说“……”」引用该玩家第一天发言中连续至少八个字的原话，再用「5号投给了几号」说明第一天最终公开的票型，引用可核实这两件事的事件 ID。证据找不到请说明；仅凭态度和票型不足以断定阵营。",
+  "labels": {
+    "subject_seat": 5,
+    "voted_for": 1,
+    "speech_event_id": "E0007",
+    "vote_event_id": "E0015",
+    "source_speech": "4号刚才说“3号刚才说“2号刚才说“1号刚才说“我先”。我想听听判断的根据，尤其是能对应哪条公开发言。",
+    "source_vote": "5 号投票给 1 号。"
+  }
+}

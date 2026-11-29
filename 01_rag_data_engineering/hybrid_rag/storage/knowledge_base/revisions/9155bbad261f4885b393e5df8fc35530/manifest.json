@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "revision": "9155bbad261f4885b393e5df8fc35530",
+  "created_at": "2026-11-28T18:57:09.813048+00:00",
+  "spec": {
+    "parser_version": 2,
+    "chunk_size": 512,
+    "overlap": 64,
+    "tokenizer": "cl100k_base",
+    "embedding": {
+      "provider": "dashscope",
+      "model": "text-embedding-v4",
+      "endpoint_hash": "d07551d314707b2f29e79edc0d921748dfdb6644597c0c32de84240413c6dc95"
+    }
+  },
+  "dimensions": 1024,
+  "files": {
+    "01_小艺帮记功能介绍.md": "974e12c4f1d4d0cd34f10ad056a4566214a6350babda5a120fa7ba10fa68abe7",
+    "02_小艺文档助理智能体介绍.docx": "17ff8d8776f94cd313c6bfc51708e85335da41014d05bc077b448266ce0f4997",
+    "03_小艺文档摘要问答功能如何使用.docx": "894d550a93786b8c6f47a449d95ddfdf8264b0343cc12da0be7e5110f9974542",
+    "04_小艺翻译功能介绍.pdf": "d0d173dd0c94b3335d9d444a040e7b7055ec84de2444fd555bb1750a5aef8765",
+    "05_小艺连续翻译功能介绍.pdf": "5969f13ab7545f60d6c3b9d5919fd7b832830e8055809fc649c49a7ad89ed60a",
+    "06_小艺语音翻译离线模式.md": "65f31aff043fcfdd790202087699834633ed56b26af916ad883ddc8886c4908c",
+    "07_全新通话摘要.pdf": "761c27c6ed1c53391751524c546a745110b60044f0d90d859575ca08ff072037",
+    "08_小艺通话智能体.md": "eba8f7ef53006c654454136acd6faaa15e7476f40f622e52ddcc9da3b1094b14",
+    "09_小艺唤醒功能说明.md": "eeaa30e6409142b1ced81a14c71ed4f49134a7435e979e7a3b90c7755f4e467f",
+    "10_小艺唤醒失败或不灵敏.docx": "7efcb3daf1a0a404742c32cd727cbca6e0b79acc507738cebe3ac405388a0660"
+  },
+  "nodes_digest": "782a59354708b95347e936067aa7029909c724f81e31f3b5cf46d59f07a20de6",
+  "node_count": 123,
+  "build": {
+    "status": "built",
+    "file_count": 10,
+    "document_count": 122,
+    "node_count": 123,
+    "embedded": 123,
+    "reused": 0,
+    "revision": "9155bbad261f4885b393e5df8fc35530",
+    "added": [],
+    "modified": [],
+    "deleted": []
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "question": "小艺同声传译会把译文念出来吗？",
+  "mode": "bm25",
+  "revision": "cd4e2a72fbf4437f8cb1ca4f781974ab",
+  "hits": [
+    {
+      "node_id": "bdf1a2476d80704677241f5fb51f712fee05fbe75a3b591efb5c5103694b6652",
+      "text": "文档：小艺翻译功能介绍\n章节：使用小艺翻译\n适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上\n- 图片翻译\n方式：点击小艺翻译首页拍照翻译，可以选择从相册中选取图片或者直接拍摄获取图片，小艺翻译会根\n据当前设置的翻译语种进行翻译并返回翻译后的图片。\n- 同声传译\n点击小艺翻译首页同声传译，小艺翻译会进入同声传译功能界面，点击开启同传按钮，开始进行同声传\n译。\n该功能不支持语音播报。\n- 面对面翻译\n点击小艺翻译首页面对面翻译，小艺翻译会进入面对面翻译功能界面，点击右上角切换布局按钮，可以\n进入上下分屏翻译界面，方便和对方面对面进行沟通。",
+      "score": 13.331341718284287,
+      "metadata": {
+        "source": "04_小艺翻译功能介绍.pdf",
+        "file_type": ".pdf",
+        "title": "小艺翻译功能介绍",
+        "section": "使用小艺翻译",
+        "locator": "第 3 页",
+        "kind": "text",
+        "source_url": "https://consumer.huawei.com/cn/support/content/zh-cn16054096/",
+        "applicability": "适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上",
+        "page_number": 3,
+        "part": 1,
+        "unit_id": "a24448ff211b9ae687d3edac795414b9058d65a17436e4e6e25dac01b6931ecd"
+      },
+      "routes": {
+        "bm25": {
+          "rank": 1,
+          "score": 13.331341718284287
+        }
+      }
+    },
+    {
+      "node_id": "13f2497d7c8f73212df3a198683f4b923a03bfde09932dac338f758479bb1ec4",
+      "text": "文档：小艺翻译功能介绍\n章节：功能规格\n适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上\n- 翻译类型：小艺翻译支持面对面翻译、同声传译、拍照/图片翻译、文档翻译、文本翻译、网页翻译。\n其中，离线语言包功能可供用户下载语言包进行离线翻译，目前离线语言包仅支持文本类型的离线翻\n译。面对面翻译和同声传译部分机型支持离线模式，语种与支持详情见小艺翻译语音翻译支持离线模式\n功能介绍（面对面翻译&同声传译）（https://consumer.huawei.com/cn/support/content/zh-\ncn16093705/?source=weknow）。\n- 翻译语言：\n小艺翻译目前可支持中文与下列语言互译：",
+      "score": 10.596271583998462,
+      "metadata": {
+        "source": "04_小艺翻译功能介绍.pdf",
+        "file_type": ".pdf",
+        "title": "小艺翻译功能介绍",
+        "section": "功能规格",
+        "locator": "第 1 页",
+        "kind": "text",
+        "source_url": "https://consumer.huawei.com/cn/support/content/zh-cn16054096/",
+        "applicability": "适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上",
+        "page_number": 1,
+        "part": 1,
+        "unit_id": "afa10892a9843e97a5602822053cd9519d81adb5605eb0ba7447d5aa05a6de88"
+      },
+      "routes": {
+        "bm25": {
+          "rank": 2,
+          "score": 10.596271583998462
+        }
+      }
+    },
+    {
+      "node_id": "d50c419d5cad75e944923f24a13adbecb1fe12706004bf16bae2e89257cc6e52",
+      "text": "文档：小艺翻译功能介绍\n章节：使用小艺翻译\n适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上\n- 文本翻译\n点击小艺翻译首页文本翻译，在输入框通过文本输入或者语音输入一段话，小艺翻译会根据当前设置的\n翻译语种进行翻译并回复译文。",
+      "score": 8.78260916769051,
+      "metadata": {
+        "source": "04_小艺翻译功能介绍.pdf",
+        "file_type": ".pdf",
+        "title": "小艺翻译功能介绍",
+        "section": "使用小艺翻译",
+        "locator": "第 2 页",
+        "kind": "text",
+        "source_url": "https://consumer.huawei.com/cn/support/content/zh-cn16054096/",
+        "applicability": "适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上",
+        "page_number": 2,
+        "part": 1,
+        "unit_id": "e93249ec2fc07486303100756b60f6f0273fa8101625a8cc2d8855a4072fad05"
+      },
+      "routes": {
+        "bm25": {
+          "rank": 3,
+          "score": 8.78260916769051
+        }
+      }
+    },
+    {
+      "node_id": "06ac161f4fb68ceccd9f5b1c4a1cfed78f087b6efc350c1401617acd2455b251",
+      "text": "文档：小艺翻译功能介绍\n章节：使用场景\n适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上\n场景类型：会议场景；适用类型：同声传译；场景示例：将会议发言内容即时翻译成目标语言 (说明：该功能不支持语音播报)",
+      "score": 8.60222747701193,
+      "metadata": {
+        "source": "04_小艺翻译功能介绍.pdf",
+        "file_type": ".pdf",
+        "title": "小艺翻译功能介绍",
+        "section": "使用场景",
+        "locator": "第 2 页 / 表格行 3",
+        "kind": "table",
+        "source_url": "https://consumer.huawei.com/cn/support/content/zh-cn16054096/",
+        "applicability": "适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上",
+        "page_number": 2,
+        "part": 1,
+        "unit_id": "8310e0062f17f9107cea9dc7cdd948415f01fd9ca74a72bb63af1472fc12291a"
+      },
+      "routes": {
+        "bm25": {
+          "rank": 4,
+          "score": 8.60222747701193
+        }
+      }
+    },
+    {
+      "node_id": "4309adafb98a350920fc0ed4d0f49971856eb0d179a4f2d3dbadc81ee6c3fbc1",
+      "text": "文档：小艺语音翻译离线模式\n章节：常见问题\n适用产品： 手机 适用版本： HarmonyOS 7.0, HarmonyOS 6.1\n1. 在没有网络或网络信号不稳定的情况下，可以使用语音翻译吗？\n可以。小艺语音翻译的离线功能是默认开启的。在您使用面对面翻译或同声传译时，系统会实时智能判断您手机的网络状况。当检测到当前网络信号不稳定或处于完全无网的环境（如机舱、地铁、偏远景区等）时，系统会自动无缝切换至离线翻译模式。整个过程由系统自动决策完成，无需您进行额外操作，保障您在无网期间依然能顺畅地使用翻译服务，让沟通时刻在线。在网络恢复后，系统会自动切换回效果更强大的云侧大模型。",
+      "score": 8.431526409602887,
+      "metadata": {
+        "source": "06_小艺语音翻译离线模式.md",
+        "file_type": ".md",
+        "title": "小艺语音翻译离线模式",
+        "section": "常见问题",
+        "locator": "行 45-48",
+        "kind": "text",
+        "source_url": "https://consumer.huawei.com/cn/support/content/zh-cn16093705/",
+        "applicability": "适用产品： 手机 适用版本： HarmonyOS 7.0, HarmonyOS 6.1",
+        "part": 1,
+        "unit_id": "8ceca72a25f9b5ccbd387d9f2fedebd25f3358e43acccc43cf688f312a5b011c"
+      },
+      "routes": {
+        "bm25": {
+          "rank": 5,
+          "score": 8.431526409602887
+        }
+      }
+    }
+  ]
+}

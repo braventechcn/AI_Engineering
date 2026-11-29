@@ -1,0 +1,36 @@
+{
+  "game_id": "live",
+  "decisions": 16,
+  "by_action": {
+    "night": 2,
+    "speech": 7,
+    "vote": 7
+  },
+  "provider_calls": {
+    "deepseek/deepseek-flash": 16
+  },
+  "model_calls": 16,
+  "failed_requests": 0,
+  "calls_missing_usage": 0,
+  "calls_missing_cache_count": 0,
+  "input_tokens": 13337,
+  "output_tokens": 1809,
+  "cached_input_tokens": 1920,
+  "total_tokens": 15146,
+  "mean_latency_ms": 1307.8,
+  "p95_latency_ms": 2949.3,
+  "observed_request_seconds": 20.92,
+  "cny_per_million_tokens_hit_miss_output": [
+    0.02,
+    1.0,
+    4.0
+  ],
+  "estimated_cost_cny": 0.018691,
+  "gpu": {
+    "client_inference_gpu_count": 0,
+    "provider_gpu_seconds": null,
+    "note": "脚本玩家和检索使用 CPU。远端 API 未报告推理 GPU 型号、显存或占用时长。"
+  },
+  "public_events": 17,
+  "all_events": 35
+}

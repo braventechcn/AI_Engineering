@@ -1,0 +1,615 @@
+{
+  "schema_version": 1,
+  "game_id": "special-live",
+  "mode": "standard",
+  "day": 3,
+  "phase": "finished",
+  "winner": "villagers",
+  "alive": [
+    3,
+    5,
+    7
+  ],
+  "visibility": "public",
+  "players": [
+    {
+      "seat": 1,
+      "personality": "直率，愿意公开修正自己的判断"
+    },
+    {
+      "seat": 2,
+      "personality": "冷静，习惯比较发言和票型"
+    },
+    {
+      "seat": 3,
+      "personality": "敢于质疑，愿意为少数意见辩护"
+    },
+    {
+      "seat": 4,
+      "personality": "擅长归纳，关注观点如何变化"
+    },
+    {
+      "seat": 5,
+      "personality": "简明果断，先表态再给理由"
+    },
+    {
+      "seat": 6,
+      "personality": "善于倾听，喜欢邀请沉默者回应"
+    },
+    {
+      "seat": 7,
+      "personality": "善于追问原话，措辞谨慎"
+    },
+    {
+      "seat": 8,
+      "personality": "温和，常要求别人澄清措辞"
+    }
+  ],
+  "events": [
+    {
+      "id": "E0001",
+      "day": 1,
+      "phase": "night",
+      "kind": "game_opened",
+      "text": "8 人局开始，2 名狼人。首夜正常行动。狼队行动后，预言家每晚可查验其他存活玩家的好人或狼人阵营。女巫在狼队与查验阶段后行动；解药和毒药各一瓶，每夜至多使用一瓶。有解药才知刀口，不可自救，可毒任一存活席。猎人遭狼袭或被投出后可向一名存活玩家开枪，也可弃枪；中毒时无法开枪。同夜狼袭与中毒均命中按中毒处理。结算猎枪后判胜。天亮同时公布出局者。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。",
+      "actor": null,
+      "target": null,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0002",
+      "day": 1,
+      "phase": "dawn",
+      "kind": "dawn",
+      "text": "天亮了，昨夜无人出局。",
+      "actor": null,
+      "target": null,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0003",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "天亮无人出局，说明女巫大概率用了解药救人，刀口信息只有狼队知道。我作为普通村民只能从公开信息推：首夜没死人，场上没人有验人结果可报，今天发言要盯谁在急着带节奏、谁在含糊躲票。我建议先听2、3、5、6、7的表态，谁只给结论不给理由就重点追问。",
+      "actor": 1,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0002"
+      ]
+    },
+    {
+      "id": "E0004",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "1号把无人出局直接归因女巫解药，方向可以，但别把可能性说成定论。我这边先不给结论，重点听3、5、6、7：谁只重复“没死人”却不点人、不给理由，我就先记着。1号既然建议听我们表态，也请说清你目前最怀疑谁、依据是什么。",
+      "actor": 2,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0002",
+        "E0003"
+      ]
+    },
+    {
+      "id": "E0005",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "我先接2号的追问：1号说女巫大概率用解药，这是推测不是定论，我同意别急着锁死。我目前更在意1号——他先给归因再让别人表态，自己却没点最怀疑谁。请1号明确回答：你现在最怀疑哪一席，理由是什么？另外5、6、7也别只重复“没死人”，各自点一个怀疑对象。",
+      "actor": 3,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0002",
+        "E0003",
+        "E0004"
+      ]
+    },
+    {
+      "id": "E0006",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "我归纳一下：1号先归因解药，被2、3追问后仍未点人；3号追问有力，但自己也没给怀疑对象。我目前较在意1号，不确定。请1号现在明确：最怀疑哪席、理由是什么；3号也补一个怀疑对象。5、6、7别只跟“没死人”，各点一人并说依据。",
+      "actor": 4,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0003",
+        "E0004",
+        "E0005"
+      ]
+    },
+    {
+      "id": "E0007",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "我先表态：1号被追问后仍不点人，最可疑；但3、4也只催别人、自己没给怀疑对象。我怀疑1号，理由是他先下“女巫用解药”的定论又不承担指认。请1号现在明确最怀疑哪席、依据是什么；3号也补一个怀疑对象。6、7别只跟“没死人”，各点一人。",
+      "actor": 5,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0003",
+        "E0004",
+        "E0005",
+        "E0006"
+      ]
+    },
+    {
+      "id": "E0008",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "我是预言家，首夜查验2号，结果是好人。1号被多人追问仍不点怀疑对象，确实值得盯；但我更想请7号表态：前面几轮你一直没开口，现在请点一个怀疑对象并说依据。2号我认好，3、4、5的追问方向先记着，别只催别人。",
+      "actor": 6,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0002",
+        "E0003",
+        "E0004",
+        "E0005",
+        "E0006",
+        "E0007"
+      ]
+    },
+    {
+      "id": "E0009",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "6号跳预言家给2号金水，我先记下，但今天不能只靠这一句定人。我追问1号：你到现在还没点最怀疑谁，理由是什么？另外6号既然认2号好，请说清你目前第二怀疑谁、依据哪句原话。",
+      "actor": 7,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0003",
+        "E0004",
+        "E0005",
+        "E0008"
+      ]
+    },
+    {
+      "id": "E0010",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "6号跳预言家给2号金水，这条信息先记下。我比较在意的是1号：被2、3、4、5、7连续追问，到现在还没点出最怀疑谁，理由也一直没落地。请1号现在明确一个怀疑对象和依据，别再用“听大家表态”带过去。另外7号只追问别人，自己也该补一个怀疑对象。",
+      "actor": 8,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0003",
+        "E0006",
+        "E0007",
+        "E0009"
+      ]
+    },
+    {
+      "id": "E0011",
+      "day": 1,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "1 号投票给 7 号。",
+      "actor": 1,
+      "target": 7,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0012",
+      "day": 1,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "2 号投票给 1 号。",
+      "actor": 2,
+      "target": 1,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0013",
+      "day": 1,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "3 号投票给 1 号。",
+      "actor": 3,
+      "target": 1,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0014",
+      "day": 1,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "4 号投票给 1 号。",
+      "actor": 4,
+      "target": 1,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0015",
+      "day": 1,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "5 号投票给 1 号。",
+      "actor": 5,
+      "target": 1,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0016",
+      "day": 1,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "6 号投票给 1 号。",
+      "actor": 6,
+      "target": 1,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0017",
+      "day": 1,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "7 号投票给 1 号。",
+      "actor": 7,
+      "target": 1,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0018",
+      "day": 1,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "8 号投票给 1 号。",
+      "actor": 8,
+      "target": 1,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0019",
+      "day": 1,
+      "phase": "tally",
+      "kind": "exile",
+      "text": "投票结果：1 号出局。",
+      "actor": null,
+      "target": 1,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0020",
+      "day": 2,
+      "phase": "dawn",
+      "kind": "dawn",
+      "text": "天亮了，6 号出局。",
+      "actor": null,
+      "target": 6,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0021",
+      "day": 2,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "4号昨天归纳得清楚，也把票投给1号，表面一致。但我想请4号补一句：你当时说较在意1号却标“不确定”，除了1号，你第二怀疑谁？还有6号昨夜出局，他给2号金水，狼为何先刀他，4号怎么看？",
+      "actor": 2,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0006",
+        "E0014",
+        "E0020"
+      ]
+    },
+    {
+      "id": "E0022",
+      "day": 2,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "5号昨天先点1号可疑，也催我和4号补怀疑对象，最后票投1号，立场前后一致，我不觉得他躲票。现在6号出局，他给2号金水，狼先刀预言家，2号身份反而更值得盯。请2号回答：除了让我追问4号，你自己第二怀疑谁？别只借6号金水站台。",
+      "actor": 3,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0007",
+        "E0015",
+        "E0020",
+        "E0021"
+      ]
+    },
+    {
+      "id": "E0023",
+      "day": 2,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "7号昨天追问1号要怀疑对象，自己却没补上，被8号点后才在票上跟投1号，立场有点被动。现在6号被刀，2号金水更该被追问。我问7号：你昨天最怀疑谁、为什么投1号？今天你第二怀疑谁？别只跟着票走。",
+      "actor": 4,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0009",
+        "E0017",
+        "E0020"
+      ]
+    },
+    {
+      "id": "E0024",
+      "day": 2,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "先接4号：7号昨天确实被8号点后才补票，立场偏被动，今天得让他把第二怀疑说清。我更在意8号——昨天追问1号很积极，最后也投了1号，但6号被刀后金水2号成了焦点，8号自己除了跟票有没有独立判断？请8号明确：今天最怀疑谁、依据哪句原话，别只重复昨天的追问。",
+      "actor": 5,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0010",
+        "E0018",
+        "E0020",
+        "E0023"
+      ]
+    },
+    {
+      "id": "E0025",
+      "day": 2,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "3号今天说5号立场前后一致，可昨天5号只是催人表态，没见他明确点过1号；倒是3号自己追问完1号就投了1号。我想请3号说清：你判断5号“先点1号”依据哪句原话？另外你昨天投1号前，最怀疑他的具体理由是什么？别只给结论。",
+      "actor": 7,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0005",
+        "E0013",
+        "E0022",
+        "E0024"
+      ]
+    },
+    {
+      "id": "E0026",
+      "day": 2,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "4号今天让我追问7号，方向我认，但4号自己昨天的票也值得核一下：他说较在意1号却只写“不确定”，最后跟票投1号，理由没落地。我请4号说清：昨天投1号前最怀疑他的具体依据是什么？今天除了7号，你第二怀疑谁？别把追问都推给别人。",
+      "actor": 8,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0006",
+        "E0014",
+        "E0023"
+      ]
+    },
+    {
+      "id": "E0027",
+      "day": 2,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "2 号投票给 4 号。",
+      "actor": 2,
+      "target": 4,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0028",
+      "day": 2,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "3 号投票给 8 号。",
+      "actor": 3,
+      "target": 8,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0029",
+      "day": 2,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "4 号投票给 7 号。",
+      "actor": 4,
+      "target": 7,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0030",
+      "day": 2,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "5 号投票给 4 号。",
+      "actor": 5,
+      "target": 4,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0031",
+      "day": 2,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "7 号投票给 3 号。",
+      "actor": 7,
+      "target": 3,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0032",
+      "day": 2,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "8 号投票给 4 号。",
+      "actor": 8,
+      "target": 4,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0033",
+      "day": 2,
+      "phase": "tally",
+      "kind": "exile",
+      "text": "投票结果：4 号出局。",
+      "actor": null,
+      "target": 4,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0034",
+      "day": 3,
+      "phase": "dawn",
+      "kind": "dawn",
+      "text": "天亮了，2 号出局。",
+      "actor": null,
+      "target": 2,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0035",
+      "day": 3,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "8号，昨天你追问4号票1号的依据，最后自己投了4号，可4号出局是好人——你这票的独立判断到底落在哪句原话上？今天2号被刀，场上只剩我们四个，你先把昨天投4号的具体理由说清，再点出今天最怀疑谁。别只重复追问别人。",
+      "actor": 3,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0026",
+        "E0032",
+        "E0033",
+        "E0034"
+      ]
+    },
+    {
+      "id": "E0036",
+      "day": 3,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "先接3号：你问8号投4号的依据，这我认同，但你自己昨天投1号的具体理由也没说清。现在只剩四人，7号连续两天被追问第二怀疑，今天必须明确：你最怀疑谁、依据哪句原话？别再用追问别人代替表态。我这边先记着7号立场被动，今天谁给不出独立判断，我就投谁。",
+      "actor": 5,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0023",
+        "E0025",
+        "E0031",
+        "E0035"
+      ]
+    },
+    {
+      "id": "E0037",
+      "day": 3,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "接5号：你说我昨天投1号理由没讲清，这点我认，我补——1号先给归因却不肯点最怀疑谁，我票他就是冲这个。现在请5号回答：你昨天最后投1号，跟我理由是否一致？另外8号昨天投4号的具体依据仍没给，今天必须点出最怀疑谁。",
+      "actor": 7,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0013",
+        "E0022",
+        "E0035",
+        "E0036"
+      ]
+    },
+    {
+      "id": "E0038",
+      "day": 3,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "7号补了投1号的理由，这点我记下。但5号你连着两天追着7号要第二怀疑，自己昨天投4号的原话依据还没点过，今天最怀疑谁也没明确。现在只剩四人，我请你先说清：今天你最怀疑谁、依据哪句原话？别只拿“谁给不出独立判断就投谁”代替表态。",
+      "actor": 8,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0030",
+        "E0036",
+        "E0037"
+      ]
+    },
+    {
+      "id": "E0039",
+      "day": 3,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "3 号投票给 8 号。",
+      "actor": 3,
+      "target": 8,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0040",
+      "day": 3,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "5 号投票给 8 号。",
+      "actor": 5,
+      "target": 8,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0041",
+      "day": 3,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "7 号投票给 3 号。",
+      "actor": 7,
+      "target": 3,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0042",
+      "day": 3,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "8 号投票给 5 号。",
+      "actor": 8,
+      "target": 5,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0043",
+      "day": 3,
+      "phase": "tally",
+      "kind": "exile",
+      "text": "投票结果：8 号出局。",
+      "actor": null,
+      "target": 8,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0044",
+      "day": 3,
+      "phase": "finished",
+      "kind": "game_over",
+      "text": "村民阵营获胜。",
+      "actor": null,
+      "target": null,
+      "audience": null,
+      "evidence_ids": []
+    }
+  ]
+}

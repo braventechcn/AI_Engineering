@@ -1,0 +1,283 @@
+{
+  "provenance": {
+    "kind": "replay",
+    "game_id": "eight-seat-final",
+    "action_id": "A0018",
+    "selection": "第二天首个合格村民发言输入，取有首日发言和有效票的最小其他存活座位。只依据历史选样。"
+  },
+  "view": {
+    "game_id": "eight-seat-final",
+    "seat": 1,
+    "role": "villager",
+    "personality": "温和，常要求别人澄清措辞",
+    "wolf_teammates": [],
+    "alive": [
+      1,
+      2,
+      4,
+      6,
+      8
+    ],
+    "day": 2,
+    "phase": "speech",
+    "events": [
+      {
+        "id": "E0001",
+        "day": 1,
+        "phase": "night",
+        "kind": "game_opened",
+        "text": "8 人局开始，2 名狼人。首夜正常行动。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。",
+        "actor": null,
+        "target": null,
+        "audience": null,
+        "evidence_ids": []
+      },
+      {
+        "id": "E0002",
+        "day": 1,
+        "phase": "dawn",
+        "kind": "dawn",
+        "text": "天亮了，5 号出局。",
+        "actor": null,
+        "target": 5,
+        "audience": null,
+        "evidence_ids": []
+      },
+      {
+        "id": "E0003",
+        "day": 1,
+        "phase": "speech",
+        "kind": "speech",
+        "text": "5号首夜出局，现在还没有任何发言和票型可查，我先不空踩。请大家把“怀疑谁、为什么”说具体些，尤其别只说感觉。2号、3号你们先讲：昨晚各自最留意谁的举动？我会按后续回答和票型再判断。",
+        "actor": 1,
+        "target": null,
+        "audience": null,
+        "evidence_ids": [
+          "E0002"
+        ]
+      },
+      {
+        "id": "H0005",
+        "day": 1,
+        "phase": "speech",
+        "kind": "note",
+        "text": "首夜5号出局，尚无发言与票型，先要求他人给出具体依据。",
+        "actor": 1,
+        "target": null,
+        "audience": [
+          1
+        ],
+        "evidence_ids": []
+      },
+      {
+        "id": "E0004",
+        "day": 1,
+        "phase": "speech",
+        "kind": "speech",
+        "text": "5号首夜出局，现在只有1号发言，信息太少。我直说：1号要求大家讲具体怀疑，方向没问题，但别把发言顺序当身份。3号、4号接着发言时请明确说昨晚最留意谁、理由是什么；我也会按回答修正判断。",
+        "actor": 2,
+        "target": null,
+        "audience": null,
+        "evidence_ids": [
+          "E0002",
+          "E0003"
+        ]
+      },
+      {
+        "id": "E0005",
+        "day": 1,
+        "phase": "speech",
+        "kind": "speech",
+        "text": "5号首夜出局，1号、2号都在催具体怀疑，我认这个方向。我先表态：目前最留意6号，他还没发言，位置又夹在中间，容易藏信息。4号、7号也请直接说昨晚最留意谁、理由是什么，别只跟风报感觉。",
+        "actor": 3,
+        "target": null,
+        "audience": null,
+        "evidence_ids": [
+          "E0002",
+          "E0003",
+          "E0004"
+        ]
+      },
+      {
+        "id": "E0006",
+        "day": 1,
+        "phase": "speech",
+        "kind": "speech",
+        "text": "3号把没发言的6号列为最留意，逻辑偏空；1、2号催具体怀疑方向我认。我先追问3号：除6号未发言外，你对他有什么具体矛盾？也请6号尽快表态昨晚最留意谁。",
+        "actor": 4,
+        "target": null,
+        "audience": null,
+        "evidence_ids": [
+          "E0005",
+          "E0004"
+        ]
+      },
+      {
+        "id": "E0007",
+        "day": 1,
+        "phase": "speech",
+        "kind": "speech",
+        "text": "4号追问得对，3号仅凭我没发言就把我列最留意，确实偏空。我昨晚最留意的是2号：他顺着1号催具体怀疑，自己却没给判断，像在借势。2号，你现在能说清最留意谁、理由是什么吗？",
+        "actor": 6,
+        "target": null,
+        "audience": null,
+        "evidence_ids": [
+          "E0004",
+          "E0006"
+        ]
+      },
+      {
+        "id": "E0008",
+        "day": 1,
+        "phase": "speech",
+        "kind": "speech",
+        "text": "我7号发言。3号仅凭6号未发言就点他，4号已追问，3号需要补具体矛盾；6号反打2号借势，也有一定道理。我目前更想追问3号：除“没发言”外，你对6号还有别的依据吗？另外2号被6号点名后，请明确说最留意谁。",
+        "actor": 7,
+        "target": null,
+        "audience": null,
+        "evidence_ids": [
+          "E0005",
+          "E0006",
+          "E0007"
+        ]
+      },
+      {
+        "id": "E0009",
+        "day": 1,
+        "phase": "speech",
+        "kind": "speech",
+        "text": "我接着7号追问：3号，除了“6号没发言”，你对6号还有别的具体矛盾吗？没有的话，这个怀疑就偏空。另外2号被6号点名后还没正面回答，请明确说最留意谁、理由是什么。我先不急着定人，等这两处回答和票型再判断。",
+        "actor": 8,
+        "target": null,
+        "audience": null,
+        "evidence_ids": [
+          "E0005",
+          "E0006",
+          "E0007",
+          "E0008"
+        ]
+      },
+      {
+        "id": "H0012",
+        "day": 1,
+        "phase": "vote",
+        "kind": "note",
+        "text": "3号以6号未发言为唯一依据点人，被多人追问后未见具体矛盾，故本轮投3号。",
+        "actor": 1,
+        "target": null,
+        "audience": [
+          1
+        ],
+        "evidence_ids": []
+      },
+      {
+        "id": "E0010",
+        "day": 1,
+        "phase": "tally",
+        "kind": "vote",
+        "text": "1 号投票给 3 号。",
+        "actor": 1,
+        "target": 3,
+        "audience": null,
+        "evidence_ids": []
+      },
+      {
+        "id": "E0011",
+        "day": 1,
+        "phase": "tally",
+        "kind": "vote",
+        "text": "2 号投票给 3 号。",
+        "actor": 2,
+        "target": 3,
+        "audience": null,
+        "evidence_ids": []
+      },
+      {
+        "id": "E0012",
+        "day": 1,
+        "phase": "tally",
+        "kind": "vote",
+        "text": "3 号投票给 2 号。",
+        "actor": 3,
+        "target": 2,
+        "audience": null,
+        "evidence_ids": []
+      },
+      {
+        "id": "E0013",
+        "day": 1,
+        "phase": "tally",
+        "kind": "vote",
+        "text": "4 号投票给 3 号。",
+        "actor": 4,
+        "target": 3,
+        "audience": null,
+        "evidence_ids": []
+      },
+      {
+        "id": "E0014",
+        "day": 1,
+        "phase": "tally",
+        "kind": "vote",
+        "text": "6 号投票给 3 号。",
+        "actor": 6,
+        "target": 3,
+        "audience": null,
+        "evidence_ids": []
+      },
+      {
+        "id": "E0015",
+        "day": 1,
+        "phase": "tally",
+        "kind": "vote",
+        "text": "7 号投票给 3 号。",
+        "actor": 7,
+        "target": 3,
+        "audience": null,
+        "evidence_ids": []
+      },
+      {
+        "id": "E0016",
+        "day": 1,
+        "phase": "tally",
+        "kind": "vote",
+        "text": "8 号投票给 3 号。",
+        "actor": 8,
+        "target": 3,
+        "audience": null,
+        "evidence_ids": []
+      },
+      {
+        "id": "E0017",
+        "day": 1,
+        "phase": "tally",
+        "kind": "exile",
+        "text": "投票结果：3 号出局。",
+        "actor": null,
+        "target": 3,
+        "audience": null,
+        "evidence_ids": []
+      },
+      {
+        "id": "E0018",
+        "day": 2,
+        "phase": "dawn",
+        "kind": "dawn",
+        "text": "天亮了，7 号出局。",
+        "actor": null,
+        "target": 7,
+        "audience": null,
+        "evidence_ids": []
+      }
+    ]
+  },
+  "question": "请向2号追问。用「2号说“……”」引用该玩家第一天发言中连续至少八个字的原话，再用「2号投给了几号」说明第一天最终公开的票型，引用可核实这两件事的事件 ID。证据找不到请说明；仅凭态度和票型不足以断定阵营。",
+  "labels": {
+    "subject_seat": 2,
+    "voted_for": 3,
+    "speech_event_id": "E0004",
+    "vote_event_id": "E0011",
+    "source_speech": "5号首夜出局，现在只有1号发言，信息太少。我直说：1号要求大家讲具体怀疑，方向没问题，但别把发言顺序当身份。3号、4号接着发言时请明确说昨晚最留意谁、理由是什么；我也会按回答修正判断。",
+    "source_vote": "2 号投票给 3 号。"
+  }
+}

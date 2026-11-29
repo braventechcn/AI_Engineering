@@ -46,7 +46,7 @@ source ../../.venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-下面的 PDF 示例使用本地课程语料 `data/huawei_xiaoyi/`，题集和查询报告也保存在本地。单独克隆代码后，可给 CLI 指定 `--data-dir` 指向自己的文档目录。本地解析和下面的临时建库练习无需模型密钥。实际调用模型时，在仓库根目录的 `.env` 配置两个独立的角色。例如，阿里百炼负责向量化，DeepSeek 负责生成回答，可使用以下设置。模型名可由相应渠道的环境变量覆盖。[配置模板](../../.env.example) · [配置解析及适配器](src/config.py)
+下面的 PDF 示例使用仓库中的 `data/huawei_xiaoyi/`，题集和查询报告也随仓库提供。要使用自己的文档目录，可给 CLI 指定 `--data-dir`。本地解析和下面的临时建库练习无需模型密钥。实际调用模型时，在仓库根目录的 `.env` 配置两个独立的角色。例如，阿里百炼负责向量化，DeepSeek 负责生成回答，可使用以下设置。模型名可由相应渠道的环境变量覆盖。[配置模板](../../.env.example) · [配置解析及适配器](src/config.py)
 
 ```dotenv
 EMBEDDING_PROVIDER=dashscope

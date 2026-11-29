@@ -1,0 +1,56 @@
+{
+  "query": "核对2号昨天的发言、立场与最后投票。",
+  "memory_budget": 900,
+  "memory_chars": 899,
+  "retrieved_event_ids": [
+    "E0004",
+    "E0011",
+    "H0005",
+    "E0006",
+    "E0003",
+    "E0009",
+    "E0005",
+    "E0012",
+    "E0010"
+  ],
+  "sdk_history_event_ids": [
+    "E0003",
+    "H0005",
+    "E0004",
+    "E0005",
+    "E0006",
+    "E0009",
+    "E0010",
+    "E0011",
+    "E0012",
+    "E0013",
+    "E0014",
+    "E0015",
+    "E0016",
+    "E0017",
+    "E0018"
+  ],
+  "public_citations": [
+    "E0004",
+    "E0011",
+    "E0017",
+    "E0018"
+  ],
+  "public_sources": {
+    "E0004": "5号首夜出局，现在只有1号发言，信息太少。我直说：1号要求大家讲具体怀疑，方向没问题，但别把发言顺序当身份。3号、4号接着发言时请明确说昨晚最留意谁、理由是什么；我也会按回答修正判断。",
+    "E0011": "2 号投票给 3 号。",
+    "E0017": "投票结果：3 号出局。",
+    "E0018": "天亮了，7 号出局。"
+  },
+  "visible_view_events": 20,
+  "inaccessible_private_event_ids_checked": 36,
+  "verified_history_texts": 15,
+  "matched_source_and_visibility": true,
+  "request_sha256": "33638205c264e577e45c5482ec74d3b2a17d031ba5165515b22be113b3f0d9ba",
+  "provider_response_ids": [
+    "87540807-3d77-4dbb-a283-927a6d830fcd"
+  ],
+  "game_id": "eight-seat-final",
+  "action_id": "A0018",
+  "model": "deepseek-flash"
+}

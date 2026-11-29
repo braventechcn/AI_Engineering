@@ -1,0 +1,297 @@
+{
+  "question": "我想用小艺翻译一份 PDF，大小、字数和页数各有什么限制？",
+  "mode": "hybrid",
+  "revision": "cd4e2a72fbf4437f8cb1ca4f781974ab",
+  "hits": [
+    {
+      "node_id": "9a62c2d9871e30fa556e03c3c27389c8be8f911ce94ffccb65de0410a9ccc6e9",
+      "text": "文档：小艺翻译功能介绍\n章节：使用小艺翻译\n适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上\n文档类型：.xls/xlsx；大小限制：30M；字数限制：最多50w字；页数限制：无",
+      "score": 0.032266458495966696,
+      "metadata": {
+        "source": "04_小艺翻译功能介绍.pdf",
+        "file_type": ".pdf",
+        "title": "小艺翻译功能介绍",
+        "section": "使用小艺翻译",
+        "locator": "第 3 页 / 表格行 5",
+        "kind": "table",
+        "source_url": "https://consumer.huawei.com/cn/support/content/zh-cn16054096/",
+        "applicability": "适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上",
+        "page_number": 3,
+        "part": 1,
+        "unit_id": "22ba0f45725e3a70283850cdfd6edde1497b8855a6de276ac7a2b18f5c06eb94"
+      },
+      "routes": {
+        "vector": {
+          "rank": 1,
+          "score": 0.6932823388666558
+        },
+        "bm25": {
+          "rank": 3,
+          "score": 19.21213270379726
+        }
+      }
+    },
+    {
+      "node_id": "c8bedb5d0eddef3f3b293b7d64e51929676002c1c581c9dcf6849962851167b2",
+      "text": "文档：小艺翻译功能介绍\n章节：使用小艺翻译\n适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上\n文档类型：.doc/.docx；大小限制：150M；字数限制：最多50w字；页数限制：无",
+      "score": 0.031754032258064516,
+      "metadata": {
+        "source": "04_小艺翻译功能介绍.pdf",
+        "file_type": ".pdf",
+        "title": "小艺翻译功能介绍",
+        "section": "使用小艺翻译",
+        "locator": "第 3 页 / 表格行 3",
+        "kind": "table",
+        "source_url": "https://consumer.huawei.com/cn/support/content/zh-cn16054096/",
+        "applicability": "适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上",
+        "page_number": 3,
+        "part": 1,
+        "unit_id": "cbae9fc6a8ab02678279085ab0f68361d23ff1c0a8531422362464ffb260bcdc"
+      },
+      "routes": {
+        "vector": {
+          "rank": 2,
+          "score": 0.6897395618590216
+        },
+        "bm25": {
+          "rank": 4,
+          "score": 19.21213270379726
+        }
+      }
+    },
+    {
+      "node_id": "22f4cf67d38c8eee76afbea52199f91ccbc0d9924bb44b133b2049aa19fc2013",
+      "text": "文档：小艺翻译功能介绍\n章节：使用小艺翻译\n适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上\n文档类型：.pdf；大小限制：150M；字数限制：最多50w字；页数限制：最多100页",
+      "score": 0.03131881575727918,
+      "metadata": {
+        "source": "04_小艺翻译功能介绍.pdf",
+        "file_type": ".pdf",
+        "title": "小艺翻译功能介绍",
+        "section": "使用小艺翻译",
+        "locator": "第 3 页 / 表格行 2",
+        "kind": "table",
+        "source_url": "https://consumer.huawei.com/cn/support/content/zh-cn16054096/",
+        "applicability": "适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上",
+        "page_number": 3,
+        "part": 1,
+        "unit_id": "77eaa3628e5609d72e1e28c05d1befae789c398cdc0f705295627b3b11fcdd03"
+      },
+      "routes": {
+        "vector": {
+          "rank": 7,
+          "score": 0.6601937035682715
+        },
+        "bm25": {
+          "rank": 1,
+          "score": 22.43010176750986
+        }
+      }
+    },
+    {
+      "node_id": "cca83a7a207a147fb04b113839eeefd9907209bd9614ea9da40705bcee939f97",
+      "text": "文档：小艺翻译功能介绍\n章节：使用小艺翻译\n适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上\n文档类型：.ppt/pptx；大小限制：150M；字数限制：最多50w字；页数限制：最多100页",
+      "score": 0.03076923076923077,
+      "metadata": {
+        "source": "04_小艺翻译功能介绍.pdf",
+        "file_type": ".pdf",
+        "title": "小艺翻译功能介绍",
+        "section": "使用小艺翻译",
+        "locator": "第 3 页 / 表格行 4",
+        "kind": "table",
+        "source_url": "https://consumer.huawei.com/cn/support/content/zh-cn16054096/",
+        "applicability": "适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上",
+        "page_number": 3,
+        "part": 1,
+        "unit_id": "abb74930b56de03c2ae5bf9e5bfb38b647ed6a71db952c63e32138ac525cd228"
+      },
+      "routes": {
+        "vector": {
+          "rank": 5,
+          "score": 0.6727304154562158
+        },
+        "bm25": {
+          "rank": 5,
+          "score": 18.987954008432602
+        }
+      }
+    },
+    {
+      "node_id": "3b7087a0e18f062585ca0136dccc26340926b2eb2e63ef6be3195fd3f810e71b",
+      "text": "文档：小艺翻译功能介绍\n章节：使用小艺翻译\n适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上\n文档类型：.txt；大小限制：3M；字数限制：最多50w字；页数限制：无",
+      "score": 0.02946236559139785,
+      "metadata": {
+        "source": "04_小艺翻译功能介绍.pdf",
+        "file_type": ".pdf",
+        "title": "小艺翻译功能介绍",
+        "section": "使用小艺翻译",
+        "locator": "第 3 页 / 表格行 6",
+        "kind": "table",
+        "source_url": "https://consumer.huawei.com/cn/support/content/zh-cn16054096/",
+        "applicability": "适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上",
+        "page_number": 3,
+        "part": 1,
+        "unit_id": "84712af64371a31e8f5afbeca00835b91e25db56c66946885bb49fd34f54d3c2"
+      },
+      "routes": {
+        "vector": {
+          "rank": 15,
+          "score": 0.6452359893011559
+        },
+        "bm25": {
+          "rank": 2,
+          "score": 19.326373907786106
+        }
+      }
+    }
+  ],
+  "generation": {
+    "status": "answered",
+    "answer": "小艺翻译支持 PDF 文件，大小限制为 150MB，字数最多 50 万字，页数最多 100 页[3]。",
+    "citations": [
+      3
+    ],
+    "evidence": [
+      {
+        "node_id": "9a62c2d9871e30fa556e03c3c27389c8be8f911ce94ffccb65de0410a9ccc6e9",
+        "text": "文档：小艺翻译功能介绍\n章节：使用小艺翻译\n适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上\n文档类型：.xls/xlsx；大小限制：30M；字数限制：最多50w字；页数限制：无",
+        "score": 0.032266458495966696,
+        "metadata": {
+          "source": "04_小艺翻译功能介绍.pdf",
+          "file_type": ".pdf",
+          "title": "小艺翻译功能介绍",
+          "section": "使用小艺翻译",
+          "locator": "第 3 页 / 表格行 5",
+          "kind": "table",
+          "source_url": "https://consumer.huawei.com/cn/support/content/zh-cn16054096/",
+          "applicability": "适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上",
+          "page_number": 3,
+          "part": 1,
+          "unit_id": "22ba0f45725e3a70283850cdfd6edde1497b8855a6de276ac7a2b18f5c06eb94"
+        },
+        "routes": {
+          "vector": {
+            "rank": 1,
+            "score": 0.6932823388666558
+          },
+          "bm25": {
+            "rank": 3,
+            "score": 19.21213270379726
+          }
+        }
+      },
+      {
+        "node_id": "c8bedb5d0eddef3f3b293b7d64e51929676002c1c581c9dcf6849962851167b2",
+        "text": "文档：小艺翻译功能介绍\n章节：使用小艺翻译\n适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上\n文档类型：.doc/.docx；大小限制：150M；字数限制：最多50w字；页数限制：无",
+        "score": 0.031754032258064516,
+        "metadata": {
+          "source": "04_小艺翻译功能介绍.pdf",
+          "file_type": ".pdf",
+          "title": "小艺翻译功能介绍",
+          "section": "使用小艺翻译",
+          "locator": "第 3 页 / 表格行 3",
+          "kind": "table",
+          "source_url": "https://consumer.huawei.com/cn/support/content/zh-cn16054096/",
+          "applicability": "适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上",
+          "page_number": 3,
+          "part": 1,
+          "unit_id": "cbae9fc6a8ab02678279085ab0f68361d23ff1c0a8531422362464ffb260bcdc"
+        },
+        "routes": {
+          "vector": {
+            "rank": 2,
+            "score": 0.6897395618590216
+          },
+          "bm25": {
+            "rank": 4,
+            "score": 19.21213270379726
+          }
+        }
+      },
+      {
+        "node_id": "22f4cf67d38c8eee76afbea52199f91ccbc0d9924bb44b133b2049aa19fc2013",
+        "text": "文档：小艺翻译功能介绍\n章节：使用小艺翻译\n适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上\n文档类型：.pdf；大小限制：150M；字数限制：最多50w字；页数限制：最多100页",
+        "score": 0.03131881575727918,
+        "metadata": {
+          "source": "04_小艺翻译功能介绍.pdf",
+          "file_type": ".pdf",
+          "title": "小艺翻译功能介绍",
+          "section": "使用小艺翻译",
+          "locator": "第 3 页 / 表格行 2",
+          "kind": "table",
+          "source_url": "https://consumer.huawei.com/cn/support/content/zh-cn16054096/",
+          "applicability": "适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上",
+          "page_number": 3,
+          "part": 1,
+          "unit_id": "77eaa3628e5609d72e1e28c05d1befae789c398cdc0f705295627b3b11fcdd03"
+        },
+        "routes": {
+          "vector": {
+            "rank": 7,
+            "score": 0.6601937035682715
+          },
+          "bm25": {
+            "rank": 1,
+            "score": 22.43010176750986
+          }
+        }
+      },
+      {
+        "node_id": "cca83a7a207a147fb04b113839eeefd9907209bd9614ea9da40705bcee939f97",
+        "text": "文档：小艺翻译功能介绍\n章节：使用小艺翻译\n适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上\n文档类型：.ppt/pptx；大小限制：150M；字数限制：最多50w字；页数限制：最多100页",
+        "score": 0.03076923076923077,
+        "metadata": {
+          "source": "04_小艺翻译功能介绍.pdf",
+          "file_type": ".pdf",
+          "title": "小艺翻译功能介绍",
+          "section": "使用小艺翻译",
+          "locator": "第 3 页 / 表格行 4",
+          "kind": "table",
+          "source_url": "https://consumer.huawei.com/cn/support/content/zh-cn16054096/",
+          "applicability": "适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上",
+          "page_number": 3,
+          "part": 1,
+          "unit_id": "abb74930b56de03c2ae5bf9e5bfb38b647ed6a71db952c63e32138ac525cd228"
+        },
+        "routes": {
+          "vector": {
+            "rank": 5,
+            "score": 0.6727304154562158
+          },
+          "bm25": {
+            "rank": 5,
+            "score": 18.987954008432602
+          }
+        }
+      },
+      {
+        "node_id": "3b7087a0e18f062585ca0136dccc26340926b2eb2e63ef6be3195fd3f810e71b",
+        "text": "文档：小艺翻译功能介绍\n章节：使用小艺翻译\n适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上\n文档类型：.txt；大小限制：3M；字数限制：最多50w字；页数限制：无",
+        "score": 0.02946236559139785,
+        "metadata": {
+          "source": "04_小艺翻译功能介绍.pdf",
+          "file_type": ".pdf",
+          "title": "小艺翻译功能介绍",
+          "section": "使用小艺翻译",
+          "locator": "第 3 页 / 表格行 6",
+          "kind": "table",
+          "source_url": "https://consumer.huawei.com/cn/support/content/zh-cn16054096/",
+          "applicability": "适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上",
+          "page_number": 3,
+          "part": 1,
+          "unit_id": "84712af64371a31e8f5afbeca00835b91e25db56c66946885bb49fd34f54d3c2"
+        },
+        "routes": {
+          "vector": {
+            "rank": 15,
+            "score": 0.6452359893011559
+          },
+          "bm25": {
+            "rank": 2,
+            "score": 19.326373907786106
+          }
+        }
+      }
+    ],
+    "generation_attempts": 1
+  }
+}

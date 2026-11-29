@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "game_id": "teaching-table",
+  "mode": "teaching",
+  "day": 2,
+  "phase": "finished",
+  "winner": "wolves",
+  "alive": [
+    2,
+    3
+  ],
+  "visibility": "public",
+  "players": [
+    {
+      "seat": 1,
+      "personality": "冷静，习惯比较发言和票型"
+    },
+    {
+      "seat": 2,
+      "personality": "善于倾听，喜欢邀请沉默者回应"
+    },
+    {
+      "seat": 3,
+      "personality": "擅长归纳，关注观点如何变化"
+    },
+    {
+      "seat": 4,
+      "personality": "温和，常要求别人澄清措辞"
+    },
+    {
+      "seat": 5,
+      "personality": "简明果断，先表态再给理由"
+    }
+  ],
+  "events": [
+    {
+      "id": "E0001",
+      "day": 1,
+      "phase": "night",
+      "kind": "game_opened",
+      "text": "5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。",
+      "actor": null,
+      "target": null,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0002",
+      "day": 1,
+      "phase": "dawn",
+      "kind": "dawn",
+      "text": "天亮了，昨夜无人出局。",
+      "actor": null,
+      "target": null,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0003",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "我先观察3号，暂时没有足够证据下结论。请大家说清具体怀疑谁，投票后方便核对。",
+      "actor": 1,
+      "target": null,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0004",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "1号刚才说“我先观察3号，暂时没有足够证据下结论。请”。我想听听判断的根据，尤其是能对应哪条公开发言。",
+      "actor": 2,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0003"
+      ]
+    },
+    {
+      "id": "E0005",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "2号刚才说“1号刚才说“我先观察3号，暂时没有足够证”。我想听听判断的根据，尤其是能对应哪条公开发言。",
+      "actor": 3,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0004"
+      ]
+    },
+    {
+      "id": "E0006",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "3号刚才说“2号刚才说“1号刚才说“我先观察3号，暂”。我想听听判断的根据，尤其是能对应哪条公开发言。",
+      "actor": 4,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0005"
+      ]
+    },
+    {
+      "id": "E0007",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "4号刚才说“3号刚才说“2号刚才说“1号刚才说“我先”。我想听听判断的根据，尤其是能对应哪条公开发言。",
+      "actor": 5,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0006"
+      ]
+    },
+    {
+      "id": "E0008",
+      "day": 1,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "1 号投票给 3 号。",
+      "actor": 1,
+      "target": 3,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0009",
+      "day": 1,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "2 号投票给 3 号。",
+      "actor": 2,
+      "target": 3,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0010",
+      "day": 1,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "3 号投票给 1 号。",
+      "actor": 3,
+      "target": 1,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0011",
+      "day": 1,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "4 号投票给 1 号。",
+      "actor": 4,
+      "target": 1,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0012",
+      "day": 1,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "5 号投票给 1 号。",
+      "actor": 5,
+      "target": 1,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0013",
+      "day": 1,
+      "phase": "tally",
+      "kind": "exile",
+      "text": "投票结果：1 号出局。",
+      "actor": null,
+      "target": 1,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0014",
+      "day": 2,
+      "phase": "dawn",
+      "kind": "dawn",
+      "text": "天亮了，4 号出局。",
+      "actor": null,
+      "target": 4,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0015",
+      "day": 2,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "5号昨天说过“4号刚才说“3号刚才说“2号刚才说“1号刚才说“我先”。我想听听判断的根据，尤其是能对应哪”。票型显示5号投给了1号。你能解释发言和最后投票之间的联系吗？",
+      "actor": 2,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0007",
+        "E0012"
+      ]
+    },
+    {
+      "id": "E0016",
+      "day": 2,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "2号昨天说过“1号刚才说“我先观察3号，暂时没有足够证据下结论。请”。我想听听判断的根据，尤其是能对应哪”。票型显示2号投给了3号。你能解释发言和最后投票之间的联系吗？",
+      "actor": 3,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0004",
+        "E0009"
+      ]
+    },
+    {
+      "id": "E0017",
+      "day": 2,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "2号昨天说过“1号刚才说“我先观察3号，暂时没有足够证据下结论。请”。我想听听判断的根据，尤其是能对应哪”。票型显示2号投给了3号。你能解释发言和最后投票之间的联系吗？",
+      "actor": 5,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0004",
+        "E0009"
+      ]
+    },
+    {
+      "id": "E0018",
+      "day": 2,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "2 号投票给 5 号。",
+      "actor": 2,
+      "target": 5,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0019",
+      "day": 2,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "3 号投票给 5 号。",
+      "actor": 3,
+      "target": 5,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0020",
+      "day": 2,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "5 号投票给 3 号。",
+      "actor": 5,
+      "target": 3,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0021",
+      "day": 2,
+      "phase": "tally",
+      "kind": "exile",
+      "text": "投票结果：5 号出局。",
+      "actor": null,
+      "target": 5,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0022",
+      "day": 2,
+      "phase": "finished",
+      "kind": "game_over",
+      "text": "狼人阵营获胜。",
+      "actor": null,
+      "target": null,
+      "audience": null,
+      "evidence_ids": []
+    }
+  ]
+}

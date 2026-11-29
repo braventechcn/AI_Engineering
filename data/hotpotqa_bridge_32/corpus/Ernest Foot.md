@@ -1,0 +1,4 @@
+# Ernest Foot
+
+Major Ernest Leslie Foot {'1': ", '2': ", '3': ", '4': "} (19 May 1895 – 23 June 1923) was an English World War I flying ace credited with five aerial victories.
+He was the best friend of Albert Ball.

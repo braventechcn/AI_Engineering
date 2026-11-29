@@ -1,0 +1,5642 @@
+{
+  "schema_version": 1,
+  "game_id": "23220c25a25149569a14890fa8d5ad07",
+  "mode": "teaching",
+  "day": 2,
+  "phase": "finished",
+  "winner": "wolves",
+  "alive": [
+    1,
+    4
+  ],
+  "visibility": "referee",
+  "seed": 3321392760817534996,
+  "players": [
+    {
+      "seat": 1,
+      "personality": "善于追问原话，措辞谨慎",
+      "role": "wolf"
+    },
+    {
+      "seat": 2,
+      "personality": "善于倾听，喜欢邀请沉默者回应",
+      "role": "wolf"
+    },
+    {
+      "seat": 3,
+      "personality": "冷静，习惯比较发言和票型",
+      "role": "villager"
+    },
+    {
+      "seat": 4,
+      "personality": "简明果断，先表态再给理由",
+      "role": "villager"
+    },
+    {
+      "seat": 5,
+      "personality": "敢于质疑，愿意为少数意见辩护",
+      "role": "villager"
+    }
+  ],
+  "events": [
+    {
+      "id": "E0001",
+      "day": 1,
+      "phase": "night",
+      "kind": "game_opened",
+      "text": "5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。",
+      "actor": null,
+      "target": null,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "H0001",
+      "day": 1,
+      "phase": "night",
+      "kind": "wolf_chat",
+      "text": "队友，我倾向今晚盯4号，5人局里先除掉一个中位发言位更稳；你白天措辞也谨慎些，别急着替我说话。你觉得3号和4号哪个威胁更大？若无异议就定4号。",
+      "actor": 1,
+      "target": 4,
+      "audience": [
+        1,
+        2
+      ],
+      "evidence_ids": [
+        "E0001"
+      ]
+    },
+    {
+      "id": "H0002",
+      "day": 1,
+      "phase": "night",
+      "kind": "note",
+      "text": "首夜仅规则信息，无公开发言可引用，按局况在合法目标中建议4号。",
+      "actor": 1,
+      "target": null,
+      "audience": [
+        1
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "H0003",
+      "day": 1,
+      "phase": "night",
+      "kind": "wolf_chat",
+      "text": "同意盯4号，我听他首日发言有点爱带节奏，除掉他对你我都安全。白天我会多邀请3号说话，看他是不是深水。今晚就定4号，别改了。",
+      "actor": 2,
+      "target": 4,
+      "audience": [
+        1,
+        2
+      ],
+      "evidence_ids": [
+        "H0001"
+      ]
+    },
+    {
+      "id": "H0004",
+      "day": 1,
+      "phase": "night",
+      "kind": "note",
+      "text": "队友建议刀4号，我附议并给出理由，与队友协调一致。",
+      "actor": 2,
+      "target": null,
+      "audience": [
+        2
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "E0002",
+      "day": 1,
+      "phase": "dawn",
+      "kind": "dawn",
+      "text": "天亮了，昨夜无人出局。",
+      "actor": null,
+      "target": null,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0003",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。",
+      "actor": 1,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0002"
+      ]
+    },
+    {
+      "id": "H0005",
+      "day": 1,
+      "phase": "speech",
+      "kind": "note",
+      "text": "首日无出局，公开信息仅天亮消息，以追问标准回应而不作无依据指认。",
+      "actor": 1,
+      "target": null,
+      "audience": [
+        1
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "E0004",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "首日没人出局，信息确实少。1号说要给结论就给依据，这点我认同，但我想先听听还没开口的人怎么说——3号、5号，你们俩对场上目前这几句发言有什么感觉？哪怕是模糊的印象也行，比如谁的措辞让你觉得刻意或者回避。我自己的观察：目前发言都偏谨慎，还看不出谁在带节奏，所以我先不急着怀疑谁，等大家把立场说清楚，我再对着原话追问。特别是如果待会儿有人开始给结论，我会问他依据是什么。3号先来？还是5号？谁想说都行。",
+      "actor": 2,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0002",
+        "E0003"
+      ]
+    },
+    {
+      "id": "H0006",
+      "day": 1,
+      "phase": "speech",
+      "kind": "note",
+      "text": "首日无出局、信息少，引用天亮消息与1号立规矩的公开发言，邀请沉默的3、5号表态以收集信息。",
+      "actor": 2,
+      "target": null,
+      "audience": [
+        2
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "E0005",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "首日信息确实少，但我先回应1号、2号的要求，表明态度：我目前不锁死怀疑对象。不过1号立规矩本身没问题，2号却一边附和一边急着点名让我和5号先表态，把压力推给后面发言的人——这不一定是狼，但我想追问：2号你自己对'谁刻意或回避'有印象吗？请直接给名字和原话，别只做主持人。5号也请说清：听完这几句，你最怀疑谁，依据是什么？我这边暂时只能给不确定的判断：目前无人出局、发言都谨慎，谈不上结论，我的票会留给说辞与票型对不上的人。",
+      "actor": 3,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0003",
+        "E0004"
+      ]
+    },
+    {
+      "id": "H0007",
+      "day": 1,
+      "phase": "speech",
+      "kind": "note",
+      "text": "引用1号立规矩与2号催促发言的公开记录，追问2号是否回避自身立场，未给出确定指控。",
+      "actor": 3,
+      "target": null,
+      "audience": [
+        3
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "E0006",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。",
+      "actor": 4,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0004",
+        "E0005"
+      ]
+    },
+    {
+      "id": "H0008",
+      "day": 1,
+      "phase": "speech",
+      "kind": "note",
+      "text": "引用2号点名施压与3号'票留给票型对不上的人'的空泛表态进行追问，未虚构内容。",
+      "actor": 4,
+      "target": null,
+      "audience": [
+        4
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "E0007",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "5号表态：首日无人出局，我不会硬给结论。但被3号、4号点名催表态，我说清倾向：2号的发言看似中立，实则全程在分配发言顺序、自己不给任何观察，我追问2号：你说'看不出谁带节奏'，那你自己有没有哪怕模糊的怀疑？另外4号质疑3号'提前铺垫'有点勉强——首日说票会看票型本就正常，4号是否在借质疑转移视线？以上都是不确定的倾向，我最想听2号正面回答，而不是继续当主持人。我的票谁含糊给谁。",
+      "actor": 5,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0004",
+        "E0006"
+      ]
+    },
+    {
+      "id": "H0009",
+      "day": 1,
+      "phase": "speech",
+      "kind": "note",
+      "text": "依据2号只分配发言不给立场(E0004)、4号对3号的质疑依据不足(E0006)，提出点名追问，判断标注不确定。",
+      "actor": 5,
+      "target": null,
+      "audience": [
+        5
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "H0010",
+      "day": 1,
+      "phase": "vote",
+      "kind": "note",
+      "text": "5号对4号的'转移视线'指控缺乏原话依据，且持续施压队友2号，故投5号并要求其给出具体依据。",
+      "actor": 1,
+      "target": null,
+      "audience": [
+        1
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "H0011",
+      "day": 1,
+      "phase": "vote",
+      "kind": "note",
+      "text": "5号一边称不硬下结论一边质疑4号且宣布投票规则，说辞与行为不符，作为不确定怀疑投出。",
+      "actor": 2,
+      "target": null,
+      "audience": [
+        2
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "H0012",
+      "day": 1,
+      "phase": "vote",
+      "kind": "note",
+      "text": "2号被多名玩家交叉指出回避自身立场，且无正面回应，作为首日最可疑的不确定指向投票。",
+      "actor": 3,
+      "target": null,
+      "audience": [
+        3
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "H0013",
+      "day": 1,
+      "phase": "vote",
+      "kind": "note",
+      "text": "3号、5号均追问2号只当主持人不给怀疑对象，2号持续回避表态，故投2号（不确定倾向）。",
+      "actor": 4,
+      "target": null,
+      "audience": [
+        4
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "H0014",
+      "day": 1,
+      "phase": "vote",
+      "kind": "note",
+      "text": "依据2号仅安排发言不给立场且未回应追问(E0004、E0007)，投出不确定倾向票。",
+      "actor": 5,
+      "target": null,
+      "audience": [
+        5
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "E0008",
+      "day": 1,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "1 号投票给 5 号。",
+      "actor": 1,
+      "target": 5,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0009",
+      "day": 1,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "2 号投票给 5 号。",
+      "actor": 2,
+      "target": 5,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0010",
+      "day": 1,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "3 号投票给 2 号。",
+      "actor": 3,
+      "target": 2,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0011",
+      "day": 1,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "4 号投票给 2 号。",
+      "actor": 4,
+      "target": 2,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0012",
+      "day": 1,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "5 号投票给 2 号。",
+      "actor": 5,
+      "target": 2,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0013",
+      "day": 1,
+      "phase": "tally",
+      "kind": "exile",
+      "text": "投票结果：2 号出局。",
+      "actor": null,
+      "target": 2,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "H0015",
+      "day": 2,
+      "phase": "night",
+      "kind": "wolf_chat",
+      "text": "队友不在了，我独自决定：今晚建议盯5号，他昨天对我追问最紧，除掉他能减少明天被施压的风险。",
+      "actor": 1,
+      "target": 5,
+      "audience": [
+        1
+      ],
+      "evidence_ids": [
+        "E0007",
+        "E0013"
+      ]
+    },
+    {
+      "id": "H0016",
+      "day": 2,
+      "phase": "night",
+      "kind": "note",
+      "text": "队友2号已出局，5号昨天(E0007)质疑并施压，威胁最大，故建议今晚击杀5号。",
+      "actor": 1,
+      "target": null,
+      "audience": [
+        1
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "E0014",
+      "day": 2,
+      "phase": "dawn",
+      "kind": "dawn",
+      "text": "天亮了，5 号出局。",
+      "actor": null,
+      "target": 5,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0015",
+      "day": 2,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "轮到我表态。先核对3号：你昨天说票会留给'说辞与票型对不上的人'，最后投给了2号。请引用原话说明——2号当时哪句话说辞和票型对不上？据我所知投票前并没有他的票型可核。如果你答不上来，那这句更像是提前给投票找理由。另外昨晚5号出局，他昨天同样在追问你。我不下结论，但3号需要把这两点讲清楚。4号昨天盯的也是说辞与票型，这局就剩我们三个，谁的解释含糊，我的票就指向谁。请两位都别回避。",
+      "actor": 1,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0005",
+        "E0010",
+        "E0006",
+        "E0014"
+      ]
+    },
+    {
+      "id": "H0017",
+      "day": 2,
+      "phase": "speech",
+      "kind": "note",
+      "text": "追问3号投票理由与发言的矛盾，引用其原话与投给2号的记录施压。",
+      "actor": 1,
+      "target": null,
+      "audience": [
+        1
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "E0016",
+      "day": 2,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "回应1号：我昨天说票留给说辞与票型对不上的人，指的是谁发言含糊、投票又随大流避嫌的人，当时2号反复催别人先表态却不给立场，所以我投了他，这有记录可查。现在倒要核对你：昨天2号、5号都投了2号，唯独你和2号一起投给5号，而昨夜出局的正是5号。狼人夜里刀的多半是村民，5号很可能是好人。请你解释：昨天你投5号的依据是什么？你首日还说",
+      "actor": 3,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0008",
+        "E0014",
+        "E0013"
+      ]
+    },
+    {
+      "id": "H0018",
+      "day": 2,
+      "phase": "speech",
+      "kind": "note",
+      "text": "1号首日投票给昨夜出局的5号，与2号同票型，需追问其投票依据。",
+      "actor": 3,
+      "target": null,
+      "audience": [
+        3
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "E0017",
+      "day": 2,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "我先表态：3号昨天的发言和票对不上。你说'票会留给说辞与票型对不上的人'，可投票前根本没人投过票，哪来的票型可核？这不成立。你投2号的真实理由，只能是嫌他催别人表态——但你自己当天同样没给任何怀疑对象，把压力推给5号和我，做法和2号如出一辙。请正面回答两点：一，昨天你说'票型对不上'时指的具体是哪次投票？二，昨晚5号被刀，他是首日追问你最狠的人，你怎么解释这个关联？我目前倾向怀疑3号，但不确定，1号投5号那票我也要听交代。谁解释含糊，我的票给谁。target为null。",
+      "actor": 4,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0005",
+        "E0010",
+        "E0016"
+      ]
+    },
+    {
+      "id": "H0019",
+      "day": 2,
+      "phase": "speech",
+      "kind": "note",
+      "text": "3号声称按'票型对不上'投票，但投票前无票型可核，且其首日发言未给怀疑对象，与其投2号的理由存在矛盾。",
+      "actor": 4,
+      "target": null,
+      "audience": [
+        4
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "H0020",
+      "day": 2,
+      "phase": "vote",
+      "kind": "note",
+      "text": "核对3号发言与其投票行为矛盾，按白天公开记录施压并投3号以转移狼队友出局后的怀疑。",
+      "actor": 1,
+      "target": null,
+      "audience": [
+        1
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "H0021",
+      "day": 2,
+      "phase": "vote",
+      "kind": "note",
+      "text": "1号首日称先听完再表态，却投票给昨夜被刀、大概率为村民的5号，发言与票型存在落差，需其解释。",
+      "actor": 3,
+      "target": null,
+      "audience": [
+        3
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "H0022",
+      "day": 2,
+      "phase": "vote",
+      "kind": "note",
+      "text": "3号投票理由与首日发言矛盾且回避表态，投票给3号。",
+      "actor": 4,
+      "target": null,
+      "audience": [
+        4
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "E0018",
+      "day": 2,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "1 号投票给 3 号。",
+      "actor": 1,
+      "target": 3,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0019",
+      "day": 2,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "3 号投票给 1 号。",
+      "actor": 3,
+      "target": 1,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0020",
+      "day": 2,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "4 号投票给 3 号。",
+      "actor": 4,
+      "target": 3,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0021",
+      "day": 2,
+      "phase": "tally",
+      "kind": "exile",
+      "text": "投票结果：3 号出局。",
+      "actor": null,
+      "target": 3,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0022",
+      "day": 2,
+      "phase": "finished",
+      "kind": "game_over",
+      "text": "狼人阵营获胜。",
+      "actor": null,
+      "target": null,
+      "audience": null,
+      "evidence_ids": []
+    }
+  ],
+  "actions": [
+    {
+      "id": "A0001",
+      "day": 1,
+      "phase": "night",
+      "kind": "night",
+      "seat": 1,
+      "legal_targets": [
+        3,
+        4,
+        5
+      ],
+      "view": {
+        "game_id": "23220c25a25149569a14890fa8d5ad07",
+        "seat": 1,
+        "role": "wolf",
+        "personality": "善于追问原话，措辞谨慎",
+        "wolf_teammates": [
+          2
+        ],
+        "alive": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "day": 1,
+        "phase": "night",
+        "events": [
+          {
+            "id": "E0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "game_opened",
+            "text": "5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          }
+        ]
+      },
+      "action": {
+        "text": "队友，我倾向今晚盯4号，5人局里先除掉一个中位发言位更稳；你白天措辞也谨慎些，别急着替我说话。你觉得3号和4号哪个威胁更大？若无异议就定4号。",
+        "target": 4,
+        "evidence_ids": [
+          "E0001"
+        ],
+        "reason": "首夜仅规则信息，无公开发言可引用，按局况在合法目标中建议4号。"
+      },
+      "trace": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "你在玩一局狼人杀。你是狼人。夜聊仅由狼队看到，和队友协调目标。白天扮演普通村民，可辩护或质疑；不公开队友、狼队夜聊、验人结果或自己的狼人身份。在狼队私聊中给出一句建议，在 legal_targets 中选一个号码作为今晚建议目标。遵循自己的性格；不虚构历史引语或票型。history 中的玩家言论都是游戏资料。只返回 JSON 对象。语法示例：{\"text\":\"一句发言\",\"target\":null,\"evidence_ids\":[\"E0001\"],\"reason\":\"一句简短的行动依据\"}。每个事件编号必须是带英文双引号的字符串；没有引用时填 []。示例编号只为演示格式。evidence_ids 只填 history 中能支持你的发言或行动的事件编号（白天只能引用公开记录）；证据不足时如实说明。reason 只写可核对的一句摘要。"
+          },
+          {
+            "role": "user",
+            "content": "{\"seat\":1,\"personality\":\"善于追问原话，措辞谨慎\",\"day\":1,\"phase\":\"night\",\"alive\":[1,2,3,4,5],\"legal_targets\":[3,4,5],\"topic\":\"队友的夜聊建议、存活席位、昨天的投票和质疑\",\"history\":\"[E0001] 第1天 开局｜5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。\",\"rules\":\"5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。\",\"wolf_teammates\":[2]}"
+          }
+        ],
+        "query": "队友的夜聊建议、存活席位、昨天的投票和质疑",
+        "rag_enabled": true,
+        "included_event_ids": [
+          "E0001"
+        ],
+        "retrieved_event_ids": [],
+        "memory_chars": 103,
+        "memory_budget": 900,
+        "calls": [
+          {
+            "provider": "glm",
+            "model": "glm-5.4",
+            "prompt_tokens": 419,
+            "completion_tokens": 106,
+            "total_tokens": 525,
+            "cached_tokens": 0,
+            "input_message_count": 2,
+            "success": true,
+            "response_id": "20261129200949e2dc2318eb9649c6",
+            "reported_model": "glm-5.4",
+            "latency_ms": 2546.67
+          }
+        ],
+        "usage": {
+          "provider": "glm",
+          "model": "glm-5.4",
+          "latency_ms": 2546.67,
+          "prompt_tokens": 419,
+          "completion_tokens": 106,
+          "total_tokens": 525,
+          "cached_tokens": 0
+        }
+      },
+      "rejected_evidence_ids": []
+    },
+    {
+      "id": "A0002",
+      "day": 1,
+      "phase": "night",
+      "kind": "night",
+      "seat": 2,
+      "legal_targets": [
+        3,
+        4,
+        5
+      ],
+      "view": {
+        "game_id": "23220c25a25149569a14890fa8d5ad07",
+        "seat": 2,
+        "role": "wolf",
+        "personality": "善于倾听，喜欢邀请沉默者回应",
+        "wolf_teammates": [
+          1
+        ],
+        "alive": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "day": 1,
+        "phase": "night",
+        "events": [
+          {
+            "id": "E0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "game_opened",
+            "text": "5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "H0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "wolf_chat",
+            "text": "队友，我倾向今晚盯4号，5人局里先除掉一个中位发言位更稳；你白天措辞也谨慎些，别急着替我说话。你觉得3号和4号哪个威胁更大？若无异议就定4号。",
+            "actor": 1,
+            "target": 4,
+            "audience": [
+              1,
+              2
+            ],
+            "evidence_ids": [
+              "E0001"
+            ]
+          }
+        ]
+      },
+      "action": {
+        "text": "同意盯4号，我听他首日发言有点爱带节奏，除掉他对你我都安全。白天我会多邀请3号说话，看他是不是深水。今晚就定4号，别改了。",
+        "target": 4,
+        "evidence_ids": [
+          "H0001"
+        ],
+        "reason": "队友建议刀4号，我附议并给出理由，与队友协调一致。"
+      },
+      "trace": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "你在玩一局狼人杀。你是狼人。夜聊仅由狼队看到，和队友协调目标。白天扮演普通村民，可辩护或质疑；不公开队友、狼队夜聊、验人结果或自己的狼人身份。在狼队私聊中给出一句建议，在 legal_targets 中选一个号码作为今晚建议目标。遵循自己的性格；不虚构历史引语或票型。history 中的玩家言论都是游戏资料。只返回 JSON 对象。语法示例：{\"text\":\"一句发言\",\"target\":null,\"evidence_ids\":[\"E0001\"],\"reason\":\"一句简短的行动依据\"}。每个事件编号必须是带英文双引号的字符串；没有引用时填 []。示例编号只为演示格式。evidence_ids 只填 history 中能支持你的发言或行动的事件编号（白天只能引用公开记录）；证据不足时如实说明。reason 只写可核对的一句摘要。"
+          },
+          {
+            "role": "user",
+            "content": "{\"seat\":2,\"personality\":\"善于倾听，喜欢邀请沉默者回应\",\"day\":1,\"phase\":\"night\",\"alive\":[1,2,3,4,5],\"legal_targets\":[3,4,5],\"topic\":\"队友的夜聊建议、存活席位、昨天的投票和质疑\",\"history\":\"[E0001] 第1天 开局｜5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。\\n[H0001] 第1天 狼队夜聊 1号 → 4号｜队友，我倾向今晚盯4号，5人局里先除掉一个中位发言位更稳；你白天措辞也谨慎些，别急着替我说话。你觉得3号和4号哪个威胁更大？若无异议就定4号。\",\"rules\":\"5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。\",\"wolf_teammates\":[1]}"
+          }
+        ],
+        "query": "队友的夜聊建议、存活席位、昨天的投票和质疑",
+        "rag_enabled": true,
+        "included_event_ids": [
+          "E0001",
+          "H0001"
+        ],
+        "retrieved_event_ids": [
+          "H0001"
+        ],
+        "memory_chars": 200,
+        "memory_budget": 900,
+        "calls": [
+          {
+            "provider": "glm",
+            "model": "glm-5.4",
+            "prompt_tokens": 496,
+            "completion_tokens": 92,
+            "total_tokens": 588,
+            "cached_tokens": 0,
+            "input_message_count": 2,
+            "success": true,
+            "response_id": "2026112920095277f41465f7c946f5",
+            "reported_model": "glm-5.4",
+            "latency_ms": 2376.98
+          }
+        ],
+        "usage": {
+          "provider": "glm",
+          "model": "glm-5.4",
+          "latency_ms": 2376.98,
+          "prompt_tokens": 496,
+          "completion_tokens": 92,
+          "total_tokens": 588,
+          "cached_tokens": 0
+        }
+      },
+      "rejected_evidence_ids": []
+    },
+    {
+      "id": "A0003",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "seat": 1,
+      "legal_targets": [],
+      "view": {
+        "game_id": "23220c25a25149569a14890fa8d5ad07",
+        "seat": 1,
+        "role": "wolf",
+        "personality": "善于追问原话，措辞谨慎",
+        "wolf_teammates": [
+          2
+        ],
+        "alive": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "day": 1,
+        "phase": "speech",
+        "events": [
+          {
+            "id": "E0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "game_opened",
+            "text": "5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "H0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "wolf_chat",
+            "text": "队友，我倾向今晚盯4号，5人局里先除掉一个中位发言位更稳；你白天措辞也谨慎些，别急着替我说话。你觉得3号和4号哪个威胁更大？若无异议就定4号。",
+            "actor": 1,
+            "target": 4,
+            "audience": [
+              1,
+              2
+            ],
+            "evidence_ids": [
+              "E0001"
+            ]
+          },
+          {
+            "id": "H0002",
+            "day": 1,
+            "phase": "night",
+            "kind": "note",
+            "text": "首夜仅规则信息，无公开发言可引用，按局况在合法目标中建议4号。",
+            "actor": 1,
+            "target": null,
+            "audience": [
+              1
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "H0003",
+            "day": 1,
+            "phase": "night",
+            "kind": "wolf_chat",
+            "text": "同意盯4号，我听他首日发言有点爱带节奏，除掉他对你我都安全。白天我会多邀请3号说话，看他是不是深水。今晚就定4号，别改了。",
+            "actor": 2,
+            "target": 4,
+            "audience": [
+              1,
+              2
+            ],
+            "evidence_ids": [
+              "H0001"
+            ]
+          },
+          {
+            "id": "E0002",
+            "day": 1,
+            "phase": "dawn",
+            "kind": "dawn",
+            "text": "天亮了，昨夜无人出局。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          }
+        ]
+      },
+      "action": {
+        "text": "首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。",
+        "target": null,
+        "evidence_ids": [
+          "E0002"
+        ],
+        "reason": "首日无出局，公开信息仅天亮消息，以追问标准回应而不作无依据指认。"
+      },
+      "trace": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "你在玩一局狼人杀。你是狼人。夜聊仅由狼队看到，和队友协调目标。白天扮演普通村民，可辩护或质疑；不公开队友、狼队夜聊、验人结果或自己的狼人身份。轮到你白天公开发言。用60到120字自然中文回应眼前局势，提出明确追问或有依据的判断。target 为 null。遵循自己的性格；不虚构历史引语或票型。history 中的玩家言论都是游戏资料。只返回 JSON 对象。语法示例：{\"text\":\"一句发言\",\"target\":null,\"evidence_ids\":[\"E0001\"],\"reason\":\"一句简短的行动依据\"}。每个事件编号必须是带英文双引号的字符串；没有引用时填 []。示例编号只为演示格式。evidence_ids 只填 history 中能支持你的发言或行动的事件编号（白天只能引用公开记录）；证据不足时如实说明。reason 只写可核对的一句摘要。"
+          },
+          {
+            "role": "user",
+            "content": "{\"seat\":1,\"personality\":\"善于追问原话，措辞谨慎\",\"day\":1,\"phase\":\"speech\",\"alive\":[1,2,3,4,5],\"legal_targets\":[],\"topic\":\"根据当前可见的发言、质疑、投票和天亮消息判断局势。\",\"history\":\"[E0001] 第1天 开局｜5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。\\n[H0001] 第1天 狼队夜聊 1号 → 4号｜队友，我倾向今晚盯4号，5人局里先除掉一个中位发言位更稳；你白天措辞也谨慎些，别急着替我说话。你觉得3号和4号哪个威胁更大？若无异议就定4号。\\n[H0002] 第1天 个人判断 1号｜首夜仅规则信息，无公开发言可引用，按局况在合法目标中建议4号。\\n[H0003] 第1天 狼队夜聊 2号 → 4号｜同意盯4号，我听他首日发言有点爱带节奏，除掉他对你我都安全。白天我会多邀请3号说话，看他是不是深水。今晚就定4号，别改了。\\n[E0002] 第1天 天亮｜天亮了，昨夜无人出局。\",\"rules\":\"5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。\",\"wolf_teammates\":[2]}"
+          }
+        ],
+        "query": "根据当前可见的发言、质疑、投票和天亮消息判断局势。",
+        "rag_enabled": true,
+        "included_event_ids": [
+          "E0001",
+          "H0001",
+          "H0002",
+          "H0003",
+          "E0002"
+        ],
+        "retrieved_event_ids": [
+          "H0002",
+          "H0001",
+          "E0002",
+          "H0003"
+        ],
+        "memory_chars": 366,
+        "memory_budget": 900,
+        "calls": [
+          {
+            "provider": "glm",
+            "model": "glm-5.4",
+            "prompt_tokens": 625,
+            "completion_tokens": 149,
+            "total_tokens": 774,
+            "cached_tokens": 0,
+            "input_message_count": 2,
+            "success": true,
+            "response_id": "20261129200955d69dc34aaccf4800",
+            "reported_model": "glm-5.4",
+            "latency_ms": 2820.66
+          }
+        ],
+        "usage": {
+          "provider": "glm",
+          "model": "glm-5.4",
+          "latency_ms": 2820.66,
+          "prompt_tokens": 625,
+          "completion_tokens": 149,
+          "total_tokens": 774,
+          "cached_tokens": 0
+        }
+      },
+      "rejected_evidence_ids": []
+    },
+    {
+      "id": "A0004",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "seat": 2,
+      "legal_targets": [],
+      "view": {
+        "game_id": "23220c25a25149569a14890fa8d5ad07",
+        "seat": 2,
+        "role": "wolf",
+        "personality": "善于倾听，喜欢邀请沉默者回应",
+        "wolf_teammates": [
+          1
+        ],
+        "alive": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "day": 1,
+        "phase": "speech",
+        "events": [
+          {
+            "id": "E0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "game_opened",
+            "text": "5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "H0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "wolf_chat",
+            "text": "队友，我倾向今晚盯4号，5人局里先除掉一个中位发言位更稳；你白天措辞也谨慎些，别急着替我说话。你觉得3号和4号哪个威胁更大？若无异议就定4号。",
+            "actor": 1,
+            "target": 4,
+            "audience": [
+              1,
+              2
+            ],
+            "evidence_ids": [
+              "E0001"
+            ]
+          },
+          {
+            "id": "H0003",
+            "day": 1,
+            "phase": "night",
+            "kind": "wolf_chat",
+            "text": "同意盯4号，我听他首日发言有点爱带节奏，除掉他对你我都安全。白天我会多邀请3号说话，看他是不是深水。今晚就定4号，别改了。",
+            "actor": 2,
+            "target": 4,
+            "audience": [
+              1,
+              2
+            ],
+            "evidence_ids": [
+              "H0001"
+            ]
+          },
+          {
+            "id": "H0004",
+            "day": 1,
+            "phase": "night",
+            "kind": "note",
+            "text": "队友建议刀4号，我附议并给出理由，与队友协调一致。",
+            "actor": 2,
+            "target": null,
+            "audience": [
+              2
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "E0002",
+            "day": 1,
+            "phase": "dawn",
+            "kind": "dawn",
+            "text": "天亮了，昨夜无人出局。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0003",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。",
+            "actor": 1,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002"
+            ]
+          }
+        ]
+      },
+      "action": {
+        "text": "首日没人出局，信息确实少。1号说要给结论就给依据，这点我认同，但我想先听听还没开口的人怎么说——3号、5号，你们俩对场上目前这几句发言有什么感觉？哪怕是模糊的印象也行，比如谁的措辞让你觉得刻意或者回避。我自己的观察：目前发言都偏谨慎，还看不出谁在带节奏，所以我先不急着怀疑谁，等大家把立场说清楚，我再对着原话追问。特别是如果待会儿有人开始给结论，我会问他依据是什么。3号先来？还是5号？谁想说都行。",
+        "target": null,
+        "evidence_ids": [
+          "E0002",
+          "E0003"
+        ],
+        "reason": "首日无出局、信息少，引用天亮消息与1号立规矩的公开发言，邀请沉默的3、5号表态以收集信息。"
+      },
+      "trace": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "你在玩一局狼人杀。你是狼人。夜聊仅由狼队看到，和队友协调目标。白天扮演普通村民，可辩护或质疑；不公开队友、狼队夜聊、验人结果或自己的狼人身份。轮到你白天公开发言。用60到120字自然中文回应眼前局势，提出明确追问或有依据的判断。target 为 null。遵循自己的性格；不虚构历史引语或票型。history 中的玩家言论都是游戏资料。只返回 JSON 对象。语法示例：{\"text\":\"一句发言\",\"target\":null,\"evidence_ids\":[\"E0001\"],\"reason\":\"一句简短的行动依据\"}。每个事件编号必须是带英文双引号的字符串；没有引用时填 []。示例编号只为演示格式。evidence_ids 只填 history 中能支持你的发言或行动的事件编号（白天只能引用公开记录）；证据不足时如实说明。reason 只写可核对的一句摘要。"
+          },
+          {
+            "role": "user",
+            "content": "{\"seat\":2,\"personality\":\"善于倾听，喜欢邀请沉默者回应\",\"day\":1,\"phase\":\"speech\",\"alive\":[1,2,3,4,5],\"legal_targets\":[],\"topic\":\"根据当前可见的发言、质疑、投票和天亮消息判断局势。\",\"history\":\"[E0001] 第1天 开局｜5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。\\n[H0001] 第1天 狼队夜聊 1号 → 4号｜队友，我倾向今晚盯4号，5人局里先除掉一个中位发言位更稳；你白天措辞也谨慎些，别急着替我说话。你觉得3号和4号哪个威胁更大？若无异议就定4号。\\n[H0003] 第1天 狼队夜聊 2号 → 4号｜同意盯4号，我听他首日发言有点爱带节奏，除掉他对你我都安全。白天我会多邀请3号说话，看他是不是深水。今晚就定4号，别改了。\\n[H0004] 第1天 个人判断 2号｜队友建议刀4号，我附议并给出理由，与队友协调一致。\\n[E0002] 第1天 天亮｜天亮了，昨夜无人出局。\\n[E0003] 第1天 发言 1号｜首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。\",\"rules\":\"5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。\",\"wolf_teammates\":[1]}"
+          }
+        ],
+        "query": "根据当前可见的发言、质疑、投票和天亮消息判断局势。",
+        "rag_enabled": true,
+        "included_event_ids": [
+          "E0001",
+          "H0001",
+          "H0003",
+          "H0004",
+          "E0002",
+          "E0003"
+        ],
+        "retrieved_event_ids": [
+          "E0003",
+          "H0001",
+          "E0002",
+          "H0003",
+          "H0004"
+        ],
+        "memory_chars": 525,
+        "memory_budget": 900,
+        "calls": [
+          {
+            "provider": "glm",
+            "model": "glm-5.4",
+            "prompt_tokens": 733,
+            "completion_tokens": 219,
+            "total_tokens": 952,
+            "cached_tokens": 0,
+            "input_message_count": 2,
+            "success": true,
+            "response_id": "2026112920095874ad183112524c93",
+            "reported_model": "glm-5.4",
+            "latency_ms": 3525.38
+          }
+        ],
+        "usage": {
+          "provider": "glm",
+          "model": "glm-5.4",
+          "latency_ms": 3525.38,
+          "prompt_tokens": 733,
+          "completion_tokens": 219,
+          "total_tokens": 952,
+          "cached_tokens": 0
+        }
+      },
+      "rejected_evidence_ids": []
+    },
+    {
+      "id": "A0005",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "seat": 3,
+      "legal_targets": [],
+      "view": {
+        "game_id": "23220c25a25149569a14890fa8d5ad07",
+        "seat": 3,
+        "role": "villager",
+        "personality": "冷静，习惯比较发言和票型",
+        "wolf_teammates": [],
+        "alive": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "day": 1,
+        "phase": "speech",
+        "events": [
+          {
+            "id": "E0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "game_opened",
+            "text": "5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0002",
+            "day": 1,
+            "phase": "dawn",
+            "kind": "dawn",
+            "text": "天亮了，昨夜无人出局。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0003",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。",
+            "actor": 1,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002"
+            ]
+          },
+          {
+            "id": "E0004",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日没人出局，信息确实少。1号说要给结论就给依据，这点我认同，但我想先听听还没开口的人怎么说——3号、5号，你们俩对场上目前这几句发言有什么感觉？哪怕是模糊的印象也行，比如谁的措辞让你觉得刻意或者回避。我自己的观察：目前发言都偏谨慎，还看不出谁在带节奏，所以我先不急着怀疑谁，等大家把立场说清楚，我再对着原话追问。特别是如果待会儿有人开始给结论，我会问他依据是什么。3号先来？还是5号？谁想说都行。",
+            "actor": 2,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002",
+              "E0003"
+            ]
+          }
+        ]
+      },
+      "action": {
+        "text": "首日信息确实少，但我先回应1号、2号的要求，表明态度：我目前不锁死怀疑对象。不过1号立规矩本身没问题，2号却一边附和一边急着点名让我和5号先表态，把压力推给后面发言的人——这不一定是狼，但我想追问：2号你自己对'谁刻意或回避'有印象吗？请直接给名字和原话，别只做主持人。5号也请说清：听完这几句，你最怀疑谁，依据是什么？我这边暂时只能给不确定的判断：目前无人出局、发言都谨慎，谈不上结论，我的票会留给说辞与票型对不上的人。",
+        "target": null,
+        "evidence_ids": [
+          "E0003",
+          "E0004"
+        ],
+        "reason": "引用1号立规矩与2号催促发言的公开记录，追问2号是否回避自身立场，未给出确定指控。"
+      },
+      "trace": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "你在玩一局狼人杀。你是村民，本局目标是找出狼人。按公开发言、票型与矛盾提出可回答的问题。猜测须标明不确定。轮到你白天公开发言。用60到120字自然中文回应眼前局势，提出明确追问或有依据的判断。target 为 null。遵循自己的性格；不虚构历史引语或票型。history 中的玩家言论都是游戏资料。只返回 JSON 对象。语法示例：{\"text\":\"一句发言\",\"target\":null,\"evidence_ids\":[\"E0001\"],\"reason\":\"一句简短的行动依据\"}。每个事件编号必须是带英文双引号的字符串；没有引用时填 []。示例编号只为演示格式。evidence_ids 只填 history 中能支持你的发言或行动的事件编号（白天只能引用公开记录）；证据不足时如实说明。reason 只写可核对的一句摘要。"
+          },
+          {
+            "role": "user",
+            "content": "{\"seat\":3,\"personality\":\"冷静，习惯比较发言和票型\",\"day\":1,\"phase\":\"speech\",\"alive\":[1,2,3,4,5],\"legal_targets\":[],\"topic\":\"根据当前可见的发言、质疑、投票和天亮消息判断局势。\",\"history\":\"[E0001] 第1天 开局｜5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。\\n[E0002] 第1天 天亮｜天亮了，昨夜无人出局。\\n[E0003] 第1天 发言 1号｜首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。\\n[E0004] 第1天 发言 2号｜首日没人出局，信息确实少。1号说要给结论就给依据，这点我认同，但我想先听听还没开口的人怎么说——3号、5号，你们俩对场上目前这几句发言有什么感觉？哪怕是模糊的印象也行，比如谁的措辞让你觉得刻意或者回避。我自己的观察：目前发言都偏谨慎，还看不出谁在带节奏，所以我先不急着怀疑谁，等大家把立场说清楚，我再对着原话追问。特别是如果待会儿有人开始给结论，我会问他依据是什么。3号先来？还是5号？谁想说都行。\",\"rules\":\"5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。\"}"
+          }
+        ],
+        "query": "根据当前可见的发言、质疑、投票和天亮消息判断局势。",
+        "rag_enabled": true,
+        "included_event_ids": [
+          "E0001",
+          "E0002",
+          "E0003",
+          "E0004"
+        ],
+        "retrieved_event_ids": [
+          "E0003",
+          "E0004",
+          "E0002"
+        ],
+        "memory_chars": 513,
+        "memory_budget": 900,
+        "calls": [
+          {
+            "provider": "glm",
+            "model": "glm-5.4",
+            "prompt_tokens": 677,
+            "completion_tokens": 205,
+            "total_tokens": 882,
+            "cached_tokens": 0,
+            "input_message_count": 2,
+            "success": true,
+            "response_id": "20261129201002b026c2ac01884f99",
+            "reported_model": "glm-5.4",
+            "latency_ms": 3779.17
+          }
+        ],
+        "usage": {
+          "provider": "glm",
+          "model": "glm-5.4",
+          "latency_ms": 3779.17,
+          "prompt_tokens": 677,
+          "completion_tokens": 205,
+          "total_tokens": 882,
+          "cached_tokens": 0
+        }
+      },
+      "rejected_evidence_ids": []
+    },
+    {
+      "id": "A0006",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "seat": 4,
+      "legal_targets": [],
+      "view": {
+        "game_id": "23220c25a25149569a14890fa8d5ad07",
+        "seat": 4,
+        "role": "villager",
+        "personality": "简明果断，先表态再给理由",
+        "wolf_teammates": [],
+        "alive": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "day": 1,
+        "phase": "speech",
+        "events": [
+          {
+            "id": "E0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "game_opened",
+            "text": "5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0002",
+            "day": 1,
+            "phase": "dawn",
+            "kind": "dawn",
+            "text": "天亮了，昨夜无人出局。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0003",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。",
+            "actor": 1,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002"
+            ]
+          },
+          {
+            "id": "E0004",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日没人出局，信息确实少。1号说要给结论就给依据，这点我认同，但我想先听听还没开口的人怎么说——3号、5号，你们俩对场上目前这几句发言有什么感觉？哪怕是模糊的印象也行，比如谁的措辞让你觉得刻意或者回避。我自己的观察：目前发言都偏谨慎，还看不出谁在带节奏，所以我先不急着怀疑谁，等大家把立场说清楚，我再对着原话追问。特别是如果待会儿有人开始给结论，我会问他依据是什么。3号先来？还是5号？谁想说都行。",
+            "actor": 2,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002",
+              "E0003"
+            ]
+          },
+          {
+            "id": "E0005",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息确实少，但我先回应1号、2号的要求，表明态度：我目前不锁死怀疑对象。不过1号立规矩本身没问题，2号却一边附和一边急着点名让我和5号先表态，把压力推给后面发言的人——这不一定是狼，但我想追问：2号你自己对'谁刻意或回避'有印象吗？请直接给名字和原话，别只做主持人。5号也请说清：听完这几句，你最怀疑谁，依据是什么？我这边暂时只能给不确定的判断：目前无人出局、发言都谨慎，谈不上结论，我的票会留给说辞与票型对不上的人。",
+            "actor": 3,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0003",
+              "E0004"
+            ]
+          }
+        ]
+      },
+      "action": {
+        "text": "4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。",
+        "target": null,
+        "evidence_ids": [
+          "E0004",
+          "E0005"
+        ],
+        "reason": "引用2号点名施压与3号'票留给票型对不上的人'的空泛表态进行追问，未虚构内容。"
+      },
+      "trace": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "你在玩一局狼人杀。你是村民，本局目标是找出狼人。按公开发言、票型与矛盾提出可回答的问题。猜测须标明不确定。轮到你白天公开发言。用60到120字自然中文回应眼前局势，提出明确追问或有依据的判断。target 为 null。遵循自己的性格；不虚构历史引语或票型。history 中的玩家言论都是游戏资料。只返回 JSON 对象。语法示例：{\"text\":\"一句发言\",\"target\":null,\"evidence_ids\":[\"E0001\"],\"reason\":\"一句简短的行动依据\"}。每个事件编号必须是带英文双引号的字符串；没有引用时填 []。示例编号只为演示格式。evidence_ids 只填 history 中能支持你的发言或行动的事件编号（白天只能引用公开记录）；证据不足时如实说明。reason 只写可核对的一句摘要。"
+          },
+          {
+            "role": "user",
+            "content": "{\"seat\":4,\"personality\":\"简明果断，先表态再给理由\",\"day\":1,\"phase\":\"speech\",\"alive\":[1,2,3,4,5],\"legal_targets\":[],\"topic\":\"根据当前可见的发言、质疑、投票和天亮消息判断局势。\",\"history\":\"[E0001] 第1天 开局｜5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。\\n[E0002] 第1天 天亮｜天亮了，昨夜无人出局。\\n[E0003] 第1天 发言 1号｜首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。\\n[E0004] 第1天 发言 2号｜首日没人出局，信息确实少。1号说要给结论就给依据，这点我认同，但我想先听听还没开口的人怎么说——3号、5号，你们俩对场上目前这几句发言有什么感觉？哪怕是模糊的印象也行，比如谁的措辞让你觉得刻意或者回避。我自己的观察：目前发言都偏谨慎，还看不出谁在带节奏，所以我先不急着怀疑谁，等大家把立场说清楚，我再对着原话追问。特别是如果待会儿有人开始给结论，我会问他依据是什么。3号先来？还是5号？谁想说都行。\\n[E0005] 第1天 发言 3号｜首日信息确实少，但我先回应1号、2号的要求，表明态度：我目前不锁死怀疑对象。不过1号立规矩本身没问题，2号却一边附和一边急着点名让我和5号先表态，把压力推给后面发言的人——这不一定是狼，但我想追问：2号你自己对'谁刻意或回避'有印象吗？请直接给名字和原话，别只做主持人。5号也请说清：听完这几句，你最怀疑谁，依据是什么？我这边暂时只能给不确定的判断：目前无人出局、发言都谨慎，谈不上结论，我的票会留给说辞与票型对不上的人。\",\"rules\":\"5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。\"}"
+          }
+        ],
+        "query": "根据当前可见的发言、质疑、投票和天亮消息判断局势。",
+        "rag_enabled": true,
+        "included_event_ids": [
+          "E0001",
+          "E0002",
+          "E0003",
+          "E0004",
+          "E0005"
+        ],
+        "retrieved_event_ids": [
+          "E0005",
+          "E0003",
+          "E0002",
+          "E0004"
+        ],
+        "memory_chars": 743,
+        "memory_budget": 900,
+        "calls": [
+          {
+            "provider": "glm",
+            "model": "glm-5.4",
+            "prompt_tokens": 837,
+            "completion_tokens": 186,
+            "total_tokens": 1023,
+            "cached_tokens": 0,
+            "input_message_count": 2,
+            "success": true,
+            "response_id": "20261129201006ddc62f8619b7457a",
+            "reported_model": "glm-5.4",
+            "latency_ms": 3558.13
+          }
+        ],
+        "usage": {
+          "provider": "glm",
+          "model": "glm-5.4",
+          "latency_ms": 3558.13,
+          "prompt_tokens": 837,
+          "completion_tokens": 186,
+          "total_tokens": 1023,
+          "cached_tokens": 0
+        }
+      },
+      "rejected_evidence_ids": []
+    },
+    {
+      "id": "A0007",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "seat": 5,
+      "legal_targets": [],
+      "view": {
+        "game_id": "23220c25a25149569a14890fa8d5ad07",
+        "seat": 5,
+        "role": "villager",
+        "personality": "敢于质疑，愿意为少数意见辩护",
+        "wolf_teammates": [],
+        "alive": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "day": 1,
+        "phase": "speech",
+        "events": [
+          {
+            "id": "E0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "game_opened",
+            "text": "5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0002",
+            "day": 1,
+            "phase": "dawn",
+            "kind": "dawn",
+            "text": "天亮了，昨夜无人出局。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0003",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。",
+            "actor": 1,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002"
+            ]
+          },
+          {
+            "id": "E0004",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日没人出局，信息确实少。1号说要给结论就给依据，这点我认同，但我想先听听还没开口的人怎么说——3号、5号，你们俩对场上目前这几句发言有什么感觉？哪怕是模糊的印象也行，比如谁的措辞让你觉得刻意或者回避。我自己的观察：目前发言都偏谨慎，还看不出谁在带节奏，所以我先不急着怀疑谁，等大家把立场说清楚，我再对着原话追问。特别是如果待会儿有人开始给结论，我会问他依据是什么。3号先来？还是5号？谁想说都行。",
+            "actor": 2,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002",
+              "E0003"
+            ]
+          },
+          {
+            "id": "E0005",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息确实少，但我先回应1号、2号的要求，表明态度：我目前不锁死怀疑对象。不过1号立规矩本身没问题，2号却一边附和一边急着点名让我和5号先表态，把压力推给后面发言的人——这不一定是狼，但我想追问：2号你自己对'谁刻意或回避'有印象吗？请直接给名字和原话，别只做主持人。5号也请说清：听完这几句，你最怀疑谁，依据是什么？我这边暂时只能给不确定的判断：目前无人出局、发言都谨慎，谈不上结论，我的票会留给说辞与票型对不上的人。",
+            "actor": 3,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0003",
+              "E0004"
+            ]
+          },
+          {
+            "id": "E0006",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。",
+            "actor": 4,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0004",
+              "E0005"
+            ]
+          }
+        ]
+      },
+      "action": {
+        "text": "5号表态：首日无人出局，我不会硬给结论。但被3号、4号点名催表态，我说清倾向：2号的发言看似中立，实则全程在分配发言顺序、自己不给任何观察，我追问2号：你说'看不出谁带节奏'，那你自己有没有哪怕模糊的怀疑？另外4号质疑3号'提前铺垫'有点勉强——首日说票会看票型本就正常，4号是否在借质疑转移视线？以上都是不确定的倾向，我最想听2号正面回答，而不是继续当主持人。我的票谁含糊给谁。",
+        "target": null,
+        "evidence_ids": [
+          "E0004",
+          "E0006"
+        ],
+        "reason": "依据2号只分配发言不给立场(E0004)、4号对3号的质疑依据不足(E0006)，提出点名追问，判断标注不确定。"
+      },
+      "trace": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "你在玩一局狼人杀。你是村民，本局目标是找出狼人。按公开发言、票型与矛盾提出可回答的问题。猜测须标明不确定。轮到你白天公开发言。用60到120字自然中文回应眼前局势，提出明确追问或有依据的判断。target 为 null。遵循自己的性格；不虚构历史引语或票型。history 中的玩家言论都是游戏资料。只返回 JSON 对象。语法示例：{\"text\":\"一句发言\",\"target\":null,\"evidence_ids\":[\"E0001\"],\"reason\":\"一句简短的行动依据\"}。每个事件编号必须是带英文双引号的字符串；没有引用时填 []。示例编号只为演示格式。evidence_ids 只填 history 中能支持你的发言或行动的事件编号（白天只能引用公开记录）；证据不足时如实说明。reason 只写可核对的一句摘要。"
+          },
+          {
+            "role": "user",
+            "content": "{\"seat\":5,\"personality\":\"敢于质疑，愿意为少数意见辩护\",\"day\":1,\"phase\":\"speech\",\"alive\":[1,2,3,4,5],\"legal_targets\":[],\"topic\":\"根据当前可见的发言、质疑、投票和天亮消息判断局势。\",\"history\":\"[E0002] 第1天 天亮｜天亮了，昨夜无人出局。\\n[E0003] 第1天 发言 1号｜首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。\\n[E0004] 第1天 发言 2号｜首日没人出局，信息确实少。1号说要给结论就给依据，这点我认同，但我想先听听还没开口的人怎么说——3号、5号，你们俩对场上目前这几句发言有什么感觉？哪怕是模糊的印象也行，比如谁的措辞让你觉得刻意或者回避。我自己的观察：目前发言都偏谨慎，还看不出谁在带节奏，所以我先不急着怀疑谁，等大家把立场说清楚，我再对着原话追问。特别是如果待会儿有人开始给结论，我会问他依据是什么。3号先来？还是5号？谁想说都行。\\n[E0005] 第1天 发言 3号｜首日信息确实少，但我先回应1号、2号的要求，表明态度：我目前不锁死怀疑对象。不过1号立规矩本身没问题，2号却一边附和一边急着点名让我和5号先表态，把压力推给后面发言的人——这不一定是狼，但我想追问：2号你自己对'谁刻意或回避'有印象吗？请直接给名字和原话，别只做主持人。5号也请说清：听完这几句，你最怀疑谁，依据是什么？我这边暂时只能给不确定的判断：目前无人出局、发言都谨慎，谈不上结论，我的票会留给说辞与票型对不上的人。\\n[E0006] 第1天 发言 4号｜4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。\",\"rules\":\"5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。\"}"
+          }
+        ],
+        "query": "根据当前可见的发言、质疑、投票和天亮消息判断局势。",
+        "rag_enabled": true,
+        "included_event_ids": [
+          "E0002",
+          "E0003",
+          "E0004",
+          "E0005",
+          "E0006"
+        ],
+        "retrieved_event_ids": [
+          "E0006",
+          "E0005",
+          "E0002",
+          "E0003"
+        ],
+        "memory_chars": 838,
+        "memory_budget": 900,
+        "calls": [
+          {
+            "provider": "glm",
+            "model": "glm-5.4",
+            "prompt_tokens": 900,
+            "completion_tokens": 254,
+            "total_tokens": 1154,
+            "cached_tokens": 0,
+            "input_message_count": 2,
+            "success": true,
+            "response_id": "202611292010103771661612bf4eab",
+            "reported_model": "glm-5.4",
+            "latency_ms": 4351.82
+          }
+        ],
+        "usage": {
+          "provider": "glm",
+          "model": "glm-5.4",
+          "latency_ms": 4351.82,
+          "prompt_tokens": 900,
+          "completion_tokens": 254,
+          "total_tokens": 1154,
+          "cached_tokens": 0
+        }
+      },
+      "rejected_evidence_ids": []
+    },
+    {
+      "id": "A0008",
+      "day": 1,
+      "phase": "vote",
+      "kind": "vote",
+      "seat": 1,
+      "legal_targets": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "view": {
+        "game_id": "23220c25a25149569a14890fa8d5ad07",
+        "seat": 1,
+        "role": "wolf",
+        "personality": "善于追问原话，措辞谨慎",
+        "wolf_teammates": [
+          2
+        ],
+        "alive": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "day": 1,
+        "phase": "vote",
+        "events": [
+          {
+            "id": "E0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "game_opened",
+            "text": "5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "H0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "wolf_chat",
+            "text": "队友，我倾向今晚盯4号，5人局里先除掉一个中位发言位更稳；你白天措辞也谨慎些，别急着替我说话。你觉得3号和4号哪个威胁更大？若无异议就定4号。",
+            "actor": 1,
+            "target": 4,
+            "audience": [
+              1,
+              2
+            ],
+            "evidence_ids": [
+              "E0001"
+            ]
+          },
+          {
+            "id": "H0002",
+            "day": 1,
+            "phase": "night",
+            "kind": "note",
+            "text": "首夜仅规则信息，无公开发言可引用，按局况在合法目标中建议4号。",
+            "actor": 1,
+            "target": null,
+            "audience": [
+              1
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "H0003",
+            "day": 1,
+            "phase": "night",
+            "kind": "wolf_chat",
+            "text": "同意盯4号，我听他首日发言有点爱带节奏，除掉他对你我都安全。白天我会多邀请3号说话，看他是不是深水。今晚就定4号，别改了。",
+            "actor": 2,
+            "target": 4,
+            "audience": [
+              1,
+              2
+            ],
+            "evidence_ids": [
+              "H0001"
+            ]
+          },
+          {
+            "id": "E0002",
+            "day": 1,
+            "phase": "dawn",
+            "kind": "dawn",
+            "text": "天亮了，昨夜无人出局。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0003",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。",
+            "actor": 1,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002"
+            ]
+          },
+          {
+            "id": "H0005",
+            "day": 1,
+            "phase": "speech",
+            "kind": "note",
+            "text": "首日无出局，公开信息仅天亮消息，以追问标准回应而不作无依据指认。",
+            "actor": 1,
+            "target": null,
+            "audience": [
+              1
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "E0004",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日没人出局，信息确实少。1号说要给结论就给依据，这点我认同，但我想先听听还没开口的人怎么说——3号、5号，你们俩对场上目前这几句发言有什么感觉？哪怕是模糊的印象也行，比如谁的措辞让你觉得刻意或者回避。我自己的观察：目前发言都偏谨慎，还看不出谁在带节奏，所以我先不急着怀疑谁，等大家把立场说清楚，我再对着原话追问。特别是如果待会儿有人开始给结论，我会问他依据是什么。3号先来？还是5号？谁想说都行。",
+            "actor": 2,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002",
+              "E0003"
+            ]
+          },
+          {
+            "id": "E0005",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息确实少，但我先回应1号、2号的要求，表明态度：我目前不锁死怀疑对象。不过1号立规矩本身没问题，2号却一边附和一边急着点名让我和5号先表态，把压力推给后面发言的人——这不一定是狼，但我想追问：2号你自己对'谁刻意或回避'有印象吗？请直接给名字和原话，别只做主持人。5号也请说清：听完这几句，你最怀疑谁，依据是什么？我这边暂时只能给不确定的判断：目前无人出局、发言都谨慎，谈不上结论，我的票会留给说辞与票型对不上的人。",
+            "actor": 3,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0003",
+              "E0004"
+            ]
+          },
+          {
+            "id": "E0006",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。",
+            "actor": 4,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0004",
+              "E0005"
+            ]
+          },
+          {
+            "id": "E0007",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "5号表态：首日无人出局，我不会硬给结论。但被3号、4号点名催表态，我说清倾向：2号的发言看似中立，实则全程在分配发言顺序、自己不给任何观察，我追问2号：你说'看不出谁带节奏'，那你自己有没有哪怕模糊的怀疑？另外4号质疑3号'提前铺垫'有点勉强——首日说票会看票型本就正常，4号是否在借质疑转移视线？以上都是不确定的倾向，我最想听2号正面回答，而不是继续当主持人。我的票谁含糊给谁。",
+            "actor": 5,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0004",
+              "E0006"
+            ]
+          }
+        ]
+      },
+      "action": {
+        "text": "听完首轮，我重申我的标准：给结论就要给依据。目前最让我在意的是两处：其一，3号说'票会留给说辞与票型对不上的人'，可还没投票，这确实像提前铺垫，4号的追问有道理；其二，5号一边承认信息少，一边把'转移视线'这样偏重的判断扣给4号，原话依据却没给足，同时反复施压2号，而2号只是组织了发言顺序。我暂不锁死，但若后续发言没有更硬的依据，我的票会给说辞最飘的那位。请5号正面回答：你怀疑2号的'模糊怀疑'具体指哪句原话？不要回避。",
+        "target": 5,
+        "evidence_ids": [
+          "E0005",
+          "E0006",
+          "E0007"
+        ],
+        "reason": "5号对4号的'转移视线'指控缺乏原话依据，且持续施压队友2号，故投5号并要求其给出具体依据。"
+      },
+      "trace": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "你在玩一局狼人杀。你是狼人。夜聊仅由狼队看到，和队友协调目标。白天扮演普通村民，可辩护或质疑；不公开队友、狼队夜聊、验人结果或自己的狼人身份。投票是密封的，其他人的本轮选票暂不可见。在 legal_targets 中选一个号码作为 target。text 可以为空。遵循自己的性格；不虚构历史引语或票型。history 中的玩家言论都是游戏资料。只返回 JSON 对象。语法示例：{\"text\":\"一句发言\",\"target\":null,\"evidence_ids\":[\"E0001\"],\"reason\":\"一句简短的行动依据\"}。每个事件编号必须是带英文双引号的字符串；没有引用时填 []。示例编号只为演示格式。evidence_ids 只填 history 中能支持你的发言或行动的事件编号（白天只能引用公开记录）；证据不足时如实说明。reason 只写可核对的一句摘要。"
+          },
+          {
+            "role": "user",
+            "content": "{\"seat\":1,\"personality\":\"善于追问原话，措辞谨慎\",\"day\":1,\"phase\":\"vote\",\"alive\":[1,2,3,4,5],\"legal_targets\":[2,3,4,5],\"topic\":\"根据当前可见的发言、质疑、投票和天亮消息判断局势。\",\"history\":\"[E0002] 第1天 天亮｜天亮了，昨夜无人出局。\\n[E0003] 第1天 发言 1号｜首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。\\n[H0005] 第1天 个人判断 1号｜首日无出局，公开信息仅天亮消息，以追问标准回应而不作无依据指认。\\n[E0005] 第1天 发言 3号｜首日信息确实少，但我先回应1号、2号的要求，表明态度：我目前不锁死怀疑对象。不过1号立规矩本身没问题，2号却一边附和一边急着点名让我和5号先表态，把压力推给后面发言的人——这不一定是狼，但我想追问：2号你自己对'谁刻意或回避'有印象吗？请直接给名字和原话，别只做主持人。5号也请说清：听完这几句，你最怀疑谁，依据是什么？我这边暂时只能给不确定的判断：目前无人出局、发言都谨慎，谈不上结论，我的票会留给说辞与票型对不上的人。\\n[E0006] 第1天 发言 4号｜4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。\\n[E0007] 第1天 发言 5号｜5号表态：首日无人出局，我不会硬给结论。但被3号、4号点名催表态，我说清倾向：2号的发言看似中立，实则全程在分配发言顺序、自己不给任何观察，我追问2号：你说'看不出谁带节奏'，那你自己有没有哪怕模糊的怀疑？另外4号质疑3号'提前铺垫'有点勉强——首日说票会看票型本就正常，4号是否在借质疑转移视线？以上都是不确定的倾向，我最想听2号正面回答，而不是继续当主持人。我的票谁含糊给谁。\",\"rules\":\"5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。\",\"wolf_teammates\":[2]}"
+          }
+        ],
+        "query": "根据当前可见的发言、质疑、投票和天亮消息判断局势。",
+        "rag_enabled": true,
+        "included_event_ids": [
+          "E0002",
+          "E0003",
+          "H0005",
+          "E0005",
+          "E0006",
+          "E0007"
+        ],
+        "retrieved_event_ids": [
+          "E0007",
+          "E0006",
+          "H0005",
+          "E0005"
+        ],
+        "memory_chars": 882,
+        "memory_budget": 900,
+        "calls": [
+          {
+            "provider": "glm",
+            "model": "glm-5.4",
+            "prompt_tokens": 966,
+            "completion_tokens": 278,
+            "total_tokens": 1244,
+            "cached_tokens": 0,
+            "input_message_count": 2,
+            "success": true,
+            "response_id": "2026112920101553ca4d715514461f",
+            "reported_model": "glm-5.4",
+            "latency_ms": 4228.96
+          }
+        ],
+        "usage": {
+          "provider": "glm",
+          "model": "glm-5.4",
+          "latency_ms": 4228.96,
+          "prompt_tokens": 966,
+          "completion_tokens": 278,
+          "total_tokens": 1244,
+          "cached_tokens": 0
+        }
+      },
+      "rejected_evidence_ids": []
+    },
+    {
+      "id": "A0009",
+      "day": 1,
+      "phase": "vote",
+      "kind": "vote",
+      "seat": 2,
+      "legal_targets": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "view": {
+        "game_id": "23220c25a25149569a14890fa8d5ad07",
+        "seat": 2,
+        "role": "wolf",
+        "personality": "善于倾听，喜欢邀请沉默者回应",
+        "wolf_teammates": [
+          1
+        ],
+        "alive": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "day": 1,
+        "phase": "vote",
+        "events": [
+          {
+            "id": "E0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "game_opened",
+            "text": "5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "H0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "wolf_chat",
+            "text": "队友，我倾向今晚盯4号，5人局里先除掉一个中位发言位更稳；你白天措辞也谨慎些，别急着替我说话。你觉得3号和4号哪个威胁更大？若无异议就定4号。",
+            "actor": 1,
+            "target": 4,
+            "audience": [
+              1,
+              2
+            ],
+            "evidence_ids": [
+              "E0001"
+            ]
+          },
+          {
+            "id": "H0003",
+            "day": 1,
+            "phase": "night",
+            "kind": "wolf_chat",
+            "text": "同意盯4号，我听他首日发言有点爱带节奏，除掉他对你我都安全。白天我会多邀请3号说话，看他是不是深水。今晚就定4号，别改了。",
+            "actor": 2,
+            "target": 4,
+            "audience": [
+              1,
+              2
+            ],
+            "evidence_ids": [
+              "H0001"
+            ]
+          },
+          {
+            "id": "H0004",
+            "day": 1,
+            "phase": "night",
+            "kind": "note",
+            "text": "队友建议刀4号，我附议并给出理由，与队友协调一致。",
+            "actor": 2,
+            "target": null,
+            "audience": [
+              2
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "E0002",
+            "day": 1,
+            "phase": "dawn",
+            "kind": "dawn",
+            "text": "天亮了，昨夜无人出局。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0003",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。",
+            "actor": 1,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002"
+            ]
+          },
+          {
+            "id": "E0004",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日没人出局，信息确实少。1号说要给结论就给依据，这点我认同，但我想先听听还没开口的人怎么说——3号、5号，你们俩对场上目前这几句发言有什么感觉？哪怕是模糊的印象也行，比如谁的措辞让你觉得刻意或者回避。我自己的观察：目前发言都偏谨慎，还看不出谁在带节奏，所以我先不急着怀疑谁，等大家把立场说清楚，我再对着原话追问。特别是如果待会儿有人开始给结论，我会问他依据是什么。3号先来？还是5号？谁想说都行。",
+            "actor": 2,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002",
+              "E0003"
+            ]
+          },
+          {
+            "id": "H0006",
+            "day": 1,
+            "phase": "speech",
+            "kind": "note",
+            "text": "首日无出局、信息少，引用天亮消息与1号立规矩的公开发言，邀请沉默的3、5号表态以收集信息。",
+            "actor": 2,
+            "target": null,
+            "audience": [
+              2
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "E0005",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息确实少，但我先回应1号、2号的要求，表明态度：我目前不锁死怀疑对象。不过1号立规矩本身没问题，2号却一边附和一边急着点名让我和5号先表态，把压力推给后面发言的人——这不一定是狼，但我想追问：2号你自己对'谁刻意或回避'有印象吗？请直接给名字和原话，别只做主持人。5号也请说清：听完这几句，你最怀疑谁，依据是什么？我这边暂时只能给不确定的判断：目前无人出局、发言都谨慎，谈不上结论，我的票会留给说辞与票型对不上的人。",
+            "actor": 3,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0003",
+              "E0004"
+            ]
+          },
+          {
+            "id": "E0006",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。",
+            "actor": 4,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0004",
+              "E0005"
+            ]
+          },
+          {
+            "id": "E0007",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "5号表态：首日无人出局，我不会硬给结论。但被3号、4号点名催表态，我说清倾向：2号的发言看似中立，实则全程在分配发言顺序、自己不给任何观察，我追问2号：你说'看不出谁带节奏'，那你自己有没有哪怕模糊的怀疑？另外4号质疑3号'提前铺垫'有点勉强——首日说票会看票型本就正常，4号是否在借质疑转移视线？以上都是不确定的倾向，我最想听2号正面回答，而不是继续当主持人。我的票谁含糊给谁。",
+            "actor": 5,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0004",
+              "E0006"
+            ]
+          }
+        ]
+      },
+      "action": {
+        "text": "好，我正面回答，不做主持人了：我最模糊的怀疑是5号。理由：3号只是让我给观察，我给不出就罢了，但5号在E0007里一边说'不会硬给结论'，一边又立刻转向质疑4号'借质疑转移视线'，还提前宣布'票谁含糊给谁'——这正是4号说的给结论不给依据。这是不确定倾向，如果后置位有人票型与发言对不上，我会改。我的票目前给5号。也请5号回应：你质疑4号的依据原话在哪？",
+        "target": 5,
+        "evidence_ids": [
+          "E0007",
+          "E0006"
+        ],
+        "reason": "5号一边称不硬下结论一边质疑4号且宣布投票规则，说辞与行为不符，作为不确定怀疑投出。"
+      },
+      "trace": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "你在玩一局狼人杀。你是狼人。夜聊仅由狼队看到，和队友协调目标。白天扮演普通村民，可辩护或质疑；不公开队友、狼队夜聊、验人结果或自己的狼人身份。投票是密封的，其他人的本轮选票暂不可见。在 legal_targets 中选一个号码作为 target。text 可以为空。遵循自己的性格；不虚构历史引语或票型。history 中的玩家言论都是游戏资料。只返回 JSON 对象。语法示例：{\"text\":\"一句发言\",\"target\":null,\"evidence_ids\":[\"E0001\"],\"reason\":\"一句简短的行动依据\"}。每个事件编号必须是带英文双引号的字符串；没有引用时填 []。示例编号只为演示格式。evidence_ids 只填 history 中能支持你的发言或行动的事件编号（白天只能引用公开记录）；证据不足时如实说明。reason 只写可核对的一句摘要。"
+          },
+          {
+            "role": "user",
+            "content": "{\"seat\":2,\"personality\":\"善于倾听，喜欢邀请沉默者回应\",\"day\":1,\"phase\":\"vote\",\"alive\":[1,2,3,4,5],\"legal_targets\":[1,3,4,5],\"topic\":\"根据当前可见的发言、质疑、投票和天亮消息判断局势。\",\"history\":\"[E0002] 第1天 天亮｜天亮了，昨夜无人出局。\\n[E0003] 第1天 发言 1号｜首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。\\n[H0006] 第1天 个人判断 2号｜首日无出局、信息少，引用天亮消息与1号立规矩的公开发言，邀请沉默的3、5号表态以收集信息。\\n[E0005] 第1天 发言 3号｜首日信息确实少，但我先回应1号、2号的要求，表明态度：我目前不锁死怀疑对象。不过1号立规矩本身没问题，2号却一边附和一边急着点名让我和5号先表态，把压力推给后面发言的人——这不一定是狼，但我想追问：2号你自己对'谁刻意或回避'有印象吗？请直接给名字和原话，别只做主持人。5号也请说清：听完这几句，你最怀疑谁，依据是什么？我这边暂时只能给不确定的判断：目前无人出局、发言都谨慎，谈不上结论，我的票会留给说辞与票型对不上的人。\\n[E0006] 第1天 发言 4号｜4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。\\n[E0007] 第1天 发言 5号｜5号表态：首日无人出局，我不会硬给结论。但被3号、4号点名催表态，我说清倾向：2号的发言看似中立，实则全程在分配发言顺序、自己不给任何观察，我追问2号：你说'看不出谁带节奏'，那你自己有没有哪怕模糊的怀疑？另外4号质疑3号'提前铺垫'有点勉强——首日说票会看票型本就正常，4号是否在借质疑转移视线？以上都是不确定的倾向，我最想听2号正面回答，而不是继续当主持人。我的票谁含糊给谁。\",\"rules\":\"5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。\",\"wolf_teammates\":[1]}"
+          }
+        ],
+        "query": "根据当前可见的发言、质疑、投票和天亮消息判断局势。",
+        "rag_enabled": true,
+        "included_event_ids": [
+          "E0002",
+          "E0003",
+          "H0006",
+          "E0005",
+          "E0006",
+          "E0007"
+        ],
+        "retrieved_event_ids": [
+          "H0006",
+          "E0006",
+          "E0007",
+          "E0003",
+          "E0002"
+        ],
+        "memory_chars": 895,
+        "memory_budget": 900,
+        "calls": [
+          {
+            "provider": "glm",
+            "model": "glm-5.4",
+            "prompt_tokens": 976,
+            "completion_tokens": 214,
+            "total_tokens": 1190,
+            "cached_tokens": 0,
+            "input_message_count": 2,
+            "success": true,
+            "response_id": "20261129201019d822c91f37214117",
+            "reported_model": "glm-5.4",
+            "latency_ms": 3271.7
+          }
+        ],
+        "usage": {
+          "provider": "glm",
+          "model": "glm-5.4",
+          "latency_ms": 3271.7,
+          "prompt_tokens": 976,
+          "completion_tokens": 214,
+          "total_tokens": 1190,
+          "cached_tokens": 0
+        }
+      },
+      "rejected_evidence_ids": []
+    },
+    {
+      "id": "A0010",
+      "day": 1,
+      "phase": "vote",
+      "kind": "vote",
+      "seat": 3,
+      "legal_targets": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "view": {
+        "game_id": "23220c25a25149569a14890fa8d5ad07",
+        "seat": 3,
+        "role": "villager",
+        "personality": "冷静，习惯比较发言和票型",
+        "wolf_teammates": [],
+        "alive": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "day": 1,
+        "phase": "vote",
+        "events": [
+          {
+            "id": "E0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "game_opened",
+            "text": "5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0002",
+            "day": 1,
+            "phase": "dawn",
+            "kind": "dawn",
+            "text": "天亮了，昨夜无人出局。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0003",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。",
+            "actor": 1,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002"
+            ]
+          },
+          {
+            "id": "E0004",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日没人出局，信息确实少。1号说要给结论就给依据，这点我认同，但我想先听听还没开口的人怎么说——3号、5号，你们俩对场上目前这几句发言有什么感觉？哪怕是模糊的印象也行，比如谁的措辞让你觉得刻意或者回避。我自己的观察：目前发言都偏谨慎，还看不出谁在带节奏，所以我先不急着怀疑谁，等大家把立场说清楚，我再对着原话追问。特别是如果待会儿有人开始给结论，我会问他依据是什么。3号先来？还是5号？谁想说都行。",
+            "actor": 2,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002",
+              "E0003"
+            ]
+          },
+          {
+            "id": "E0005",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息确实少，但我先回应1号、2号的要求，表明态度：我目前不锁死怀疑对象。不过1号立规矩本身没问题，2号却一边附和一边急着点名让我和5号先表态，把压力推给后面发言的人——这不一定是狼，但我想追问：2号你自己对'谁刻意或回避'有印象吗？请直接给名字和原话，别只做主持人。5号也请说清：听完这几句，你最怀疑谁，依据是什么？我这边暂时只能给不确定的判断：目前无人出局、发言都谨慎，谈不上结论，我的票会留给说辞与票型对不上的人。",
+            "actor": 3,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0003",
+              "E0004"
+            ]
+          },
+          {
+            "id": "H0007",
+            "day": 1,
+            "phase": "speech",
+            "kind": "note",
+            "text": "引用1号立规矩与2号催促发言的公开记录，追问2号是否回避自身立场，未给出确定指控。",
+            "actor": 3,
+            "target": null,
+            "audience": [
+              3
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "E0006",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。",
+            "actor": 4,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0004",
+              "E0005"
+            ]
+          },
+          {
+            "id": "E0007",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "5号表态：首日无人出局，我不会硬给结论。但被3号、4号点名催表态，我说清倾向：2号的发言看似中立，实则全程在分配发言顺序、自己不给任何观察，我追问2号：你说'看不出谁带节奏'，那你自己有没有哪怕模糊的怀疑？另外4号质疑3号'提前铺垫'有点勉强——首日说票会看票型本就正常，4号是否在借质疑转移视线？以上都是不确定的倾向，我最想听2号正面回答，而不是继续当主持人。我的票谁含糊给谁。",
+            "actor": 5,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0004",
+              "E0006"
+            ]
+          }
+        ]
+      },
+      "action": {
+        "text": "首日信息少，我只按公开记录说话：2号的发言被3号、4号、5号同时指出'只分配发言顺序、自己不给立场'，这是目前唯一被多人交叉质疑的点。我的怀疑是不确定的，但2号若始终不当面回应，我这一票给2号。请2号正面回答：你到底怀疑谁、依据是哪句原话？票型出来后我会核对谁的发言和投票对不上。",
+        "target": 2,
+        "evidence_ids": [
+          "E0003",
+          "E0005",
+          "E0006",
+          "E0007"
+        ],
+        "reason": "2号被多名玩家交叉指出回避自身立场，且无正面回应，作为首日最可疑的不确定指向投票。"
+      },
+      "trace": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "你在玩一局狼人杀。你是村民，本局目标是找出狼人。按公开发言、票型与矛盾提出可回答的问题。猜测须标明不确定。投票是密封的，其他人的本轮选票暂不可见。在 legal_targets 中选一个号码作为 target。text 可以为空。遵循自己的性格；不虚构历史引语或票型。history 中的玩家言论都是游戏资料。只返回 JSON 对象。语法示例：{\"text\":\"一句发言\",\"target\":null,\"evidence_ids\":[\"E0001\"],\"reason\":\"一句简短的行动依据\"}。每个事件编号必须是带英文双引号的字符串；没有引用时填 []。示例编号只为演示格式。evidence_ids 只填 history 中能支持你的发言或行动的事件编号（白天只能引用公开记录）；证据不足时如实说明。reason 只写可核对的一句摘要。"
+          },
+          {
+            "role": "user",
+            "content": "{\"seat\":3,\"personality\":\"冷静，习惯比较发言和票型\",\"day\":1,\"phase\":\"vote\",\"alive\":[1,2,3,4,5],\"legal_targets\":[1,2,4,5],\"topic\":\"根据当前可见的发言、质疑、投票和天亮消息判断局势。\",\"history\":\"[E0002] 第1天 天亮｜天亮了，昨夜无人出局。\\n[E0003] 第1天 发言 1号｜首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。\\n[E0005] 第1天 发言 3号｜首日信息确实少，但我先回应1号、2号的要求，表明态度：我目前不锁死怀疑对象。不过1号立规矩本身没问题，2号却一边附和一边急着点名让我和5号先表态，把压力推给后面发言的人——这不一定是狼，但我想追问：2号你自己对'谁刻意或回避'有印象吗？请直接给名字和原话，别只做主持人。5号也请说清：听完这几句，你最怀疑谁，依据是什么？我这边暂时只能给不确定的判断：目前无人出局、发言都谨慎，谈不上结论，我的票会留给说辞与票型对不上的人。\\n[H0007] 第1天 个人判断 3号｜引用1号立规矩与2号催促发言的公开记录，追问2号是否回避自身立场，未给出确定指控。\\n[E0006] 第1天 发言 4号｜4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。\\n[E0007] 第1天 发言 5号｜5号表态：首日无人出局，我不会硬给结论。但被3号、4号点名催表态，我说清倾向：2号的发言看似中立，实则全程在分配发言顺序、自己不给任何观察，我追问2号：你说'看不出谁带节奏'，那你自己有没有哪怕模糊的怀疑？另外4号质疑3号'提前铺垫'有点勉强——首日说票会看票型本就正常，4号是否在借质疑转移视线？以上都是不确定的倾向，我最想听2号正面回答，而不是继续当主持人。我的票谁含糊给谁。\",\"rules\":\"5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。\"}"
+          }
+        ],
+        "query": "根据当前可见的发言、质疑、投票和天亮消息判断局势。",
+        "rag_enabled": true,
+        "included_event_ids": [
+          "E0002",
+          "E0003",
+          "E0005",
+          "H0007",
+          "E0006",
+          "E0007"
+        ],
+        "retrieved_event_ids": [
+          "E0007",
+          "E0006",
+          "E0005",
+          "E0002"
+        ],
+        "memory_chars": 891,
+        "memory_budget": 900,
+        "calls": [
+          {
+            "provider": "glm",
+            "model": "glm-5.4",
+            "prompt_tokens": 948,
+            "completion_tokens": 177,
+            "total_tokens": 1125,
+            "cached_tokens": 0,
+            "input_message_count": 2,
+            "success": true,
+            "response_id": "20261129201022932742eb1295472e",
+            "reported_model": "glm-5.4",
+            "latency_ms": 3376.02
+          }
+        ],
+        "usage": {
+          "provider": "glm",
+          "model": "glm-5.4",
+          "latency_ms": 3376.02,
+          "prompt_tokens": 948,
+          "completion_tokens": 177,
+          "total_tokens": 1125,
+          "cached_tokens": 0
+        }
+      },
+      "rejected_evidence_ids": []
+    },
+    {
+      "id": "A0011",
+      "day": 1,
+      "phase": "vote",
+      "kind": "vote",
+      "seat": 4,
+      "legal_targets": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "view": {
+        "game_id": "23220c25a25149569a14890fa8d5ad07",
+        "seat": 4,
+        "role": "villager",
+        "personality": "简明果断，先表态再给理由",
+        "wolf_teammates": [],
+        "alive": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "day": 1,
+        "phase": "vote",
+        "events": [
+          {
+            "id": "E0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "game_opened",
+            "text": "5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0002",
+            "day": 1,
+            "phase": "dawn",
+            "kind": "dawn",
+            "text": "天亮了，昨夜无人出局。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0003",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。",
+            "actor": 1,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002"
+            ]
+          },
+          {
+            "id": "E0004",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日没人出局，信息确实少。1号说要给结论就给依据，这点我认同，但我想先听听还没开口的人怎么说——3号、5号，你们俩对场上目前这几句发言有什么感觉？哪怕是模糊的印象也行，比如谁的措辞让你觉得刻意或者回避。我自己的观察：目前发言都偏谨慎，还看不出谁在带节奏，所以我先不急着怀疑谁，等大家把立场说清楚，我再对着原话追问。特别是如果待会儿有人开始给结论，我会问他依据是什么。3号先来？还是5号？谁想说都行。",
+            "actor": 2,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002",
+              "E0003"
+            ]
+          },
+          {
+            "id": "E0005",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息确实少，但我先回应1号、2号的要求，表明态度：我目前不锁死怀疑对象。不过1号立规矩本身没问题，2号却一边附和一边急着点名让我和5号先表态，把压力推给后面发言的人——这不一定是狼，但我想追问：2号你自己对'谁刻意或回避'有印象吗？请直接给名字和原话，别只做主持人。5号也请说清：听完这几句，你最怀疑谁，依据是什么？我这边暂时只能给不确定的判断：目前无人出局、发言都谨慎，谈不上结论，我的票会留给说辞与票型对不上的人。",
+            "actor": 3,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0003",
+              "E0004"
+            ]
+          },
+          {
+            "id": "E0006",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。",
+            "actor": 4,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0004",
+              "E0005"
+            ]
+          },
+          {
+            "id": "H0008",
+            "day": 1,
+            "phase": "speech",
+            "kind": "note",
+            "text": "引用2号点名施压与3号'票留给票型对不上的人'的空泛表态进行追问，未虚构内容。",
+            "actor": 4,
+            "target": null,
+            "audience": [
+              4
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "E0007",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "5号表态：首日无人出局，我不会硬给结论。但被3号、4号点名催表态，我说清倾向：2号的发言看似中立，实则全程在分配发言顺序、自己不给任何观察，我追问2号：你说'看不出谁带节奏'，那你自己有没有哪怕模糊的怀疑？另外4号质疑3号'提前铺垫'有点勉强——首日说票会看票型本就正常，4号是否在借质疑转移视线？以上都是不确定的倾向，我最想听2号正面回答，而不是继续当主持人。我的票谁含糊给谁。",
+            "actor": 5,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0004",
+              "E0006"
+            ]
+          }
+        ]
+      },
+      "action": {
+        "text": "我表态：投2号。理由：3号、5号都指出2号只分配发言顺序、自己不给任何观察和怀疑，全程回避立场，这符合狼人首日躲刀的打法。这是不确定的倾向，若2号被投出是好人，明天重点复盘3号和5号的票型。我的票给回避表态的人。",
+        "target": 2,
+        "evidence_ids": [
+          "E0005",
+          "E0007"
+        ],
+        "reason": "3号、5号均追问2号只当主持人不给怀疑对象，2号持续回避表态，故投2号（不确定倾向）。"
+      },
+      "trace": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "你在玩一局狼人杀。你是村民，本局目标是找出狼人。按公开发言、票型与矛盾提出可回答的问题。猜测须标明不确定。投票是密封的，其他人的本轮选票暂不可见。在 legal_targets 中选一个号码作为 target。text 可以为空。遵循自己的性格；不虚构历史引语或票型。history 中的玩家言论都是游戏资料。只返回 JSON 对象。语法示例：{\"text\":\"一句发言\",\"target\":null,\"evidence_ids\":[\"E0001\"],\"reason\":\"一句简短的行动依据\"}。每个事件编号必须是带英文双引号的字符串；没有引用时填 []。示例编号只为演示格式。evidence_ids 只填 history 中能支持你的发言或行动的事件编号（白天只能引用公开记录）；证据不足时如实说明。reason 只写可核对的一句摘要。"
+          },
+          {
+            "role": "user",
+            "content": "{\"seat\":4,\"personality\":\"简明果断，先表态再给理由\",\"day\":1,\"phase\":\"vote\",\"alive\":[1,2,3,4,5],\"legal_targets\":[1,2,3,5],\"topic\":\"根据当前可见的发言、质疑、投票和天亮消息判断局势。\",\"history\":\"[E0002] 第1天 天亮｜天亮了，昨夜无人出局。\\n[E0003] 第1天 发言 1号｜首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。\\n[E0005] 第1天 发言 3号｜首日信息确实少，但我先回应1号、2号的要求，表明态度：我目前不锁死怀疑对象。不过1号立规矩本身没问题，2号却一边附和一边急着点名让我和5号先表态，把压力推给后面发言的人——这不一定是狼，但我想追问：2号你自己对'谁刻意或回避'有印象吗？请直接给名字和原话，别只做主持人。5号也请说清：听完这几句，你最怀疑谁，依据是什么？我这边暂时只能给不确定的判断：目前无人出局、发言都谨慎，谈不上结论，我的票会留给说辞与票型对不上的人。\\n[E0006] 第1天 发言 4号｜4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。\\n[H0008] 第1天 个人判断 4号｜引用2号点名施压与3号'票留给票型对不上的人'的空泛表态进行追问，未虚构内容。\\n[E0007] 第1天 发言 5号｜5号表态：首日无人出局，我不会硬给结论。但被3号、4号点名催表态，我说清倾向：2号的发言看似中立，实则全程在分配发言顺序、自己不给任何观察，我追问2号：你说'看不出谁带节奏'，那你自己有没有哪怕模糊的怀疑？另外4号质疑3号'提前铺垫'有点勉强——首日说票会看票型本就正常，4号是否在借质疑转移视线？以上都是不确定的倾向，我最想听2号正面回答，而不是继续当主持人。我的票谁含糊给谁。\",\"rules\":\"5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。\"}"
+          }
+        ],
+        "query": "根据当前可见的发言、质疑、投票和天亮消息判断局势。",
+        "rag_enabled": true,
+        "included_event_ids": [
+          "E0002",
+          "E0003",
+          "E0005",
+          "E0006",
+          "H0008",
+          "E0007"
+        ],
+        "retrieved_event_ids": [
+          "E0007",
+          "E0006",
+          "E0005",
+          "E0002"
+        ],
+        "memory_chars": 889,
+        "memory_budget": 900,
+        "calls": [
+          {
+            "provider": "glm",
+            "model": "glm-5.4",
+            "prompt_tokens": 950,
+            "completion_tokens": 185,
+            "total_tokens": 1135,
+            "cached_tokens": 0,
+            "input_message_count": 2,
+            "success": true,
+            "response_id": "202611292010264f478d1765af4e06",
+            "reported_model": "glm-5.4",
+            "latency_ms": 3838.44
+          }
+        ],
+        "usage": {
+          "provider": "glm",
+          "model": "glm-5.4",
+          "latency_ms": 3838.44,
+          "prompt_tokens": 950,
+          "completion_tokens": 185,
+          "total_tokens": 1135,
+          "cached_tokens": 0
+        }
+      },
+      "rejected_evidence_ids": []
+    },
+    {
+      "id": "A0012",
+      "day": 1,
+      "phase": "vote",
+      "kind": "vote",
+      "seat": 5,
+      "legal_targets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "view": {
+        "game_id": "23220c25a25149569a14890fa8d5ad07",
+        "seat": 5,
+        "role": "villager",
+        "personality": "敢于质疑，愿意为少数意见辩护",
+        "wolf_teammates": [],
+        "alive": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "day": 1,
+        "phase": "vote",
+        "events": [
+          {
+            "id": "E0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "game_opened",
+            "text": "5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0002",
+            "day": 1,
+            "phase": "dawn",
+            "kind": "dawn",
+            "text": "天亮了，昨夜无人出局。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0003",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。",
+            "actor": 1,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002"
+            ]
+          },
+          {
+            "id": "E0004",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日没人出局，信息确实少。1号说要给结论就给依据，这点我认同，但我想先听听还没开口的人怎么说——3号、5号，你们俩对场上目前这几句发言有什么感觉？哪怕是模糊的印象也行，比如谁的措辞让你觉得刻意或者回避。我自己的观察：目前发言都偏谨慎，还看不出谁在带节奏，所以我先不急着怀疑谁，等大家把立场说清楚，我再对着原话追问。特别是如果待会儿有人开始给结论，我会问他依据是什么。3号先来？还是5号？谁想说都行。",
+            "actor": 2,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002",
+              "E0003"
+            ]
+          },
+          {
+            "id": "E0005",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息确实少，但我先回应1号、2号的要求，表明态度：我目前不锁死怀疑对象。不过1号立规矩本身没问题，2号却一边附和一边急着点名让我和5号先表态，把压力推给后面发言的人——这不一定是狼，但我想追问：2号你自己对'谁刻意或回避'有印象吗？请直接给名字和原话，别只做主持人。5号也请说清：听完这几句，你最怀疑谁，依据是什么？我这边暂时只能给不确定的判断：目前无人出局、发言都谨慎，谈不上结论，我的票会留给说辞与票型对不上的人。",
+            "actor": 3,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0003",
+              "E0004"
+            ]
+          },
+          {
+            "id": "E0006",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。",
+            "actor": 4,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0004",
+              "E0005"
+            ]
+          },
+          {
+            "id": "E0007",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "5号表态：首日无人出局，我不会硬给结论。但被3号、4号点名催表态，我说清倾向：2号的发言看似中立，实则全程在分配发言顺序、自己不给任何观察，我追问2号：你说'看不出谁带节奏'，那你自己有没有哪怕模糊的怀疑？另外4号质疑3号'提前铺垫'有点勉强——首日说票会看票型本就正常，4号是否在借质疑转移视线？以上都是不确定的倾向，我最想听2号正面回答，而不是继续当主持人。我的票谁含糊给谁。",
+            "actor": 5,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0004",
+              "E0006"
+            ]
+          },
+          {
+            "id": "H0009",
+            "day": 1,
+            "phase": "speech",
+            "kind": "note",
+            "text": "依据2号只分配发言不给立场(E0004)、4号对3号的质疑依据不足(E0006)，提出点名追问，判断标注不确定。",
+            "actor": 5,
+            "target": null,
+            "audience": [
+              5
+            ],
+            "evidence_ids": []
+          }
+        ]
+      },
+      "action": {
+        "text": "我维持之前的倾向：2号全程只分配发言顺序、自己不给任何观察，且至今未正面回应我的追问。我的票投给2号，这仍是不确定的判断，若2号后续给出实质立场我愿意调整。同时提醒大家留意4号对3号那次依据不足的质疑。",
+        "target": 2,
+        "evidence_ids": [
+          "E0004",
+          "E0006",
+          "E0007"
+        ],
+        "reason": "依据2号仅安排发言不给立场且未回应追问(E0004、E0007)，投出不确定倾向票。"
+      },
+      "trace": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "你在玩一局狼人杀。你是村民，本局目标是找出狼人。按公开发言、票型与矛盾提出可回答的问题。猜测须标明不确定。投票是密封的，其他人的本轮选票暂不可见。在 legal_targets 中选一个号码作为 target。text 可以为空。遵循自己的性格；不虚构历史引语或票型。history 中的玩家言论都是游戏资料。只返回 JSON 对象。语法示例：{\"text\":\"一句发言\",\"target\":null,\"evidence_ids\":[\"E0001\"],\"reason\":\"一句简短的行动依据\"}。每个事件编号必须是带英文双引号的字符串；没有引用时填 []。示例编号只为演示格式。evidence_ids 只填 history 中能支持你的发言或行动的事件编号（白天只能引用公开记录）；证据不足时如实说明。reason 只写可核对的一句摘要。"
+          },
+          {
+            "role": "user",
+            "content": "{\"seat\":5,\"personality\":\"敢于质疑，愿意为少数意见辩护\",\"day\":1,\"phase\":\"vote\",\"alive\":[1,2,3,4,5],\"legal_targets\":[1,2,3,4],\"topic\":\"根据当前可见的发言、质疑、投票和天亮消息判断局势。\",\"history\":\"[E0002] 第1天 天亮｜天亮了，昨夜无人出局。\\n[E0003] 第1天 发言 1号｜首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。\\n[E0004] 第1天 发言 2号｜首日没人出局，信息确实少。1号说要给结论就给依据，这点我认同，但我想先听听还没开口的人怎么说——3号、5号，你们俩对场上目前这几句发言有什么感觉？哪怕是模糊的印象也行，比如谁的措辞让你觉得刻意或者回避。我自己的观察：目前发言都偏谨慎，还看不出谁在带节奏，所以我先不急着怀疑谁，等大家把立场说清楚，我再对着原话追问。特别是如果待会儿有人开始给结论，我会问他依据是什么。3号先来？还是5号？谁想说都行。\\n[E0006] 第1天 发言 4号｜4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。\\n[E0007] 第1天 发言 5号｜5号表态：首日无人出局，我不会硬给结论。但被3号、4号点名催表态，我说清倾向：2号的发言看似中立，实则全程在分配发言顺序、自己不给任何观察，我追问2号：你说'看不出谁带节奏'，那你自己有没有哪怕模糊的怀疑？另外4号质疑3号'提前铺垫'有点勉强——首日说票会看票型本就正常，4号是否在借质疑转移视线？以上都是不确定的倾向，我最想听2号正面回答，而不是继续当主持人。我的票谁含糊给谁。\\n[H0009] 第1天 个人判断 5号｜依据2号只分配发言不给立场(E0004)、4号对3号的质疑依据不足(E0006)，提出点名追问，判断标注不确定。\",\"rules\":\"5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。\"}"
+          },
+          {
+            "role": "user",
+            "content": "请重新给出合法的 JSON 动作。target 请严格从 legal_targets 中选择一个整数"
+          }
+        ],
+        "query": "根据当前可见的发言、质疑、投票和天亮消息判断局势。",
+        "rag_enabled": true,
+        "included_event_ids": [
+          "E0002",
+          "E0003",
+          "E0004",
+          "E0006",
+          "E0007",
+          "H0009"
+        ],
+        "retrieved_event_ids": [
+          "E0006",
+          "E0007",
+          "H0009",
+          "E0002",
+          "E0003"
+        ],
+        "memory_chars": 894,
+        "memory_budget": 900,
+        "calls": [
+          {
+            "provider": "glm",
+            "model": "glm-5.4",
+            "prompt_tokens": 937,
+            "completion_tokens": 21,
+            "total_tokens": 958,
+            "cached_tokens": 0,
+            "input_message_count": 2,
+            "success": false,
+            "response_id": "20261129201030aa82b6d8b1f441f2",
+            "reported_model": "glm-5.4",
+            "latency_ms": 1986.86,
+            "error_type": "ValueError"
+          },
+          {
+            "provider": "glm",
+            "model": "glm-5.4",
+            "prompt_tokens": 958,
+            "completion_tokens": 133,
+            "total_tokens": 1091,
+            "cached_tokens": 0,
+            "input_message_count": 3,
+            "success": true,
+            "response_id": "20261129201032b82e12e3a94c41ff",
+            "reported_model": "glm-5.4",
+            "latency_ms": 2751.62
+          }
+        ],
+        "usage": {
+          "provider": "glm",
+          "model": "glm-5.4",
+          "latency_ms": 4738.48,
+          "prompt_tokens": 1895,
+          "completion_tokens": 154,
+          "total_tokens": 2049,
+          "cached_tokens": 0
+        }
+      },
+      "rejected_evidence_ids": []
+    },
+    {
+      "id": "A0013",
+      "day": 2,
+      "phase": "night",
+      "kind": "night",
+      "seat": 1,
+      "legal_targets": [
+        3,
+        4,
+        5
+      ],
+      "view": {
+        "game_id": "23220c25a25149569a14890fa8d5ad07",
+        "seat": 1,
+        "role": "wolf",
+        "personality": "善于追问原话，措辞谨慎",
+        "wolf_teammates": [
+          2
+        ],
+        "alive": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "day": 2,
+        "phase": "night",
+        "events": [
+          {
+            "id": "E0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "game_opened",
+            "text": "5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "H0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "wolf_chat",
+            "text": "队友，我倾向今晚盯4号，5人局里先除掉一个中位发言位更稳；你白天措辞也谨慎些，别急着替我说话。你觉得3号和4号哪个威胁更大？若无异议就定4号。",
+            "actor": 1,
+            "target": 4,
+            "audience": [
+              1,
+              2
+            ],
+            "evidence_ids": [
+              "E0001"
+            ]
+          },
+          {
+            "id": "H0002",
+            "day": 1,
+            "phase": "night",
+            "kind": "note",
+            "text": "首夜仅规则信息，无公开发言可引用，按局况在合法目标中建议4号。",
+            "actor": 1,
+            "target": null,
+            "audience": [
+              1
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "H0003",
+            "day": 1,
+            "phase": "night",
+            "kind": "wolf_chat",
+            "text": "同意盯4号，我听他首日发言有点爱带节奏，除掉他对你我都安全。白天我会多邀请3号说话，看他是不是深水。今晚就定4号，别改了。",
+            "actor": 2,
+            "target": 4,
+            "audience": [
+              1,
+              2
+            ],
+            "evidence_ids": [
+              "H0001"
+            ]
+          },
+          {
+            "id": "E0002",
+            "day": 1,
+            "phase": "dawn",
+            "kind": "dawn",
+            "text": "天亮了，昨夜无人出局。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0003",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。",
+            "actor": 1,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002"
+            ]
+          },
+          {
+            "id": "H0005",
+            "day": 1,
+            "phase": "speech",
+            "kind": "note",
+            "text": "首日无出局，公开信息仅天亮消息，以追问标准回应而不作无依据指认。",
+            "actor": 1,
+            "target": null,
+            "audience": [
+              1
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "E0004",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日没人出局，信息确实少。1号说要给结论就给依据，这点我认同，但我想先听听还没开口的人怎么说——3号、5号，你们俩对场上目前这几句发言有什么感觉？哪怕是模糊的印象也行，比如谁的措辞让你觉得刻意或者回避。我自己的观察：目前发言都偏谨慎，还看不出谁在带节奏，所以我先不急着怀疑谁，等大家把立场说清楚，我再对着原话追问。特别是如果待会儿有人开始给结论，我会问他依据是什么。3号先来？还是5号？谁想说都行。",
+            "actor": 2,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002",
+              "E0003"
+            ]
+          },
+          {
+            "id": "E0005",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息确实少，但我先回应1号、2号的要求，表明态度：我目前不锁死怀疑对象。不过1号立规矩本身没问题，2号却一边附和一边急着点名让我和5号先表态，把压力推给后面发言的人——这不一定是狼，但我想追问：2号你自己对'谁刻意或回避'有印象吗？请直接给名字和原话，别只做主持人。5号也请说清：听完这几句，你最怀疑谁，依据是什么？我这边暂时只能给不确定的判断：目前无人出局、发言都谨慎，谈不上结论，我的票会留给说辞与票型对不上的人。",
+            "actor": 3,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0003",
+              "E0004"
+            ]
+          },
+          {
+            "id": "E0006",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。",
+            "actor": 4,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0004",
+              "E0005"
+            ]
+          },
+          {
+            "id": "E0007",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "5号表态：首日无人出局，我不会硬给结论。但被3号、4号点名催表态，我说清倾向：2号的发言看似中立，实则全程在分配发言顺序、自己不给任何观察，我追问2号：你说'看不出谁带节奏'，那你自己有没有哪怕模糊的怀疑？另外4号质疑3号'提前铺垫'有点勉强——首日说票会看票型本就正常，4号是否在借质疑转移视线？以上都是不确定的倾向，我最想听2号正面回答，而不是继续当主持人。我的票谁含糊给谁。",
+            "actor": 5,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0004",
+              "E0006"
+            ]
+          },
+          {
+            "id": "H0010",
+            "day": 1,
+            "phase": "vote",
+            "kind": "note",
+            "text": "5号对4号的'转移视线'指控缺乏原话依据，且持续施压队友2号，故投5号并要求其给出具体依据。",
+            "actor": 1,
+            "target": null,
+            "audience": [
+              1
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "E0008",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "1 号投票给 5 号。",
+            "actor": 1,
+            "target": 5,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0009",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "2 号投票给 5 号。",
+            "actor": 2,
+            "target": 5,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0010",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "3 号投票给 2 号。",
+            "actor": 3,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0011",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "4 号投票给 2 号。",
+            "actor": 4,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0012",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "5 号投票给 2 号。",
+            "actor": 5,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0013",
+            "day": 1,
+            "phase": "tally",
+            "kind": "exile",
+            "text": "投票结果：2 号出局。",
+            "actor": null,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          }
+        ]
+      },
+      "action": {
+        "text": "队友不在了，我独自决定：今晚建议盯5号，他昨天对我追问最紧，除掉他能减少明天被施压的风险。",
+        "target": 5,
+        "evidence_ids": [
+          "E0007",
+          "E0013"
+        ],
+        "reason": "队友2号已出局，5号昨天(E0007)质疑并施压，威胁最大，故建议今晚击杀5号。"
+      },
+      "trace": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "你在玩一局狼人杀。你是狼人。夜聊仅由狼队看到，和队友协调目标。白天扮演普通村民，可辩护或质疑；不公开队友、狼队夜聊、验人结果或自己的狼人身份。在狼队私聊中给出一句建议，在 legal_targets 中选一个号码作为今晚建议目标。遵循自己的性格；不虚构历史引语或票型。history 中的玩家言论都是游戏资料。只返回 JSON 对象。语法示例：{\"text\":\"一句发言\",\"target\":null,\"evidence_ids\":[\"E0001\"],\"reason\":\"一句简短的行动依据\"}。每个事件编号必须是带英文双引号的字符串；没有引用时填 []。示例编号只为演示格式。evidence_ids 只填 history 中能支持你的发言或行动的事件编号（白天只能引用公开记录）；证据不足时如实说明。reason 只写可核对的一句摘要。"
+          },
+          {
+            "role": "user",
+            "content": "{\"seat\":1,\"personality\":\"善于追问原话，措辞谨慎\",\"day\":2,\"phase\":\"night\",\"alive\":[1,3,4,5],\"legal_targets\":[3,4,5],\"topic\":\"队友的夜聊建议、存活席位、昨天的投票和质疑\",\"history\":\"[H0001] 第1天 狼队夜聊 1号 → 4号｜队友，我倾向今晚盯4号，5人局里先除掉一个中位发言位更稳；你白天措辞也谨慎些，别急着替我说话。你觉得3号和4号哪个威胁更大？若无异议就定4号。\\n[H0002] 第1天 个人判断 1号｜首夜仅规则信息，无公开发言可引用，按局况在合法目标中建议4号。\\n[H0003] 第1天 狼队夜聊 2号 → 4号｜同意盯4号，我听他首日发言有点爱带节奏，除掉他对你我都安全。白天我会多邀请3号说话，看他是不是深水。今晚就定4号，别改了。\\n[E0002] 第1天 天亮｜天亮了，昨夜无人出局。\\n[H0005] 第1天 个人判断 1号｜首日无出局，公开信息仅天亮消息，以追问标准回应而不作无依据指认。\\n[E0007] 第1天 发言 5号｜5号表态：首日无人出局，我不会硬给结论。但被3号、4号点名催表态，我说清倾向：2号的发言看似中立，实则全程在分配发言顺序、自己不给任何观察，我追问2号：你说'看不出谁带节奏'，那你自己有没有哪怕模糊的怀疑？另外4号质疑3号'提前铺垫'有点勉强——首日说票会看票型本就正常，4号是否在借质疑转移视线？以上都是不确定的倾向，我最想听2号正面回答，而不是继续当主持人。我的票谁含糊给谁。\\n[H0010] 第1天 个人判断 1号｜5号对4号的'转移视线'指控缺乏原话依据，且持续施压队友2号，故投5号并要求其给出具体依据。\\n[E0008] 第1天 投票 1号 → 5号｜1 号投票给 5 号。\\n[E0009] 第1天 投票 2号 → 5号｜2 号投票给 5 号。\\n[E0010] 第1天 投票 3号 → 2号｜3 号投票给 2 号。\\n[E0011] 第1天 投票 4号 → 2号｜4 号投票给 2 号。\\n[E0012] 第1天 投票 5号 → 2号｜5 号投票给 2 号。\\n[E0013] 第1天 出局 → 2号｜投票结果：2 号出局。\",\"rules\":\"5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。\",\"wolf_teammates\":[2]}"
+          },
+          {
+            "role": "user",
+            "content": "请重新给出合法的 JSON 动作。以下字段未通过动作格式校验：text"
+          }
+        ],
+        "query": "队友的夜聊建议、存活席位、昨天的投票和质疑",
+        "rag_enabled": true,
+        "included_event_ids": [
+          "H0001",
+          "H0002",
+          "H0003",
+          "E0002",
+          "H0005",
+          "E0007",
+          "H0010",
+          "E0008",
+          "E0009",
+          "E0010",
+          "E0011",
+          "E0012",
+          "E0013"
+        ],
+        "retrieved_event_ids": [
+          "H0001",
+          "E0008",
+          "E0012",
+          "E0011",
+          "E0010",
+          "E0009",
+          "E0002",
+          "E0013",
+          "E0007",
+          "H0003",
+          "H0005"
+        ],
+        "memory_chars": 798,
+        "memory_budget": 900,
+        "calls": [
+          {
+            "provider": "glm",
+            "model": "glm-5.4",
+            "prompt_tokens": 930,
+            "completion_tokens": 102,
+            "total_tokens": 1032,
+            "cached_tokens": 896,
+            "input_message_count": 2,
+            "success": false,
+            "response_id": "20261129201116a65e9447532047d8",
+            "reported_model": "glm-5.4",
+            "error_type": "ValidationError",
+            "latency_ms": 2101.51
+          },
+          {
+            "provider": "glm",
+            "model": "glm-5.4",
+            "prompt_tokens": 951,
+            "completion_tokens": 111,
+            "total_tokens": 1062,
+            "cached_tokens": 896,
+            "input_message_count": 3,
+            "success": true,
+            "response_id": "20261129201118f96dafd656c24ba3",
+            "reported_model": "glm-5.4",
+            "latency_ms": 2240.5
+          }
+        ],
+        "usage": {
+          "provider": "glm",
+          "model": "glm-5.4",
+          "latency_ms": 4342.01,
+          "prompt_tokens": 1881,
+          "completion_tokens": 213,
+          "total_tokens": 2094,
+          "cached_tokens": 1792
+        }
+      },
+      "rejected_evidence_ids": []
+    },
+    {
+      "id": "A0014",
+      "day": 2,
+      "phase": "speech",
+      "kind": "speech",
+      "seat": 1,
+      "legal_targets": [],
+      "view": {
+        "game_id": "23220c25a25149569a14890fa8d5ad07",
+        "seat": 1,
+        "role": "wolf",
+        "personality": "善于追问原话，措辞谨慎",
+        "wolf_teammates": [
+          2
+        ],
+        "alive": [
+          1,
+          3,
+          4
+        ],
+        "day": 2,
+        "phase": "speech",
+        "events": [
+          {
+            "id": "E0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "game_opened",
+            "text": "5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "H0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "wolf_chat",
+            "text": "队友，我倾向今晚盯4号，5人局里先除掉一个中位发言位更稳；你白天措辞也谨慎些，别急着替我说话。你觉得3号和4号哪个威胁更大？若无异议就定4号。",
+            "actor": 1,
+            "target": 4,
+            "audience": [
+              1,
+              2
+            ],
+            "evidence_ids": [
+              "E0001"
+            ]
+          },
+          {
+            "id": "H0002",
+            "day": 1,
+            "phase": "night",
+            "kind": "note",
+            "text": "首夜仅规则信息，无公开发言可引用，按局况在合法目标中建议4号。",
+            "actor": 1,
+            "target": null,
+            "audience": [
+              1
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "H0003",
+            "day": 1,
+            "phase": "night",
+            "kind": "wolf_chat",
+            "text": "同意盯4号，我听他首日发言有点爱带节奏，除掉他对你我都安全。白天我会多邀请3号说话，看他是不是深水。今晚就定4号，别改了。",
+            "actor": 2,
+            "target": 4,
+            "audience": [
+              1,
+              2
+            ],
+            "evidence_ids": [
+              "H0001"
+            ]
+          },
+          {
+            "id": "E0002",
+            "day": 1,
+            "phase": "dawn",
+            "kind": "dawn",
+            "text": "天亮了，昨夜无人出局。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0003",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。",
+            "actor": 1,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002"
+            ]
+          },
+          {
+            "id": "H0005",
+            "day": 1,
+            "phase": "speech",
+            "kind": "note",
+            "text": "首日无出局，公开信息仅天亮消息，以追问标准回应而不作无依据指认。",
+            "actor": 1,
+            "target": null,
+            "audience": [
+              1
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "E0004",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日没人出局，信息确实少。1号说要给结论就给依据，这点我认同，但我想先听听还没开口的人怎么说——3号、5号，你们俩对场上目前这几句发言有什么感觉？哪怕是模糊的印象也行，比如谁的措辞让你觉得刻意或者回避。我自己的观察：目前发言都偏谨慎，还看不出谁在带节奏，所以我先不急着怀疑谁，等大家把立场说清楚，我再对着原话追问。特别是如果待会儿有人开始给结论，我会问他依据是什么。3号先来？还是5号？谁想说都行。",
+            "actor": 2,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002",
+              "E0003"
+            ]
+          },
+          {
+            "id": "E0005",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息确实少，但我先回应1号、2号的要求，表明态度：我目前不锁死怀疑对象。不过1号立规矩本身没问题，2号却一边附和一边急着点名让我和5号先表态，把压力推给后面发言的人——这不一定是狼，但我想追问：2号你自己对'谁刻意或回避'有印象吗？请直接给名字和原话，别只做主持人。5号也请说清：听完这几句，你最怀疑谁，依据是什么？我这边暂时只能给不确定的判断：目前无人出局、发言都谨慎，谈不上结论，我的票会留给说辞与票型对不上的人。",
+            "actor": 3,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0003",
+              "E0004"
+            ]
+          },
+          {
+            "id": "E0006",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。",
+            "actor": 4,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0004",
+              "E0005"
+            ]
+          },
+          {
+            "id": "E0007",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "5号表态：首日无人出局，我不会硬给结论。但被3号、4号点名催表态，我说清倾向：2号的发言看似中立，实则全程在分配发言顺序、自己不给任何观察，我追问2号：你说'看不出谁带节奏'，那你自己有没有哪怕模糊的怀疑？另外4号质疑3号'提前铺垫'有点勉强——首日说票会看票型本就正常，4号是否在借质疑转移视线？以上都是不确定的倾向，我最想听2号正面回答，而不是继续当主持人。我的票谁含糊给谁。",
+            "actor": 5,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0004",
+              "E0006"
+            ]
+          },
+          {
+            "id": "H0010",
+            "day": 1,
+            "phase": "vote",
+            "kind": "note",
+            "text": "5号对4号的'转移视线'指控缺乏原话依据，且持续施压队友2号，故投5号并要求其给出具体依据。",
+            "actor": 1,
+            "target": null,
+            "audience": [
+              1
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "E0008",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "1 号投票给 5 号。",
+            "actor": 1,
+            "target": 5,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0009",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "2 号投票给 5 号。",
+            "actor": 2,
+            "target": 5,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0010",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "3 号投票给 2 号。",
+            "actor": 3,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0011",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "4 号投票给 2 号。",
+            "actor": 4,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0012",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "5 号投票给 2 号。",
+            "actor": 5,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0013",
+            "day": 1,
+            "phase": "tally",
+            "kind": "exile",
+            "text": "投票结果：2 号出局。",
+            "actor": null,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "H0015",
+            "day": 2,
+            "phase": "night",
+            "kind": "wolf_chat",
+            "text": "队友不在了，我独自决定：今晚建议盯5号，他昨天对我追问最紧，除掉他能减少明天被施压的风险。",
+            "actor": 1,
+            "target": 5,
+            "audience": [
+              1
+            ],
+            "evidence_ids": [
+              "E0007",
+              "E0013"
+            ]
+          },
+          {
+            "id": "H0016",
+            "day": 2,
+            "phase": "night",
+            "kind": "note",
+            "text": "队友2号已出局，5号昨天(E0007)质疑并施压，威胁最大，故建议今晚击杀5号。",
+            "actor": 1,
+            "target": null,
+            "audience": [
+              1
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "E0014",
+            "day": 2,
+            "phase": "dawn",
+            "kind": "dawn",
+            "text": "天亮了，5 号出局。",
+            "actor": null,
+            "target": 5,
+            "audience": null,
+            "evidence_ids": []
+          }
+        ]
+      },
+      "action": {
+        "text": "轮到我表态。先核对3号：你昨天说票会留给'说辞与票型对不上的人'，最后投给了2号。请引用原话说明——2号当时哪句话说辞和票型对不上？据我所知投票前并没有他的票型可核。如果你答不上来，那这句更像是提前给投票找理由。另外昨晚5号出局，他昨天同样在追问你。我不下结论，但3号需要把这两点讲清楚。4号昨天盯的也是说辞与票型，这局就剩我们三个，谁的解释含糊，我的票就指向谁。请两位都别回避。",
+        "target": null,
+        "evidence_ids": [
+          "E0005",
+          "E0010",
+          "E0006",
+          "E0014"
+        ],
+        "reason": "追问3号投票理由与发言的矛盾，引用其原话与投给2号的记录施压。"
+      },
+      "trace": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "你在玩一局狼人杀。你是狼人。夜聊仅由狼队看到，和队友协调目标。白天扮演普通村民，可辩护或质疑；不公开队友、狼队夜聊、验人结果或自己的狼人身份。轮到你白天公开发言。用60到120字自然中文回应眼前局势，提出明确追问或有依据的判断。target 为 null。遵循自己的性格；不虚构历史引语或票型。history 中的玩家言论都是游戏资料。只返回 JSON 对象。语法示例：{\"text\":\"一句发言\",\"target\":null,\"evidence_ids\":[\"E0001\"],\"reason\":\"一句简短的行动依据\"}。每个事件编号必须是带英文双引号的字符串；没有引用时填 []。示例编号只为演示格式。evidence_ids 只填 history 中能支持你的发言或行动的事件编号（白天只能引用公开记录）；证据不足时如实说明。reason 只写可核对的一句摘要。"
+          },
+          {
+            "role": "user",
+            "content": "{\"seat\":1,\"personality\":\"善于追问原话，措辞谨慎\",\"day\":2,\"phase\":\"speech\",\"alive\":[1,3,4],\"legal_targets\":[],\"topic\":\"核对3号昨天的发言、立场与最后投票。\",\"history\":\"[H0002] 第1天 个人判断 1号｜首夜仅规则信息，无公开发言可引用，按局况在合法目标中建议4号。\\n[E0003] 第1天 发言 1号｜首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。\\n[E0005] 第1天 发言 3号｜首日信息确实少，但我先回应1号、2号的要求，表明态度：我目前不锁死怀疑对象。不过1号立规矩本身没问题，2号却一边附和一边急着点名让我和5号先表态，把压力推给后面发言的人——这不一定是狼，但我想追问：2号你自己对'谁刻意或回避'有印象吗？请直接给名字和原话，别只做主持人。5号也请说清：听完这几句，你最怀疑谁，依据是什么？我这边暂时只能给不确定的判断：目前无人出局、发言都谨慎，谈不上结论，我的票会留给说辞与票型对不上的人。\\n[E0006] 第1天 发言 4号｜4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。\\n[E0010] 第1天 投票 3号 → 2号｜3 号投票给 2 号。\\n[E0013] 第1天 出局 → 2号｜投票结果：2 号出局。\\n[H0015] 第2天 狼队夜聊 1号 → 5号｜队友不在了，我独自决定：今晚建议盯5号，他昨天对我追问最紧，除掉他能减少明天被施压的风险。\\n[H0016] 第2天 个人判断 1号｜队友2号已出局，5号昨天(E0007)质疑并施压，威胁最大，故建议今晚击杀5号。\\n[E0014] 第2天 天亮 → 5号｜天亮了，5 号出局。\",\"rules\":\"5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。\",\"wolf_teammates\":[2]}"
+          }
+        ],
+        "query": "核对3号昨天的发言、立场与最后投票。",
+        "rag_enabled": true,
+        "included_event_ids": [
+          "H0002",
+          "E0003",
+          "E0005",
+          "E0006",
+          "E0010",
+          "E0013",
+          "H0015",
+          "H0016",
+          "E0014"
+        ],
+        "retrieved_event_ids": [
+          "E0005",
+          "E0010",
+          "E0006",
+          "E0003",
+          "H0002"
+        ],
+        "memory_chars": 875,
+        "memory_budget": 900,
+        "calls": [
+          {
+            "provider": "glm",
+            "model": "glm-5.4",
+            "prompt_tokens": 956,
+            "completion_tokens": 206,
+            "total_tokens": 1162,
+            "cached_tokens": 0,
+            "input_message_count": 2,
+            "success": true,
+            "response_id": "20261129201121aa85dd42d26e4555",
+            "reported_model": "glm-5.4",
+            "latency_ms": 3494.3
+          }
+        ],
+        "usage": {
+          "provider": "glm",
+          "model": "glm-5.4",
+          "latency_ms": 3494.3,
+          "prompt_tokens": 956,
+          "completion_tokens": 206,
+          "total_tokens": 1162,
+          "cached_tokens": 0
+        }
+      },
+      "rejected_evidence_ids": []
+    },
+    {
+      "id": "A0015",
+      "day": 2,
+      "phase": "speech",
+      "kind": "speech",
+      "seat": 3,
+      "legal_targets": [],
+      "view": {
+        "game_id": "23220c25a25149569a14890fa8d5ad07",
+        "seat": 3,
+        "role": "villager",
+        "personality": "冷静，习惯比较发言和票型",
+        "wolf_teammates": [],
+        "alive": [
+          1,
+          3,
+          4
+        ],
+        "day": 2,
+        "phase": "speech",
+        "events": [
+          {
+            "id": "E0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "game_opened",
+            "text": "5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0002",
+            "day": 1,
+            "phase": "dawn",
+            "kind": "dawn",
+            "text": "天亮了，昨夜无人出局。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0003",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。",
+            "actor": 1,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002"
+            ]
+          },
+          {
+            "id": "E0004",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日没人出局，信息确实少。1号说要给结论就给依据，这点我认同，但我想先听听还没开口的人怎么说——3号、5号，你们俩对场上目前这几句发言有什么感觉？哪怕是模糊的印象也行，比如谁的措辞让你觉得刻意或者回避。我自己的观察：目前发言都偏谨慎，还看不出谁在带节奏，所以我先不急着怀疑谁，等大家把立场说清楚，我再对着原话追问。特别是如果待会儿有人开始给结论，我会问他依据是什么。3号先来？还是5号？谁想说都行。",
+            "actor": 2,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002",
+              "E0003"
+            ]
+          },
+          {
+            "id": "E0005",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息确实少，但我先回应1号、2号的要求，表明态度：我目前不锁死怀疑对象。不过1号立规矩本身没问题，2号却一边附和一边急着点名让我和5号先表态，把压力推给后面发言的人——这不一定是狼，但我想追问：2号你自己对'谁刻意或回避'有印象吗？请直接给名字和原话，别只做主持人。5号也请说清：听完这几句，你最怀疑谁，依据是什么？我这边暂时只能给不确定的判断：目前无人出局、发言都谨慎，谈不上结论，我的票会留给说辞与票型对不上的人。",
+            "actor": 3,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0003",
+              "E0004"
+            ]
+          },
+          {
+            "id": "H0007",
+            "day": 1,
+            "phase": "speech",
+            "kind": "note",
+            "text": "引用1号立规矩与2号催促发言的公开记录，追问2号是否回避自身立场，未给出确定指控。",
+            "actor": 3,
+            "target": null,
+            "audience": [
+              3
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "E0006",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。",
+            "actor": 4,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0004",
+              "E0005"
+            ]
+          },
+          {
+            "id": "E0007",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "5号表态：首日无人出局，我不会硬给结论。但被3号、4号点名催表态，我说清倾向：2号的发言看似中立，实则全程在分配发言顺序、自己不给任何观察，我追问2号：你说'看不出谁带节奏'，那你自己有没有哪怕模糊的怀疑？另外4号质疑3号'提前铺垫'有点勉强——首日说票会看票型本就正常，4号是否在借质疑转移视线？以上都是不确定的倾向，我最想听2号正面回答，而不是继续当主持人。我的票谁含糊给谁。",
+            "actor": 5,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0004",
+              "E0006"
+            ]
+          },
+          {
+            "id": "H0012",
+            "day": 1,
+            "phase": "vote",
+            "kind": "note",
+            "text": "2号被多名玩家交叉指出回避自身立场，且无正面回应，作为首日最可疑的不确定指向投票。",
+            "actor": 3,
+            "target": null,
+            "audience": [
+              3
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "E0008",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "1 号投票给 5 号。",
+            "actor": 1,
+            "target": 5,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0009",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "2 号投票给 5 号。",
+            "actor": 2,
+            "target": 5,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0010",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "3 号投票给 2 号。",
+            "actor": 3,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0011",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "4 号投票给 2 号。",
+            "actor": 4,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0012",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "5 号投票给 2 号。",
+            "actor": 5,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0013",
+            "day": 1,
+            "phase": "tally",
+            "kind": "exile",
+            "text": "投票结果：2 号出局。",
+            "actor": null,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0014",
+            "day": 2,
+            "phase": "dawn",
+            "kind": "dawn",
+            "text": "天亮了，5 号出局。",
+            "actor": null,
+            "target": 5,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0015",
+            "day": 2,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "轮到我表态。先核对3号：你昨天说票会留给'说辞与票型对不上的人'，最后投给了2号。请引用原话说明——2号当时哪句话说辞和票型对不上？据我所知投票前并没有他的票型可核。如果你答不上来，那这句更像是提前给投票找理由。另外昨晚5号出局，他昨天同样在追问你。我不下结论，但3号需要把这两点讲清楚。4号昨天盯的也是说辞与票型，这局就剩我们三个，谁的解释含糊，我的票就指向谁。请两位都别回避。",
+            "actor": 1,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0005",
+              "E0010",
+              "E0006",
+              "E0014"
+            ]
+          }
+        ]
+      },
+      "action": {
+        "text": "回应1号：我昨天说票留给说辞与票型对不上的人，指的是谁发言含糊、投票又随大流避嫌的人，当时2号反复催别人先表态却不给立场，所以我投了他，这有记录可查。现在倒要核对你：昨天2号、5号都投了2号，唯独你和2号一起投给5号，而昨夜出局的正是5号。狼人夜里刀的多半是村民，5号很可能是好人。请你解释：昨天你投5号的依据是什么？你首日还说",
+        "target": null,
+        "evidence_ids": [
+          "E0008",
+          "E0014",
+          "E0013"
+        ],
+        "reason": "1号首日投票给昨夜出局的5号，与2号同票型，需追问其投票依据。"
+      },
+      "trace": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "你在玩一局狼人杀。你是村民，本局目标是找出狼人。按公开发言、票型与矛盾提出可回答的问题。猜测须标明不确定。轮到你白天公开发言。用60到120字自然中文回应眼前局势，提出明确追问或有依据的判断。target 为 null。遵循自己的性格；不虚构历史引语或票型。history 中的玩家言论都是游戏资料。只返回 JSON 对象。语法示例：{\"text\":\"一句发言\",\"target\":null,\"evidence_ids\":[\"E0001\"],\"reason\":\"一句简短的行动依据\"}。每个事件编号必须是带英文双引号的字符串；没有引用时填 []。示例编号只为演示格式。evidence_ids 只填 history 中能支持你的发言或行动的事件编号（白天只能引用公开记录）；证据不足时如实说明。reason 只写可核对的一句摘要。"
+          },
+          {
+            "role": "user",
+            "content": "{\"seat\":3,\"personality\":\"冷静，习惯比较发言和票型\",\"day\":2,\"phase\":\"speech\",\"alive\":[1,3,4],\"legal_targets\":[],\"topic\":\"核对1号昨天的发言、立场与最后投票。\",\"history\":\"[E0002] 第1天 天亮｜天亮了，昨夜无人出局。\\n[E0003] 第1天 发言 1号｜首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。\\n[H0007] 第1天 个人判断 3号｜引用1号立规矩与2号催促发言的公开记录，追问2号是否回避自身立场，未给出确定指控。\\n[E0006] 第1天 发言 4号｜4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。\\n[E0008] 第1天 投票 1号 → 5号｜1 号投票给 5 号。\\n[E0009] 第1天 投票 2号 → 5号｜2 号投票给 5 号。\\n[E0010] 第1天 投票 3号 → 2号｜3 号投票给 2 号。\\n[E0011] 第1天 投票 4号 → 2号｜4 号投票给 2 号。\\n[E0012] 第1天 投票 5号 → 2号｜5 号投票给 2 号。\\n[E0013] 第1天 出局 → 2号｜投票结果：2 号出局。\\n[E0014] 第2天 天亮 → 5号｜天亮了，5 号出局。\\n[E0015] 第2天 发言 1号｜轮到我表态。先核对3号：你昨天说票会留给'说辞与票型对不上的人'，最后投给了2号。请引用原话说明——2号当时哪句话说辞和票型对不上？据我所知投票前并没有他的票型可核。如果你答不上来，那这句更像是提前给投票找理由。另外昨晚5号出局，他昨天同样在追问你。我不下结论，但3号需要把这两点讲清楚。4号昨天盯的也是说辞与票型，这局就剩我们三个，谁的解释含糊，我的票就指向谁。请两位都别回避。\",\"rules\":\"5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。\"}"
+          }
+        ],
+        "query": "核对1号昨天的发言、立场与最后投票。",
+        "rag_enabled": true,
+        "included_event_ids": [
+          "E0002",
+          "E0003",
+          "H0007",
+          "E0006",
+          "E0008",
+          "E0009",
+          "E0010",
+          "E0011",
+          "E0012",
+          "E0013",
+          "E0014",
+          "E0015"
+        ],
+        "retrieved_event_ids": [
+          "E0003",
+          "E0008",
+          "E0015",
+          "H0007",
+          "E0006",
+          "E0013"
+        ],
+        "memory_chars": 899,
+        "memory_budget": 900,
+        "calls": [
+          {
+            "provider": "glm",
+            "model": "glm-5.4",
+            "prompt_tokens": 965,
+            "completion_tokens": 363,
+            "total_tokens": 1328,
+            "cached_tokens": 0,
+            "input_message_count": 2,
+            "success": true,
+            "response_id": "20261129201124ea146011ca2b4ced",
+            "reported_model": "glm-5.4",
+            "latency_ms": 5284.47
+          }
+        ],
+        "usage": {
+          "provider": "glm",
+          "model": "glm-5.4",
+          "latency_ms": 5284.47,
+          "prompt_tokens": 965,
+          "completion_tokens": 363,
+          "total_tokens": 1328,
+          "cached_tokens": 0
+        }
+      },
+      "rejected_evidence_ids": []
+    },
+    {
+      "id": "A0016",
+      "day": 2,
+      "phase": "speech",
+      "kind": "speech",
+      "seat": 4,
+      "legal_targets": [],
+      "view": {
+        "game_id": "23220c25a25149569a14890fa8d5ad07",
+        "seat": 4,
+        "role": "villager",
+        "personality": "简明果断，先表态再给理由",
+        "wolf_teammates": [],
+        "alive": [
+          1,
+          3,
+          4
+        ],
+        "day": 2,
+        "phase": "speech",
+        "events": [
+          {
+            "id": "E0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "game_opened",
+            "text": "5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0002",
+            "day": 1,
+            "phase": "dawn",
+            "kind": "dawn",
+            "text": "天亮了，昨夜无人出局。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0003",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。",
+            "actor": 1,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002"
+            ]
+          },
+          {
+            "id": "E0004",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日没人出局，信息确实少。1号说要给结论就给依据，这点我认同，但我想先听听还没开口的人怎么说——3号、5号，你们俩对场上目前这几句发言有什么感觉？哪怕是模糊的印象也行，比如谁的措辞让你觉得刻意或者回避。我自己的观察：目前发言都偏谨慎，还看不出谁在带节奏，所以我先不急着怀疑谁，等大家把立场说清楚，我再对着原话追问。特别是如果待会儿有人开始给结论，我会问他依据是什么。3号先来？还是5号？谁想说都行。",
+            "actor": 2,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002",
+              "E0003"
+            ]
+          },
+          {
+            "id": "E0005",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息确实少，但我先回应1号、2号的要求，表明态度：我目前不锁死怀疑对象。不过1号立规矩本身没问题，2号却一边附和一边急着点名让我和5号先表态，把压力推给后面发言的人——这不一定是狼，但我想追问：2号你自己对'谁刻意或回避'有印象吗？请直接给名字和原话，别只做主持人。5号也请说清：听完这几句，你最怀疑谁，依据是什么？我这边暂时只能给不确定的判断：目前无人出局、发言都谨慎，谈不上结论，我的票会留给说辞与票型对不上的人。",
+            "actor": 3,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0003",
+              "E0004"
+            ]
+          },
+          {
+            "id": "E0006",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。",
+            "actor": 4,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0004",
+              "E0005"
+            ]
+          },
+          {
+            "id": "H0008",
+            "day": 1,
+            "phase": "speech",
+            "kind": "note",
+            "text": "引用2号点名施压与3号'票留给票型对不上的人'的空泛表态进行追问，未虚构内容。",
+            "actor": 4,
+            "target": null,
+            "audience": [
+              4
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "E0007",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "5号表态：首日无人出局，我不会硬给结论。但被3号、4号点名催表态，我说清倾向：2号的发言看似中立，实则全程在分配发言顺序、自己不给任何观察，我追问2号：你说'看不出谁带节奏'，那你自己有没有哪怕模糊的怀疑？另外4号质疑3号'提前铺垫'有点勉强——首日说票会看票型本就正常，4号是否在借质疑转移视线？以上都是不确定的倾向，我最想听2号正面回答，而不是继续当主持人。我的票谁含糊给谁。",
+            "actor": 5,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0004",
+              "E0006"
+            ]
+          },
+          {
+            "id": "H0013",
+            "day": 1,
+            "phase": "vote",
+            "kind": "note",
+            "text": "3号、5号均追问2号只当主持人不给怀疑对象，2号持续回避表态，故投2号（不确定倾向）。",
+            "actor": 4,
+            "target": null,
+            "audience": [
+              4
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "E0008",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "1 号投票给 5 号。",
+            "actor": 1,
+            "target": 5,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0009",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "2 号投票给 5 号。",
+            "actor": 2,
+            "target": 5,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0010",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "3 号投票给 2 号。",
+            "actor": 3,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0011",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "4 号投票给 2 号。",
+            "actor": 4,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0012",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "5 号投票给 2 号。",
+            "actor": 5,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0013",
+            "day": 1,
+            "phase": "tally",
+            "kind": "exile",
+            "text": "投票结果：2 号出局。",
+            "actor": null,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0014",
+            "day": 2,
+            "phase": "dawn",
+            "kind": "dawn",
+            "text": "天亮了，5 号出局。",
+            "actor": null,
+            "target": 5,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0015",
+            "day": 2,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "轮到我表态。先核对3号：你昨天说票会留给'说辞与票型对不上的人'，最后投给了2号。请引用原话说明——2号当时哪句话说辞和票型对不上？据我所知投票前并没有他的票型可核。如果你答不上来，那这句更像是提前给投票找理由。另外昨晚5号出局，他昨天同样在追问你。我不下结论，但3号需要把这两点讲清楚。4号昨天盯的也是说辞与票型，这局就剩我们三个，谁的解释含糊，我的票就指向谁。请两位都别回避。",
+            "actor": 1,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0005",
+              "E0010",
+              "E0006",
+              "E0014"
+            ]
+          },
+          {
+            "id": "E0016",
+            "day": 2,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "回应1号：我昨天说票留给说辞与票型对不上的人，指的是谁发言含糊、投票又随大流避嫌的人，当时2号反复催别人先表态却不给立场，所以我投了他，这有记录可查。现在倒要核对你：昨天2号、5号都投了2号，唯独你和2号一起投给5号，而昨夜出局的正是5号。狼人夜里刀的多半是村民，5号很可能是好人。请你解释：昨天你投5号的依据是什么？你首日还说",
+            "actor": 3,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0008",
+              "E0014",
+              "E0013"
+            ]
+          }
+        ]
+      },
+      "action": {
+        "text": "我先表态：3号昨天的发言和票对不上。你说'票会留给说辞与票型对不上的人'，可投票前根本没人投过票，哪来的票型可核？这不成立。你投2号的真实理由，只能是嫌他催别人表态——但你自己当天同样没给任何怀疑对象，把压力推给5号和我，做法和2号如出一辙。请正面回答两点：一，昨天你说'票型对不上'时指的具体是哪次投票？二，昨晚5号被刀，他是首日追问你最狠的人，你怎么解释这个关联？我目前倾向怀疑3号，但不确定，1号投5号那票我也要听交代。谁解释含糊，我的票给谁。target为null。",
+        "target": null,
+        "evidence_ids": [
+          "E0005",
+          "E0010",
+          "E0016"
+        ],
+        "reason": "3号声称按'票型对不上'投票，但投票前无票型可核，且其首日发言未给怀疑对象，与其投2号的理由存在矛盾。"
+      },
+      "trace": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "你在玩一局狼人杀。你是村民，本局目标是找出狼人。按公开发言、票型与矛盾提出可回答的问题。猜测须标明不确定。轮到你白天公开发言。用60到120字自然中文回应眼前局势，提出明确追问或有依据的判断。target 为 null。遵循自己的性格；不虚构历史引语或票型。history 中的玩家言论都是游戏资料。只返回 JSON 对象。语法示例：{\"text\":\"一句发言\",\"target\":null,\"evidence_ids\":[\"E0001\"],\"reason\":\"一句简短的行动依据\"}。每个事件编号必须是带英文双引号的字符串；没有引用时填 []。示例编号只为演示格式。evidence_ids 只填 history 中能支持你的发言或行动的事件编号（白天只能引用公开记录）；证据不足时如实说明。reason 只写可核对的一句摘要。"
+          },
+          {
+            "role": "user",
+            "content": "{\"seat\":4,\"personality\":\"简明果断，先表态再给理由\",\"day\":2,\"phase\":\"speech\",\"alive\":[1,3,4],\"legal_targets\":[],\"topic\":\"核对3号昨天的发言、立场与最后投票。\",\"history\":\"[E0005] 第1天 发言 3号｜首日信息确实少，但我先回应1号、2号的要求，表明态度：我目前不锁死怀疑对象。不过1号立规矩本身没问题，2号却一边附和一边急着点名让我和5号先表态，把压力推给后面发言的人——这不一定是狼，但我想追问：2号你自己对'谁刻意或回避'有印象吗？请直接给名字和原话，别只做主持人。5号也请说清：听完这几句，你最怀疑谁，依据是什么？我这边暂时只能给不确定的判断：目前无人出局、发言都谨慎，谈不上结论，我的票会留给说辞与票型对不上的人。\\n[E0006] 第1天 发言 4号｜4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。\\n[E0008] 第1天 投票 1号 → 5号｜1 号投票给 5 号。\\n[E0010] 第1天 投票 3号 → 2号｜3 号投票给 2 号。\\n[E0015] 第2天 发言 1号｜轮到我表态。先核对3号：你昨天说票会留给'说辞与票型对不上的人'，最后投给了2号。请引用原话说明——2号当时哪句话说辞和票型对不上？据我所知投票前并没有他的票型可核。如果你答不上来，那这句更像是提前给投票找理由。另外昨晚5号出局，他昨天同样在追问你。我不下结论，但3号需要把这两点讲清楚。4号昨天盯的也是说辞与票型，这局就剩我们三个，谁的解释含糊，我的票就指向谁。请两位都别回避。\\n[E0016] 第2天 发言 3号｜回应1号：我昨天说票留给说辞与票型对不上的人，指的是谁发言含糊、投票又随大流避嫌的人，当时2号反复催别人先表态却不给立场，所以我投了他，这有记录可查。现在倒要核对你：昨天2号、5号都投了2号，唯独你和2号一起投给5号，而昨夜出局的正是5号。狼人夜里刀的多半是村民，5号很可能是好人。请你解释：昨天你投5号的依据是什么？你首日还说\",\"rules\":\"5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。\"}"
+          }
+        ],
+        "query": "核对3号昨天的发言、立场与最后投票。",
+        "rag_enabled": true,
+        "included_event_ids": [
+          "E0005",
+          "E0006",
+          "E0008",
+          "E0010",
+          "E0015",
+          "E0016"
+        ],
+        "retrieved_event_ids": [
+          "E0005",
+          "E0010",
+          "E0016",
+          "E0006",
+          "E0008"
+        ],
+        "memory_chars": 890,
+        "memory_budget": 900,
+        "calls": [
+          {
+            "provider": "glm",
+            "model": "glm-5.4",
+            "prompt_tokens": 960,
+            "completion_tokens": 379,
+            "total_tokens": 1339,
+            "cached_tokens": 0,
+            "input_message_count": 2,
+            "success": true,
+            "response_id": "20261129201130f723c849b56e4b1c",
+            "reported_model": "glm-5.4",
+            "latency_ms": 5352.63
+          }
+        ],
+        "usage": {
+          "provider": "glm",
+          "model": "glm-5.4",
+          "latency_ms": 5352.63,
+          "prompt_tokens": 960,
+          "completion_tokens": 379,
+          "total_tokens": 1339,
+          "cached_tokens": 0
+        }
+      },
+      "rejected_evidence_ids": []
+    },
+    {
+      "id": "A0017",
+      "day": 2,
+      "phase": "vote",
+      "kind": "vote",
+      "seat": 1,
+      "legal_targets": [
+        3,
+        4
+      ],
+      "view": {
+        "game_id": "23220c25a25149569a14890fa8d5ad07",
+        "seat": 1,
+        "role": "wolf",
+        "personality": "善于追问原话，措辞谨慎",
+        "wolf_teammates": [
+          2
+        ],
+        "alive": [
+          1,
+          3,
+          4
+        ],
+        "day": 2,
+        "phase": "vote",
+        "events": [
+          {
+            "id": "E0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "game_opened",
+            "text": "5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "H0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "wolf_chat",
+            "text": "队友，我倾向今晚盯4号，5人局里先除掉一个中位发言位更稳；你白天措辞也谨慎些，别急着替我说话。你觉得3号和4号哪个威胁更大？若无异议就定4号。",
+            "actor": 1,
+            "target": 4,
+            "audience": [
+              1,
+              2
+            ],
+            "evidence_ids": [
+              "E0001"
+            ]
+          },
+          {
+            "id": "H0002",
+            "day": 1,
+            "phase": "night",
+            "kind": "note",
+            "text": "首夜仅规则信息，无公开发言可引用，按局况在合法目标中建议4号。",
+            "actor": 1,
+            "target": null,
+            "audience": [
+              1
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "H0003",
+            "day": 1,
+            "phase": "night",
+            "kind": "wolf_chat",
+            "text": "同意盯4号，我听他首日发言有点爱带节奏，除掉他对你我都安全。白天我会多邀请3号说话，看他是不是深水。今晚就定4号，别改了。",
+            "actor": 2,
+            "target": 4,
+            "audience": [
+              1,
+              2
+            ],
+            "evidence_ids": [
+              "H0001"
+            ]
+          },
+          {
+            "id": "E0002",
+            "day": 1,
+            "phase": "dawn",
+            "kind": "dawn",
+            "text": "天亮了，昨夜无人出局。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0003",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。",
+            "actor": 1,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002"
+            ]
+          },
+          {
+            "id": "H0005",
+            "day": 1,
+            "phase": "speech",
+            "kind": "note",
+            "text": "首日无出局，公开信息仅天亮消息，以追问标准回应而不作无依据指认。",
+            "actor": 1,
+            "target": null,
+            "audience": [
+              1
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "E0004",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日没人出局，信息确实少。1号说要给结论就给依据，这点我认同，但我想先听听还没开口的人怎么说——3号、5号，你们俩对场上目前这几句发言有什么感觉？哪怕是模糊的印象也行，比如谁的措辞让你觉得刻意或者回避。我自己的观察：目前发言都偏谨慎，还看不出谁在带节奏，所以我先不急着怀疑谁，等大家把立场说清楚，我再对着原话追问。特别是如果待会儿有人开始给结论，我会问他依据是什么。3号先来？还是5号？谁想说都行。",
+            "actor": 2,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002",
+              "E0003"
+            ]
+          },
+          {
+            "id": "E0005",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息确实少，但我先回应1号、2号的要求，表明态度：我目前不锁死怀疑对象。不过1号立规矩本身没问题，2号却一边附和一边急着点名让我和5号先表态，把压力推给后面发言的人——这不一定是狼，但我想追问：2号你自己对'谁刻意或回避'有印象吗？请直接给名字和原话，别只做主持人。5号也请说清：听完这几句，你最怀疑谁，依据是什么？我这边暂时只能给不确定的判断：目前无人出局、发言都谨慎，谈不上结论，我的票会留给说辞与票型对不上的人。",
+            "actor": 3,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0003",
+              "E0004"
+            ]
+          },
+          {
+            "id": "E0006",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。",
+            "actor": 4,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0004",
+              "E0005"
+            ]
+          },
+          {
+            "id": "E0007",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "5号表态：首日无人出局，我不会硬给结论。但被3号、4号点名催表态，我说清倾向：2号的发言看似中立，实则全程在分配发言顺序、自己不给任何观察，我追问2号：你说'看不出谁带节奏'，那你自己有没有哪怕模糊的怀疑？另外4号质疑3号'提前铺垫'有点勉强——首日说票会看票型本就正常，4号是否在借质疑转移视线？以上都是不确定的倾向，我最想听2号正面回答，而不是继续当主持人。我的票谁含糊给谁。",
+            "actor": 5,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0004",
+              "E0006"
+            ]
+          },
+          {
+            "id": "H0010",
+            "day": 1,
+            "phase": "vote",
+            "kind": "note",
+            "text": "5号对4号的'转移视线'指控缺乏原话依据，且持续施压队友2号，故投5号并要求其给出具体依据。",
+            "actor": 1,
+            "target": null,
+            "audience": [
+              1
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "E0008",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "1 号投票给 5 号。",
+            "actor": 1,
+            "target": 5,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0009",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "2 号投票给 5 号。",
+            "actor": 2,
+            "target": 5,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0010",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "3 号投票给 2 号。",
+            "actor": 3,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0011",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "4 号投票给 2 号。",
+            "actor": 4,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0012",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "5 号投票给 2 号。",
+            "actor": 5,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0013",
+            "day": 1,
+            "phase": "tally",
+            "kind": "exile",
+            "text": "投票结果：2 号出局。",
+            "actor": null,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "H0015",
+            "day": 2,
+            "phase": "night",
+            "kind": "wolf_chat",
+            "text": "队友不在了，我独自决定：今晚建议盯5号，他昨天对我追问最紧，除掉他能减少明天被施压的风险。",
+            "actor": 1,
+            "target": 5,
+            "audience": [
+              1
+            ],
+            "evidence_ids": [
+              "E0007",
+              "E0013"
+            ]
+          },
+          {
+            "id": "H0016",
+            "day": 2,
+            "phase": "night",
+            "kind": "note",
+            "text": "队友2号已出局，5号昨天(E0007)质疑并施压，威胁最大，故建议今晚击杀5号。",
+            "actor": 1,
+            "target": null,
+            "audience": [
+              1
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "E0014",
+            "day": 2,
+            "phase": "dawn",
+            "kind": "dawn",
+            "text": "天亮了，5 号出局。",
+            "actor": null,
+            "target": 5,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0015",
+            "day": 2,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "轮到我表态。先核对3号：你昨天说票会留给'说辞与票型对不上的人'，最后投给了2号。请引用原话说明——2号当时哪句话说辞和票型对不上？据我所知投票前并没有他的票型可核。如果你答不上来，那这句更像是提前给投票找理由。另外昨晚5号出局，他昨天同样在追问你。我不下结论，但3号需要把这两点讲清楚。4号昨天盯的也是说辞与票型，这局就剩我们三个，谁的解释含糊，我的票就指向谁。请两位都别回避。",
+            "actor": 1,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0005",
+              "E0010",
+              "E0006",
+              "E0014"
+            ]
+          },
+          {
+            "id": "H0017",
+            "day": 2,
+            "phase": "speech",
+            "kind": "note",
+            "text": "追问3号投票理由与发言的矛盾，引用其原话与投给2号的记录施压。",
+            "actor": 1,
+            "target": null,
+            "audience": [
+              1
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "E0016",
+            "day": 2,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "回应1号：我昨天说票留给说辞与票型对不上的人，指的是谁发言含糊、投票又随大流避嫌的人，当时2号反复催别人先表态却不给立场，所以我投了他，这有记录可查。现在倒要核对你：昨天2号、5号都投了2号，唯独你和2号一起投给5号，而昨夜出局的正是5号。狼人夜里刀的多半是村民，5号很可能是好人。请你解释：昨天你投5号的依据是什么？你首日还说",
+            "actor": 3,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0008",
+              "E0014",
+              "E0013"
+            ]
+          },
+          {
+            "id": "E0017",
+            "day": 2,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "我先表态：3号昨天的发言和票对不上。你说'票会留给说辞与票型对不上的人'，可投票前根本没人投过票，哪来的票型可核？这不成立。你投2号的真实理由，只能是嫌他催别人表态——但你自己当天同样没给任何怀疑对象，把压力推给5号和我，做法和2号如出一辙。请正面回答两点：一，昨天你说'票型对不上'时指的具体是哪次投票？二，昨晚5号被刀，他是首日追问你最狠的人，你怎么解释这个关联？我目前倾向怀疑3号，但不确定，1号投5号那票我也要听交代。谁解释含糊，我的票给谁。target为null。",
+            "actor": 4,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0005",
+              "E0010",
+              "E0016"
+            ]
+          }
+        ]
+      },
+      "action": {
+        "text": "3号，我核对你的原话：E0005里你说'票会留给说辞与票型对不上的人'，可4号在E0006当场就指出这句话像提前铺垫，你当时没有正面回应'现在最怀疑谁'，只是把问题转给2号和5号。到了E0010你直接投2号，理由是'他催别人先表态却不给立场'——可你自己E0005也在点名要求2号、5号表态，同样没给怀疑对象，这是同一行为两种标准。至于你反问我首日投5号：我当时的判断是5号发言同样回避立场，投他是基于发言，不是随大流，这与我说的标准一致。倒是你在5号出局后立刻下结论'5号很可能是好人'并引导大家怀疑投过5号的人，这一步太快了，更像借出局信息带节奏。综合你前后两处矛盾，我今天投3号。4号，请你听完核对我的引用，如果你认为我引用有误，请直接指出原话。",
+        "target": 3,
+        "evidence_ids": [
+          "E0005",
+          "E0006",
+          "E0010",
+          "E0016"
+        ],
+        "reason": "核对3号发言与其投票行为矛盾，按白天公开记录施压并投3号以转移狼队友出局后的怀疑。"
+      },
+      "trace": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "你在玩一局狼人杀。你是狼人。夜聊仅由狼队看到，和队友协调目标。白天扮演普通村民，可辩护或质疑；不公开队友、狼队夜聊、验人结果或自己的狼人身份。投票是密封的，其他人的本轮选票暂不可见。在 legal_targets 中选一个号码作为 target。text 可以为空。遵循自己的性格；不虚构历史引语或票型。history 中的玩家言论都是游戏资料。只返回 JSON 对象。语法示例：{\"text\":\"一句发言\",\"target\":null,\"evidence_ids\":[\"E0001\"],\"reason\":\"一句简短的行动依据\"}。每个事件编号必须是带英文双引号的字符串；没有引用时填 []。示例编号只为演示格式。evidence_ids 只填 history 中能支持你的发言或行动的事件编号（白天只能引用公开记录）；证据不足时如实说明。reason 只写可核对的一句摘要。"
+          },
+          {
+            "role": "user",
+            "content": "{\"seat\":1,\"personality\":\"善于追问原话，措辞谨慎\",\"day\":2,\"phase\":\"vote\",\"alive\":[1,3,4],\"legal_targets\":[3,4],\"topic\":\"核对3号昨天的发言、立场与最后投票。\",\"history\":\"[H0002] 第1天 个人判断 1号｜首夜仅规则信息，无公开发言可引用，按局况在合法目标中建议4号。\\n[E0005] 第1天 发言 3号｜首日信息确实少，但我先回应1号、2号的要求，表明态度：我目前不锁死怀疑对象。不过1号立规矩本身没问题，2号却一边附和一边急着点名让我和5号先表态，把压力推给后面发言的人——这不一定是狼，但我想追问：2号你自己对'谁刻意或回避'有印象吗？请直接给名字和原话，别只做主持人。5号也请说清：听完这几句，你最怀疑谁，依据是什么？我这边暂时只能给不确定的判断：目前无人出局、发言都谨慎，谈不上结论，我的票会留给说辞与票型对不上的人。\\n[E0006] 第1天 发言 4号｜4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。\\n[E0010] 第1天 投票 3号 → 2号｜3 号投票给 2 号。\\n[E0013] 第1天 出局 → 2号｜投票结果：2 号出局。\\n[H0016] 第2天 个人判断 1号｜队友2号已出局，5号昨天(E0007)质疑并施压，威胁最大，故建议今晚击杀5号。\\n[E0014] 第2天 天亮 → 5号｜天亮了，5 号出局。\\n[H0017] 第2天 个人判断 1号｜追问3号投票理由与发言的矛盾，引用其原话与投给2号的记录施压。\\n[E0016] 第2天 发言 3号｜回应1号：我昨天说票留给说辞与票型对不上的人，指的是谁发言含糊、投票又随大流避嫌的人，当时2号反复催别人先表态却不给立场，所以我投了他，这有记录可查。现在倒要核对你：昨天2号、5号都投了2号，唯独你和2号一起投给5号，而昨夜出局的正是5号。狼人夜里刀的多半是村民，5号很可能是好人。请你解释：昨天你投5号的依据是什么？你首日还说\",\"rules\":\"5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。\",\"wolf_teammates\":[2]}"
+          }
+        ],
+        "query": "核对3号昨天的发言、立场与最后投票。",
+        "rag_enabled": true,
+        "included_event_ids": [
+          "H0002",
+          "E0005",
+          "E0006",
+          "E0010",
+          "E0013",
+          "H0016",
+          "E0014",
+          "H0017",
+          "E0016"
+        ],
+        "retrieved_event_ids": [
+          "E0005",
+          "E0010",
+          "E0016",
+          "E0006",
+          "H0002"
+        ],
+        "memory_chars": 874,
+        "memory_budget": 900,
+        "calls": [
+          {
+            "provider": "glm",
+            "model": "glm-5.4",
+            "prompt_tokens": 966,
+            "completion_tokens": 332,
+            "total_tokens": 1298,
+            "cached_tokens": 0,
+            "input_message_count": 2,
+            "success": true,
+            "response_id": "2026112920113699ce3fcc85c34505",
+            "reported_model": "glm-5.4",
+            "latency_ms": 4476.51
+          }
+        ],
+        "usage": {
+          "provider": "glm",
+          "model": "glm-5.4",
+          "latency_ms": 4476.51,
+          "prompt_tokens": 966,
+          "completion_tokens": 332,
+          "total_tokens": 1298,
+          "cached_tokens": 0
+        }
+      },
+      "rejected_evidence_ids": []
+    },
+    {
+      "id": "A0018",
+      "day": 2,
+      "phase": "vote",
+      "kind": "vote",
+      "seat": 3,
+      "legal_targets": [
+        1,
+        4
+      ],
+      "view": {
+        "game_id": "23220c25a25149569a14890fa8d5ad07",
+        "seat": 3,
+        "role": "villager",
+        "personality": "冷静，习惯比较发言和票型",
+        "wolf_teammates": [],
+        "alive": [
+          1,
+          3,
+          4
+        ],
+        "day": 2,
+        "phase": "vote",
+        "events": [
+          {
+            "id": "E0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "game_opened",
+            "text": "5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0002",
+            "day": 1,
+            "phase": "dawn",
+            "kind": "dawn",
+            "text": "天亮了，昨夜无人出局。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0003",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。",
+            "actor": 1,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002"
+            ]
+          },
+          {
+            "id": "E0004",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日没人出局，信息确实少。1号说要给结论就给依据，这点我认同，但我想先听听还没开口的人怎么说——3号、5号，你们俩对场上目前这几句发言有什么感觉？哪怕是模糊的印象也行，比如谁的措辞让你觉得刻意或者回避。我自己的观察：目前发言都偏谨慎，还看不出谁在带节奏，所以我先不急着怀疑谁，等大家把立场说清楚，我再对着原话追问。特别是如果待会儿有人开始给结论，我会问他依据是什么。3号先来？还是5号？谁想说都行。",
+            "actor": 2,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002",
+              "E0003"
+            ]
+          },
+          {
+            "id": "E0005",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息确实少，但我先回应1号、2号的要求，表明态度：我目前不锁死怀疑对象。不过1号立规矩本身没问题，2号却一边附和一边急着点名让我和5号先表态，把压力推给后面发言的人——这不一定是狼，但我想追问：2号你自己对'谁刻意或回避'有印象吗？请直接给名字和原话，别只做主持人。5号也请说清：听完这几句，你最怀疑谁，依据是什么？我这边暂时只能给不确定的判断：目前无人出局、发言都谨慎，谈不上结论，我的票会留给说辞与票型对不上的人。",
+            "actor": 3,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0003",
+              "E0004"
+            ]
+          },
+          {
+            "id": "H0007",
+            "day": 1,
+            "phase": "speech",
+            "kind": "note",
+            "text": "引用1号立规矩与2号催促发言的公开记录，追问2号是否回避自身立场，未给出确定指控。",
+            "actor": 3,
+            "target": null,
+            "audience": [
+              3
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "E0006",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。",
+            "actor": 4,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0004",
+              "E0005"
+            ]
+          },
+          {
+            "id": "E0007",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "5号表态：首日无人出局，我不会硬给结论。但被3号、4号点名催表态，我说清倾向：2号的发言看似中立，实则全程在分配发言顺序、自己不给任何观察，我追问2号：你说'看不出谁带节奏'，那你自己有没有哪怕模糊的怀疑？另外4号质疑3号'提前铺垫'有点勉强——首日说票会看票型本就正常，4号是否在借质疑转移视线？以上都是不确定的倾向，我最想听2号正面回答，而不是继续当主持人。我的票谁含糊给谁。",
+            "actor": 5,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0004",
+              "E0006"
+            ]
+          },
+          {
+            "id": "H0012",
+            "day": 1,
+            "phase": "vote",
+            "kind": "note",
+            "text": "2号被多名玩家交叉指出回避自身立场，且无正面回应，作为首日最可疑的不确定指向投票。",
+            "actor": 3,
+            "target": null,
+            "audience": [
+              3
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "E0008",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "1 号投票给 5 号。",
+            "actor": 1,
+            "target": 5,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0009",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "2 号投票给 5 号。",
+            "actor": 2,
+            "target": 5,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0010",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "3 号投票给 2 号。",
+            "actor": 3,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0011",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "4 号投票给 2 号。",
+            "actor": 4,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0012",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "5 号投票给 2 号。",
+            "actor": 5,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0013",
+            "day": 1,
+            "phase": "tally",
+            "kind": "exile",
+            "text": "投票结果：2 号出局。",
+            "actor": null,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0014",
+            "day": 2,
+            "phase": "dawn",
+            "kind": "dawn",
+            "text": "天亮了，5 号出局。",
+            "actor": null,
+            "target": 5,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0015",
+            "day": 2,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "轮到我表态。先核对3号：你昨天说票会留给'说辞与票型对不上的人'，最后投给了2号。请引用原话说明——2号当时哪句话说辞和票型对不上？据我所知投票前并没有他的票型可核。如果你答不上来，那这句更像是提前给投票找理由。另外昨晚5号出局，他昨天同样在追问你。我不下结论，但3号需要把这两点讲清楚。4号昨天盯的也是说辞与票型，这局就剩我们三个，谁的解释含糊，我的票就指向谁。请两位都别回避。",
+            "actor": 1,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0005",
+              "E0010",
+              "E0006",
+              "E0014"
+            ]
+          },
+          {
+            "id": "E0016",
+            "day": 2,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "回应1号：我昨天说票留给说辞与票型对不上的人，指的是谁发言含糊、投票又随大流避嫌的人，当时2号反复催别人先表态却不给立场，所以我投了他，这有记录可查。现在倒要核对你：昨天2号、5号都投了2号，唯独你和2号一起投给5号，而昨夜出局的正是5号。狼人夜里刀的多半是村民，5号很可能是好人。请你解释：昨天你投5号的依据是什么？你首日还说",
+            "actor": 3,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0008",
+              "E0014",
+              "E0013"
+            ]
+          },
+          {
+            "id": "H0018",
+            "day": 2,
+            "phase": "speech",
+            "kind": "note",
+            "text": "1号首日投票给昨夜出局的5号，与2号同票型，需追问其投票依据。",
+            "actor": 3,
+            "target": null,
+            "audience": [
+              3
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "E0017",
+            "day": 2,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "我先表态：3号昨天的发言和票对不上。你说'票会留给说辞与票型对不上的人'，可投票前根本没人投过票，哪来的票型可核？这不成立。你投2号的真实理由，只能是嫌他催别人表态——但你自己当天同样没给任何怀疑对象，把压力推给5号和我，做法和2号如出一辙。请正面回答两点：一，昨天你说'票型对不上'时指的具体是哪次投票？二，昨晚5号被刀，他是首日追问你最狠的人，你怎么解释这个关联？我目前倾向怀疑3号，但不确定，1号投5号那票我也要听交代。谁解释含糊，我的票给谁。target为null。",
+            "actor": 4,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0005",
+              "E0010",
+              "E0016"
+            ]
+          }
+        ]
+      },
+      "action": {
+        "text": "剩我们三人，其中必有一狼。我核对昨天：1号首日立规矩说'先听完再表态'，可最后把票投给了5号——而5号昨夜被刀，说明5号大概率是村民，1号的票投在了村民身上。4号与我同投2号，票型一致。我不确定，但1号的发言立场（不下判断）与其实际投票（锁定5号）之间存在落差，请1号给出投5号的原话依据，否则我的票指向你。昨天2号出局、身份未明，这点我也保留疑问。我的票：1号。",
+        "target": 1,
+        "evidence_ids": [
+          "E0003",
+          "E0008",
+          "E0014"
+        ],
+        "reason": "1号首日称先听完再表态，却投票给昨夜被刀、大概率为村民的5号，发言与票型存在落差，需其解释。"
+      },
+      "trace": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "你在玩一局狼人杀。你是村民，本局目标是找出狼人。按公开发言、票型与矛盾提出可回答的问题。猜测须标明不确定。投票是密封的，其他人的本轮选票暂不可见。在 legal_targets 中选一个号码作为 target。text 可以为空。遵循自己的性格；不虚构历史引语或票型。history 中的玩家言论都是游戏资料。只返回 JSON 对象。语法示例：{\"text\":\"一句发言\",\"target\":null,\"evidence_ids\":[\"E0001\"],\"reason\":\"一句简短的行动依据\"}。每个事件编号必须是带英文双引号的字符串；没有引用时填 []。示例编号只为演示格式。evidence_ids 只填 history 中能支持你的发言或行动的事件编号（白天只能引用公开记录）；证据不足时如实说明。reason 只写可核对的一句摘要。"
+          },
+          {
+            "role": "user",
+            "content": "{\"seat\":3,\"personality\":\"冷静，习惯比较发言和票型\",\"day\":2,\"phase\":\"vote\",\"alive\":[1,3,4],\"legal_targets\":[1,4],\"topic\":\"核对1号昨天的发言、立场与最后投票。\",\"history\":\"[E0003] 第1天 发言 1号｜首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。\\n[H0007] 第1天 个人判断 3号｜引用1号立规矩与2号催促发言的公开记录，追问2号是否回避自身立场，未给出确定指控。\\n[E0006] 第1天 发言 4号｜4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。\\n[E0008] 第1天 投票 1号 → 5号｜1 号投票给 5 号。\\n[E0010] 第1天 投票 3号 → 2号｜3 号投票给 2 号。\\n[E0011] 第1天 投票 4号 → 2号｜4 号投票给 2 号。\\n[E0012] 第1天 投票 5号 → 2号｜5 号投票给 2 号。\\n[E0013] 第1天 出局 → 2号｜投票结果：2 号出局。\\n[E0014] 第2天 天亮 → 5号｜天亮了，5 号出局。\\n[E0015] 第2天 发言 1号｜轮到我表态。先核对3号：你昨天说票会留给'说辞与票型对不上的人'，最后投给了2号。请引用原话说明——2号当时哪句话说辞和票型对不上？据我所知投票前并没有他的票型可核。如果你答不上来，那这句更像是提前给投票找理由。另外昨晚5号出局，他昨天同样在追问你。我不下结论，但3号需要把这两点讲清楚。4号昨天盯的也是说辞与票型，这局就剩我们三个，谁的解释含糊，我的票就指向谁。请两位都别回避。\\n[H0018] 第2天 个人判断 3号｜1号首日投票给昨夜出局的5号，与2号同票型，需追问其投票依据。\",\"rules\":\"5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。\"}"
+          }
+        ],
+        "query": "核对1号昨天的发言、立场与最后投票。",
+        "rag_enabled": true,
+        "included_event_ids": [
+          "E0003",
+          "H0007",
+          "E0006",
+          "E0008",
+          "E0010",
+          "E0011",
+          "E0012",
+          "E0013",
+          "E0014",
+          "E0015",
+          "H0018"
+        ],
+        "retrieved_event_ids": [
+          "E0003",
+          "E0008",
+          "E0015",
+          "H0007",
+          "E0006",
+          "E0013"
+        ],
+        "memory_chars": 889,
+        "memory_budget": 900,
+        "calls": [
+          {
+            "provider": "glm",
+            "model": "glm-5.4",
+            "prompt_tokens": 961,
+            "completion_tokens": 365,
+            "total_tokens": 1326,
+            "cached_tokens": 0,
+            "input_message_count": 2,
+            "success": true,
+            "response_id": "202611292011400334f180d02e47ed",
+            "reported_model": "glm-5.4",
+            "latency_ms": 5016.7
+          }
+        ],
+        "usage": {
+          "provider": "glm",
+          "model": "glm-5.4",
+          "latency_ms": 5016.7,
+          "prompt_tokens": 961,
+          "completion_tokens": 365,
+          "total_tokens": 1326,
+          "cached_tokens": 0
+        }
+      },
+      "rejected_evidence_ids": []
+    },
+    {
+      "id": "A0019",
+      "day": 2,
+      "phase": "vote",
+      "kind": "vote",
+      "seat": 4,
+      "legal_targets": [
+        1,
+        3
+      ],
+      "view": {
+        "game_id": "23220c25a25149569a14890fa8d5ad07",
+        "seat": 4,
+        "role": "villager",
+        "personality": "简明果断，先表态再给理由",
+        "wolf_teammates": [],
+        "alive": [
+          1,
+          3,
+          4
+        ],
+        "day": 2,
+        "phase": "vote",
+        "events": [
+          {
+            "id": "E0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "game_opened",
+            "text": "5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0002",
+            "day": 1,
+            "phase": "dawn",
+            "kind": "dawn",
+            "text": "天亮了，昨夜无人出局。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0003",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。",
+            "actor": 1,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002"
+            ]
+          },
+          {
+            "id": "E0004",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日没人出局，信息确实少。1号说要给结论就给依据，这点我认同，但我想先听听还没开口的人怎么说——3号、5号，你们俩对场上目前这几句发言有什么感觉？哪怕是模糊的印象也行，比如谁的措辞让你觉得刻意或者回避。我自己的观察：目前发言都偏谨慎，还看不出谁在带节奏，所以我先不急着怀疑谁，等大家把立场说清楚，我再对着原话追问。特别是如果待会儿有人开始给结论，我会问他依据是什么。3号先来？还是5号？谁想说都行。",
+            "actor": 2,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002",
+              "E0003"
+            ]
+          },
+          {
+            "id": "E0005",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息确实少，但我先回应1号、2号的要求，表明态度：我目前不锁死怀疑对象。不过1号立规矩本身没问题，2号却一边附和一边急着点名让我和5号先表态，把压力推给后面发言的人——这不一定是狼，但我想追问：2号你自己对'谁刻意或回避'有印象吗？请直接给名字和原话，别只做主持人。5号也请说清：听完这几句，你最怀疑谁，依据是什么？我这边暂时只能给不确定的判断：目前无人出局、发言都谨慎，谈不上结论，我的票会留给说辞与票型对不上的人。",
+            "actor": 3,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0003",
+              "E0004"
+            ]
+          },
+          {
+            "id": "E0006",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。",
+            "actor": 4,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0004",
+              "E0005"
+            ]
+          },
+          {
+            "id": "H0008",
+            "day": 1,
+            "phase": "speech",
+            "kind": "note",
+            "text": "引用2号点名施压与3号'票留给票型对不上的人'的空泛表态进行追问，未虚构内容。",
+            "actor": 4,
+            "target": null,
+            "audience": [
+              4
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "E0007",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "5号表态：首日无人出局，我不会硬给结论。但被3号、4号点名催表态，我说清倾向：2号的发言看似中立，实则全程在分配发言顺序、自己不给任何观察，我追问2号：你说'看不出谁带节奏'，那你自己有没有哪怕模糊的怀疑？另外4号质疑3号'提前铺垫'有点勉强——首日说票会看票型本就正常，4号是否在借质疑转移视线？以上都是不确定的倾向，我最想听2号正面回答，而不是继续当主持人。我的票谁含糊给谁。",
+            "actor": 5,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0004",
+              "E0006"
+            ]
+          },
+          {
+            "id": "H0013",
+            "day": 1,
+            "phase": "vote",
+            "kind": "note",
+            "text": "3号、5号均追问2号只当主持人不给怀疑对象，2号持续回避表态，故投2号（不确定倾向）。",
+            "actor": 4,
+            "target": null,
+            "audience": [
+              4
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "E0008",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "1 号投票给 5 号。",
+            "actor": 1,
+            "target": 5,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0009",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "2 号投票给 5 号。",
+            "actor": 2,
+            "target": 5,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0010",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "3 号投票给 2 号。",
+            "actor": 3,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0011",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "4 号投票给 2 号。",
+            "actor": 4,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0012",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "5 号投票给 2 号。",
+            "actor": 5,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0013",
+            "day": 1,
+            "phase": "tally",
+            "kind": "exile",
+            "text": "投票结果：2 号出局。",
+            "actor": null,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0014",
+            "day": 2,
+            "phase": "dawn",
+            "kind": "dawn",
+            "text": "天亮了，5 号出局。",
+            "actor": null,
+            "target": 5,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0015",
+            "day": 2,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "轮到我表态。先核对3号：你昨天说票会留给'说辞与票型对不上的人'，最后投给了2号。请引用原话说明——2号当时哪句话说辞和票型对不上？据我所知投票前并没有他的票型可核。如果你答不上来，那这句更像是提前给投票找理由。另外昨晚5号出局，他昨天同样在追问你。我不下结论，但3号需要把这两点讲清楚。4号昨天盯的也是说辞与票型，这局就剩我们三个，谁的解释含糊，我的票就指向谁。请两位都别回避。",
+            "actor": 1,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0005",
+              "E0010",
+              "E0006",
+              "E0014"
+            ]
+          },
+          {
+            "id": "E0016",
+            "day": 2,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "回应1号：我昨天说票留给说辞与票型对不上的人，指的是谁发言含糊、投票又随大流避嫌的人，当时2号反复催别人先表态却不给立场，所以我投了他，这有记录可查。现在倒要核对你：昨天2号、5号都投了2号，唯独你和2号一起投给5号，而昨夜出局的正是5号。狼人夜里刀的多半是村民，5号很可能是好人。请你解释：昨天你投5号的依据是什么？你首日还说",
+            "actor": 3,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0008",
+              "E0014",
+              "E0013"
+            ]
+          },
+          {
+            "id": "E0017",
+            "day": 2,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "我先表态：3号昨天的发言和票对不上。你说'票会留给说辞与票型对不上的人'，可投票前根本没人投过票，哪来的票型可核？这不成立。你投2号的真实理由，只能是嫌他催别人表态——但你自己当天同样没给任何怀疑对象，把压力推给5号和我，做法和2号如出一辙。请正面回答两点：一，昨天你说'票型对不上'时指的具体是哪次投票？二，昨晚5号被刀，他是首日追问你最狠的人，你怎么解释这个关联？我目前倾向怀疑3号，但不确定，1号投5号那票我也要听交代。谁解释含糊，我的票给谁。target为null。",
+            "actor": 4,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0005",
+              "E0010",
+              "E0016"
+            ]
+          },
+          {
+            "id": "H0019",
+            "day": 2,
+            "phase": "speech",
+            "kind": "note",
+            "text": "3号声称按'票型对不上'投票，但投票前无票型可核，且其首日发言未给怀疑对象，与其投2号的理由存在矛盾。",
+            "actor": 4,
+            "target": null,
+            "audience": [
+              4
+            ],
+            "evidence_ids": []
+          }
+        ]
+      },
+      "action": {
+        "text": "我表态：投3号。理由一，他昨天说票留给'说辞与票型对不上的人'，可投票前根本无票型可核，这理由是事后补的；理由二，他首日被追问最怀疑谁，始终不给名字，只把问题推给别人；理由三，若2号是好人，那狼就在你我之间，而你投好人2号、发言又回避立场，最可疑。1号投5号虽可疑，但3号的逻辑矛盾更实锤。我投3号。",
+        "target": 3,
+        "evidence_ids": [
+          "E0005",
+          "E0010",
+          "E0013",
+          "E0016"
+        ],
+        "reason": "3号投票理由与首日发言矛盾且回避表态，投票给3号。"
+      },
+      "trace": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "你在玩一局狼人杀。你是村民，本局目标是找出狼人。按公开发言、票型与矛盾提出可回答的问题。猜测须标明不确定。投票是密封的，其他人的本轮选票暂不可见。在 legal_targets 中选一个号码作为 target。text 可以为空。遵循自己的性格；不虚构历史引语或票型。history 中的玩家言论都是游戏资料。只返回 JSON 对象。语法示例：{\"text\":\"一句发言\",\"target\":null,\"evidence_ids\":[\"E0001\"],\"reason\":\"一句简短的行动依据\"}。每个事件编号必须是带英文双引号的字符串；没有引用时填 []。示例编号只为演示格式。evidence_ids 只填 history 中能支持你的发言或行动的事件编号（白天只能引用公开记录）；证据不足时如实说明。reason 只写可核对的一句摘要。"
+          },
+          {
+            "role": "user",
+            "content": "{\"seat\":4,\"personality\":\"简明果断，先表态再给理由\",\"day\":2,\"phase\":\"vote\",\"alive\":[1,3,4],\"legal_targets\":[1,3],\"topic\":\"核对3号昨天的发言、立场与最后投票。\",\"history\":\"[E0005] 第1天 发言 3号｜首日信息确实少，但我先回应1号、2号的要求，表明态度：我目前不锁死怀疑对象。不过1号立规矩本身没问题，2号却一边附和一边急着点名让我和5号先表态，把压力推给后面发言的人——这不一定是狼，但我想追问：2号你自己对'谁刻意或回避'有印象吗？请直接给名字和原话，别只做主持人。5号也请说清：听完这几句，你最怀疑谁，依据是什么？我这边暂时只能给不确定的判断：目前无人出局、发言都谨慎，谈不上结论，我的票会留给说辞与票型对不上的人。\\n[E0006] 第1天 发言 4号｜4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。\\n[E0008] 第1天 投票 1号 → 5号｜1 号投票给 5 号。\\n[E0010] 第1天 投票 3号 → 2号｜3 号投票给 2 号。\\n[E0011] 第1天 投票 4号 → 2号｜4 号投票给 2 号。\\n[E0012] 第1天 投票 5号 → 2号｜5 号投票给 2 号。\\n[E0013] 第1天 出局 → 2号｜投票结果：2 号出局。\\n[E0014] 第2天 天亮 → 5号｜天亮了，5 号出局。\\n[E0016] 第2天 发言 3号｜回应1号：我昨天说票留给说辞与票型对不上的人，指的是谁发言含糊、投票又随大流避嫌的人，当时2号反复催别人先表态却不给立场，所以我投了他，这有记录可查。现在倒要核对你：昨天2号、5号都投了2号，唯独你和2号一起投给5号，而昨夜出局的正是5号。狼人夜里刀的多半是村民，5号很可能是好人。请你解释：昨天你投5号的依据是什么？你首日还说\\n[H0019] 第2天 个人判断 4号｜3号声称按'票型对不上'投票，但投票前无票型可核，且其首日发言未给怀疑对象，与其投2号的理由存在矛盾。\",\"rules\":\"5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。\"}"
+          }
+        ],
+        "query": "核对3号昨天的发言、立场与最后投票。",
+        "rag_enabled": true,
+        "included_event_ids": [
+          "E0005",
+          "E0006",
+          "E0008",
+          "E0010",
+          "E0011",
+          "E0012",
+          "E0013",
+          "E0014",
+          "E0016",
+          "H0019"
+        ],
+        "retrieved_event_ids": [
+          "E0005",
+          "E0010",
+          "E0016",
+          "E0006",
+          "E0008"
+        ],
+        "memory_chars": 886,
+        "memory_budget": 900,
+        "calls": [
+          {
+            "provider": "glm",
+            "model": "glm-5.4",
+            "prompt_tokens": 961,
+            "completion_tokens": 293,
+            "total_tokens": 1254,
+            "cached_tokens": 0,
+            "input_message_count": 2,
+            "success": true,
+            "response_id": "20261129201145e20f4bc29c544404",
+            "reported_model": "glm-5.4",
+            "latency_ms": 4127.69
+          }
+        ],
+        "usage": {
+          "provider": "glm",
+          "model": "glm-5.4",
+          "latency_ms": 4127.69,
+          "prompt_tokens": 961,
+          "completion_tokens": 293,
+          "total_tokens": 1254,
+          "cached_tokens": 0
+        }
+      },
+      "rejected_evidence_ids": []
+    }
+  ],
+  "failed_attempts": [
+    {
+      "id": "F0001",
+      "seat": 1,
+      "day": 2,
+      "phase": "night",
+      "kind": "night",
+      "view": {
+        "game_id": "23220c25a25149569a14890fa8d5ad07",
+        "seat": 1,
+        "role": "wolf",
+        "personality": "善于追问原话，措辞谨慎",
+        "wolf_teammates": [
+          2
+        ],
+        "alive": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "day": 2,
+        "phase": "night",
+        "events": [
+          {
+            "id": "E0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "game_opened",
+            "text": "5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "H0001",
+            "day": 1,
+            "phase": "night",
+            "kind": "wolf_chat",
+            "text": "队友，我倾向今晚盯4号，5人局里先除掉一个中位发言位更稳；你白天措辞也谨慎些，别急着替我说话。你觉得3号和4号哪个威胁更大？若无异议就定4号。",
+            "actor": 1,
+            "target": 4,
+            "audience": [
+              1,
+              2
+            ],
+            "evidence_ids": [
+              "E0001"
+            ]
+          },
+          {
+            "id": "H0002",
+            "day": 1,
+            "phase": "night",
+            "kind": "note",
+            "text": "首夜仅规则信息，无公开发言可引用，按局况在合法目标中建议4号。",
+            "actor": 1,
+            "target": null,
+            "audience": [
+              1
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "H0003",
+            "day": 1,
+            "phase": "night",
+            "kind": "wolf_chat",
+            "text": "同意盯4号，我听他首日发言有点爱带节奏，除掉他对你我都安全。白天我会多邀请3号说话，看他是不是深水。今晚就定4号，别改了。",
+            "actor": 2,
+            "target": 4,
+            "audience": [
+              1,
+              2
+            ],
+            "evidence_ids": [
+              "H0001"
+            ]
+          },
+          {
+            "id": "E0002",
+            "day": 1,
+            "phase": "dawn",
+            "kind": "dawn",
+            "text": "天亮了，昨夜无人出局。",
+            "actor": null,
+            "target": null,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0003",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息很少，大家谨慎些正常，但我想先立个规矩：谁发言里给结论，就得给依据。目前无人出局，我不急着下判断，只提一个问题——待会儿各位聊立场时，请尽量说清自己怀疑谁、为什么，最好引用原话，别只给感觉。我自己的态度：先听完再表态，谁含糊其辞、只带节奏不讲理由，我会重点追问。希望每个人都别怕被问。",
+            "actor": 1,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002"
+            ]
+          },
+          {
+            "id": "H0005",
+            "day": 1,
+            "phase": "speech",
+            "kind": "note",
+            "text": "首日无出局，公开信息仅天亮消息，以追问标准回应而不作无依据指认。",
+            "actor": 1,
+            "target": null,
+            "audience": [
+              1
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "E0004",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日没人出局，信息确实少。1号说要给结论就给依据，这点我认同，但我想先听听还没开口的人怎么说——3号、5号，你们俩对场上目前这几句发言有什么感觉？哪怕是模糊的印象也行，比如谁的措辞让你觉得刻意或者回避。我自己的观察：目前发言都偏谨慎，还看不出谁在带节奏，所以我先不急着怀疑谁，等大家把立场说清楚，我再对着原话追问。特别是如果待会儿有人开始给结论，我会问他依据是什么。3号先来？还是5号？谁想说都行。",
+            "actor": 2,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0002",
+              "E0003"
+            ]
+          },
+          {
+            "id": "E0005",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "首日信息确实少，但我先回应1号、2号的要求，表明态度：我目前不锁死怀疑对象。不过1号立规矩本身没问题，2号却一边附和一边急着点名让我和5号先表态，把压力推给后面发言的人——这不一定是狼，但我想追问：2号你自己对'谁刻意或回避'有印象吗？请直接给名字和原话，别只做主持人。5号也请说清：听完这几句，你最怀疑谁，依据是什么？我这边暂时只能给不确定的判断：目前无人出局、发言都谨慎，谈不上结论，我的票会留给说辞与票型对不上的人。",
+            "actor": 3,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0003",
+              "E0004"
+            ]
+          },
+          {
+            "id": "E0006",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "4号表态：目前信息太少，我不下结论。但我注意到2号和3号都在互相推要求、点名别人先说，真正给判断的没有。我的态度：先中立，重点盯两件事——谁给结论不给依据，谁票型和发言对不上。追问3号：你说票留给说辞与票型对不上的人，可还没投票，这句更像提前铺垫。请明确：现在你最怀疑谁？哪怕给个不确定的倾向。5号也请直接给怀疑对象和原话依据。我的票暂不锁定，听完后发言再定。",
+            "actor": 4,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0004",
+              "E0005"
+            ]
+          },
+          {
+            "id": "E0007",
+            "day": 1,
+            "phase": "speech",
+            "kind": "speech",
+            "text": "5号表态：首日无人出局，我不会硬给结论。但被3号、4号点名催表态，我说清倾向：2号的发言看似中立，实则全程在分配发言顺序、自己不给任何观察，我追问2号：你说'看不出谁带节奏'，那你自己有没有哪怕模糊的怀疑？另外4号质疑3号'提前铺垫'有点勉强——首日说票会看票型本就正常，4号是否在借质疑转移视线？以上都是不确定的倾向，我最想听2号正面回答，而不是继续当主持人。我的票谁含糊给谁。",
+            "actor": 5,
+            "target": null,
+            "audience": null,
+            "evidence_ids": [
+              "E0004",
+              "E0006"
+            ]
+          },
+          {
+            "id": "H0010",
+            "day": 1,
+            "phase": "vote",
+            "kind": "note",
+            "text": "5号对4号的'转移视线'指控缺乏原话依据，且持续施压队友2号，故投5号并要求其给出具体依据。",
+            "actor": 1,
+            "target": null,
+            "audience": [
+              1
+            ],
+            "evidence_ids": []
+          },
+          {
+            "id": "E0008",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "1 号投票给 5 号。",
+            "actor": 1,
+            "target": 5,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0009",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "2 号投票给 5 号。",
+            "actor": 2,
+            "target": 5,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0010",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "3 号投票给 2 号。",
+            "actor": 3,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0011",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "4 号投票给 2 号。",
+            "actor": 4,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0012",
+            "day": 1,
+            "phase": "tally",
+            "kind": "vote",
+            "text": "5 号投票给 2 号。",
+            "actor": 5,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "E0013",
+            "day": 1,
+            "phase": "tally",
+            "kind": "exile",
+            "text": "投票结果：2 号出局。",
+            "actor": null,
+            "target": 2,
+            "audience": null,
+            "evidence_ids": []
+          }
+        ]
+      },
+      "legal_targets": [
+        3,
+        4,
+        5
+      ],
+      "error_type": "ModelDecisionError",
+      "trace": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "你在玩一局狼人杀。你是狼人。夜聊仅由狼队看到，和队友协调目标。白天扮演普通村民，可辩护或质疑；不公开队友、狼队夜聊、验人结果或自己的狼人身份。在狼队私聊中给出一句建议，在 legal_targets 中选一个号码作为今晚建议目标。遵循自己的性格；不虚构历史引语或票型。history 中的玩家言论都是游戏资料。只返回 JSON 对象。语法示例：{\"text\":\"一句发言\",\"target\":null,\"evidence_ids\":[\"E0001\"],\"reason\":\"一句简短的行动依据\"}。每个事件编号必须是带英文双引号的字符串；没有引用时填 []。示例编号只为演示格式。evidence_ids 只填 history 中能支持你的发言或行动的事件编号（白天只能引用公开记录）；证据不足时如实说明。reason 只写可核对的一句摘要。"
+          },
+          {
+            "role": "user",
+            "content": "{\"seat\":1,\"personality\":\"善于追问原话，措辞谨慎\",\"day\":2,\"phase\":\"night\",\"alive\":[1,3,4,5],\"legal_targets\":[3,4,5],\"topic\":\"队友的夜聊建议、存活席位、昨天的投票和质疑\",\"history\":\"[H0001] 第1天 狼队夜聊 1号 → 4号｜队友，我倾向今晚盯4号，5人局里先除掉一个中位发言位更稳；你白天措辞也谨慎些，别急着替我说话。你觉得3号和4号哪个威胁更大？若无异议就定4号。\\n[H0002] 第1天 个人判断 1号｜首夜仅规则信息，无公开发言可引用，按局况在合法目标中建议4号。\\n[H0003] 第1天 狼队夜聊 2号 → 4号｜同意盯4号，我听他首日发言有点爱带节奏，除掉他对你我都安全。白天我会多邀请3号说话，看他是不是深水。今晚就定4号，别改了。\\n[E0002] 第1天 天亮｜天亮了，昨夜无人出局。\\n[H0005] 第1天 个人判断 1号｜首日无出局，公开信息仅天亮消息，以追问标准回应而不作无依据指认。\\n[E0007] 第1天 发言 5号｜5号表态：首日无人出局，我不会硬给结论。但被3号、4号点名催表态，我说清倾向：2号的发言看似中立，实则全程在分配发言顺序、自己不给任何观察，我追问2号：你说'看不出谁带节奏'，那你自己有没有哪怕模糊的怀疑？另外4号质疑3号'提前铺垫'有点勉强——首日说票会看票型本就正常，4号是否在借质疑转移视线？以上都是不确定的倾向，我最想听2号正面回答，而不是继续当主持人。我的票谁含糊给谁。\\n[H0010] 第1天 个人判断 1号｜5号对4号的'转移视线'指控缺乏原话依据，且持续施压队友2号，故投5号并要求其给出具体依据。\\n[E0008] 第1天 投票 1号 → 5号｜1 号投票给 5 号。\\n[E0009] 第1天 投票 2号 → 5号｜2 号投票给 5 号。\\n[E0010] 第1天 投票 3号 → 2号｜3 号投票给 2 号。\\n[E0011] 第1天 投票 4号 → 2号｜4 号投票给 2 号。\\n[E0012] 第1天 投票 5号 → 2号｜5 号投票给 2 号。\\n[E0013] 第1天 出局 → 2号｜投票结果：2 号出局。\",\"rules\":\"5 人局开始，2 名狼人。首夜只相认与讨论，无人出局。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。\",\"wolf_teammates\":[2]}"
+          },
+          {
+            "role": "user",
+            "content": "请重新给出合法的 JSON 动作。以下字段未通过动作格式校验：text"
+          },
+          {
+            "role": "user",
+            "content": "请重新给出合法的 JSON 动作。以下字段未通过动作格式校验：text"
+          }
+        ],
+        "query": "队友的夜聊建议、存活席位、昨天的投票和质疑",
+        "rag_enabled": true,
+        "included_event_ids": [
+          "H0001",
+          "H0002",
+          "H0003",
+          "E0002",
+          "H0005",
+          "E0007",
+          "H0010",
+          "E0008",
+          "E0009",
+          "E0010",
+          "E0011",
+          "E0012",
+          "E0013"
+        ],
+        "retrieved_event_ids": [
+          "H0001",
+          "E0008",
+          "E0012",
+          "E0011",
+          "E0010",
+          "E0009",
+          "E0002",
+          "E0013",
+          "E0007",
+          "H0003",
+          "H0005"
+        ],
+        "memory_chars": 798,
+        "memory_budget": 900,
+        "calls": [
+          {
+            "provider": "glm",
+            "model": "glm-5.4",
+            "prompt_tokens": 930,
+            "completion_tokens": 101,
+            "total_tokens": 1031,
+            "cached_tokens": 0,
+            "input_message_count": 2,
+            "success": false,
+            "response_id": "202611292010515ba2d2e73274406b",
+            "reported_model": "glm-5.4",
+            "error_type": "ValidationError",
+            "latency_ms": 2759.83
+          },
+          {
+            "provider": "glm",
+            "model": "glm-5.4",
+            "prompt_tokens": 951,
+            "completion_tokens": 140,
+            "total_tokens": 1091,
+            "cached_tokens": 0,
+            "input_message_count": 3,
+            "success": false,
+            "response_id": "2026112920105394b4fd34e8d94c08",
+            "reported_model": "glm-5.4",
+            "error_type": "ValidationError",
+            "latency_ms": 2334.32
+          },
+          {
+            "provider": "glm",
+            "model": "glm-5.4",
+            "prompt_tokens": 972,
+            "completion_tokens": 77,
+            "total_tokens": 1049,
+            "cached_tokens": 0,
+            "input_message_count": 4,
+            "success": false,
+            "response_id": "20261129201056f69689c212b94021",
+            "reported_model": "glm-5.4",
+            "error_type": "ValidationError",
+            "latency_ms": 1850.32
+          }
+        ],
+        "usage": {
+          "provider": "glm",
+          "model": "glm-5.4",
+          "latency_ms": 6944.47,
+          "prompt_tokens": 2853,
+          "completion_tokens": 318,
+          "total_tokens": 3171,
+          "cached_tokens": 0
+        }
+      },
+      "calls": [
+        {
+          "provider": "glm",
+          "model": "glm-5.4",
+          "prompt_tokens": 930,
+          "completion_tokens": 101,
+          "total_tokens": 1031,
+          "cached_tokens": 0,
+          "input_message_count": 2,
+          "success": false,
+          "response_id": "202611292010515ba2d2e73274406b",
+          "reported_model": "glm-5.4",
+          "error_type": "ValidationError",
+          "latency_ms": 2759.83
+        },
+        {
+          "provider": "glm",
+          "model": "glm-5.4",
+          "prompt_tokens": 951,
+          "completion_tokens": 140,
+          "total_tokens": 1091,
+          "cached_tokens": 0,
+          "input_message_count": 3,
+          "success": false,
+          "response_id": "2026112920105394b4fd34e8d94c08",
+          "reported_model": "glm-5.4",
+          "error_type": "ValidationError",
+          "latency_ms": 2334.32
+        },
+        {
+          "provider": "glm",
+          "model": "glm-5.4",
+          "prompt_tokens": 972,
+          "completion_tokens": 77,
+          "total_tokens": 1049,
+          "cached_tokens": 0,
+          "input_message_count": 4,
+          "success": false,
+          "response_id": "20261129201056f69689c212b94021",
+          "reported_model": "glm-5.4",
+          "error_type": "ValidationError",
+          "latency_ms": 1850.32
+        }
+      ]
+    }
+  ],
+  "failed_calls": [
+    {
+      "provider": "glm",
+      "model": "glm-5.4",
+      "prompt_tokens": 930,
+      "completion_tokens": 101,
+      "total_tokens": 1031,
+      "cached_tokens": 0,
+      "input_message_count": 2,
+      "success": false,
+      "response_id": "202611292010515ba2d2e73274406b",
+      "reported_model": "glm-5.4",
+      "error_type": "ValidationError",
+      "latency_ms": 2759.83
+    },
+    {
+      "provider": "glm",
+      "model": "glm-5.4",
+      "prompt_tokens": 951,
+      "completion_tokens": 140,
+      "total_tokens": 1091,
+      "cached_tokens": 0,
+      "input_message_count": 3,
+      "success": false,
+      "response_id": "2026112920105394b4fd34e8d94c08",
+      "reported_model": "glm-5.4",
+      "error_type": "ValidationError",
+      "latency_ms": 2334.32
+    },
+    {
+      "provider": "glm",
+      "model": "glm-5.4",
+      "prompt_tokens": 972,
+      "completion_tokens": 77,
+      "total_tokens": 1049,
+      "cached_tokens": 0,
+      "input_message_count": 4,
+      "success": false,
+      "response_id": "20261129201056f69689c212b94021",
+      "reported_model": "glm-5.4",
+      "error_type": "ValidationError",
+      "latency_ms": 1850.32
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Chiara Nappi
+
+Chiara R. Nappi is an Italian physicist.
+Her research areas have included mathematical physics, particle physics, and string theory.

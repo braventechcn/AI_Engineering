@@ -1,0 +1,115 @@
+{
+  "reader_package": "0.8.0",
+  "files": [
+    {
+      "file": "04_小艺翻译功能介绍.pdf",
+      "document_counts": [
+        4,
+        20
+      ],
+      "examples": [
+        {
+          "sample": "正文",
+          "builtin": {
+            "excerpt": "- 文档翻译\n方式：点击小艺翻译首页文档翻译，可以从手机选取文档，小艺翻译会根据当前设置的翻译语种进行翻\n译并返回翻译后的文档。",
+            "metadata": {
+              "page_label": "3",
+              "file_name": "04_小艺翻译功能介绍.pdf"
+            }
+          },
+          "custom": {
+            "excerpt": "- 文档翻译\n方式：点击小艺翻译首页文档翻译，可以从手机选取文档，小艺翻译会根据当前设置的翻译语种进行翻\n译并返回翻译后的文档。",
+            "metadata": {
+              "source": "04_小艺翻译功能介绍.pdf",
+              "file_type": ".pdf",
+              "title": "小艺翻译功能介绍",
+              "section": "使用小艺翻译",
+              "locator": "第 3 页",
+              "kind": "text",
+              "source_url": "https://consumer.huawei.com/cn/support/content/zh-cn16054096/",
+              "applicability": "适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上",
+              "page_number": 3
+            }
+          }
+        },
+        {
+          "sample": "表头及首条数据",
+          "builtin": {
+            "excerpt": "文档类型 大小限制 字数限制 页数限制\n.pdf 150M 最多 50w 字 最多 100 页",
+            "metadata": {
+              "page_label": "3",
+              "file_name": "04_小艺翻译功能介绍.pdf"
+            }
+          },
+          "custom": {
+            "excerpt": "文档类型：.pdf；大小限制：150M；字数限制：最多50w字；页数限制：最多100页",
+            "metadata": {
+              "source": "04_小艺翻译功能介绍.pdf",
+              "file_type": ".pdf",
+              "title": "小艺翻译功能介绍",
+              "section": "使用小艺翻译",
+              "locator": "第 3 页 / 表格行 2",
+              "kind": "table",
+              "source_url": "https://consumer.huawei.com/cn/support/content/zh-cn16054096/",
+              "applicability": "适用产品： 手机，平板适用版本： HarmonyOS 5.0及以上",
+              "page_number": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "file": "03_小艺文档摘要问答功能如何使用.docx",
+      "document_counts": [
+        1,
+        9
+      ],
+      "examples": [
+        {
+          "sample": "正文",
+          "builtin": {
+            "excerpt": "小艺文档摘要问答是一个支持对一个文档内容进行总结，并对文档内容进行提问的功能。它具备理解文档内容、提取文档中的关键信息、生成简洁而精确的摘要的能力。",
+            "metadata": {
+              "file_name": "03_小艺文档摘要问答功能如何使用.docx"
+            }
+          },
+          "custom": {
+            "excerpt": "小艺文档摘要问答是一个支持对一个文档内容进行总结，并对文档内容进行提问的功能。它具备理解文档内容、提取文档中的关键信息、生成简洁而精确的摘要的能力。",
+            "metadata": {
+              "source": "03_小艺文档摘要问答功能如何使用.docx",
+              "file_type": ".docx",
+              "title": "小艺文档摘要问答功能如何使用",
+              "section": "功能介绍",
+              "locator": "块 6-7",
+              "kind": "text",
+              "source_url": "https://consumer.huawei.com/cn/support/content/zh-cn16013189/",
+              "applicability": "适用产品： 手机，平板 适用版本： HarmonyOS 5.0及以上"
+            }
+          }
+        },
+        {
+          "sample": "TXT 规格行",
+          "builtin": {
+            "excerpt": "文档\n\n.txt\n\n小于等于3M",
+            "metadata": {
+              "file_name": "03_小艺文档摘要问答功能如何使用.docx"
+            }
+          },
+          "custom": {
+            "excerpt": "类型：文档；文档格式：.txt；大小：小于等于3M",
+            "metadata": {
+              "source": "03_小艺文档摘要问答功能如何使用.docx",
+              "file_type": ".docx",
+              "title": "小艺文档摘要问答功能如何使用",
+              "section": "功能介绍",
+              "locator": "表格块 8 / 行 4",
+              "kind": "table",
+              "source_url": "https://consumer.huawei.com/cn/support/content/zh-cn16013189/",
+              "applicability": "适用产品： 手机，平板 适用版本： HarmonyOS 5.0及以上"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

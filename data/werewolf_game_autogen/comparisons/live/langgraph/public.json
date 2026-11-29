@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "game_id": "live",
+  "mode": "standard",
+  "day": 2,
+  "phase": "night",
+  "winner": null,
+  "alive": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    8
+  ],
+  "visibility": "public",
+  "players": [
+    {
+      "seat": 1,
+      "personality": "温和，常要求别人澄清措辞"
+    },
+    {
+      "seat": 2,
+      "personality": "直率，愿意公开修正自己的判断"
+    },
+    {
+      "seat": 3,
+      "personality": "简明果断，先表态再给理由"
+    },
+    {
+      "seat": 4,
+      "personality": "敢于质疑，愿意为少数意见辩护"
+    },
+    {
+      "seat": 5,
+      "personality": "擅长归纳，关注观点如何变化"
+    },
+    {
+      "seat": 6,
+      "personality": "善于倾听，喜欢邀请沉默者回应"
+    },
+    {
+      "seat": 7,
+      "personality": "冷静，习惯比较发言和票型"
+    },
+    {
+      "seat": 8,
+      "personality": "善于追问原话，措辞谨慎"
+    }
+  ],
+  "events": [
+    {
+      "id": "E0001",
+      "day": 1,
+      "phase": "night",
+      "kind": "game_opened",
+      "text": "8 人局开始，2 名狼人。首夜正常行动。白天依次发言、密封投票。平票复投一次，再平票无人出局。每次出局后，狼人全部出局则村民获胜，狼人达到存活村民人数则狼人获胜。",
+      "actor": null,
+      "target": null,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0002",
+      "day": 1,
+      "phase": "dawn",
+      "kind": "dawn",
+      "text": "天亮了，4 号出局。",
+      "actor": null,
+      "target": 4,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0003",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "4号首夜出局，场上只剩7人，信息太少。我先不急着下判断，但想请2、3号明确说一下：你们对首夜刀4号有什么看法，觉得像不像狼在避开焦点？另外5号到现在还没表态，稍后发言时请直接给出怀疑对象和理由，别只说“再看看”。",
+      "actor": 1,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0002"
+      ]
+    },
+    {
+      "id": "E0004",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "1号点我名，我直说：首夜刀4号信息太少，我不装懂，暂时看不出刀法指向。但我认同要压5号表态，别只“再看看”。我目前没有硬怀疑对象，先听5、6、7号给出明确怀疑和理由，谁含糊我就先记一笔。",
+      "actor": 2,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0002",
+        "E0003"
+      ]
+    },
+    {
+      "id": "E0005",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "我先表态：首夜刀4号位置居中，看不出明显指向，硬猜刀法没意义。1号、2号都要求5号表态，我同意压5号，但6号也别只顺着说，稍后请给出你自己的怀疑对象。我目前先记5号发言是否含糊，再决定票向。",
+      "actor": 3,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0002",
+        "E0003",
+        "E0004"
+      ]
+    },
+    {
+      "id": "E0006",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "轮到我表态：首夜刀4号信息确实少，我不拿刀法硬推。1、2、3都压我发言，我接受，但6号到现在也没给怀疑对象，别只顺着压我。我的初步怀疑在6号，理由是他回避表态；先追问6号：你目前最怀疑谁、为什么？我暂不投票，听完再定。",
+      "actor": 5,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0003",
+        "E0004",
+        "E0005"
+      ]
+    },
+    {
+      "id": "E0007",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "5号追得对，我补上：我最怀疑的是7号，到现在没给怀疑对象也没接任何追问，像在躲焦点。不过5号你也别只盯我，先说说除了我你还怀疑谁、理由是什么。7号接下来请直接给票向，别只复述局势。",
+      "actor": 6,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0006",
+        "E0003",
+        "E0004"
+      ]
+    },
+    {
+      "id": "E0008",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "6号点我躲焦点，但我前面确实没轮到发言，这顶帽子扣得急。我更在意5号：被1、2、3连压后才反打6号，像被动转移。6号追问5号“还怀疑谁”倒是合理。我先给票向倾向：5号。追问5号——除6号外你怀疑谁，理由是什么？",
+      "actor": 7,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0006",
+        "E0007"
+      ]
+    },
+    {
+      "id": "E0009",
+      "day": 1,
+      "phase": "speech",
+      "kind": "speech",
+      "text": "我听完一圈，7号说“没轮到发言”属实，6号那顶帽子扣得急；但5号被连压后才反打6号，也确实像被动转移。我想追问5号：除6号外你怀疑谁？也请7号说明，若5号出局后翻村民，你下一票投谁？我暂倾向5号，但票向等这两问再定。",
+      "actor": 8,
+      "target": null,
+      "audience": null,
+      "evidence_ids": [
+        "E0006",
+        "E0007",
+        "E0008"
+      ]
+    },
+    {
+      "id": "E0010",
+      "day": 1,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "1 号投票给 7 号。",
+      "actor": 1,
+      "target": 7,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0011",
+      "day": 1,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "2 号投票给 5 号。",
+      "actor": 2,
+      "target": 5,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0012",
+      "day": 1,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "3 号投票给 5 号。",
+      "actor": 3,
+      "target": 5,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0013",
+      "day": 1,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "5 号投票给 7 号。",
+      "actor": 5,
+      "target": 7,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0014",
+      "day": 1,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "6 号投票给 5 号。",
+      "actor": 6,
+      "target": 5,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0015",
+      "day": 1,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "7 号投票给 5 号。",
+      "actor": 7,
+      "target": 5,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0016",
+      "day": 1,
+      "phase": "tally",
+      "kind": "vote",
+      "text": "8 号投票给 5 号。",
+      "actor": 8,
+      "target": 5,
+      "audience": null,
+      "evidence_ids": []
+    },
+    {
+      "id": "E0017",
+      "day": 1,
+      "phase": "tally",
+      "kind": "exile",
+      "text": "投票结果：5 号出局。",
+      "actor": null,
+      "target": 5,
+      "audience": null,
+      "evidence_ids": []
+    }
+  ]
+}

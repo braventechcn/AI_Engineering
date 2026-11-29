@@ -1,0 +1,7 @@
+{
+  "day_completed": 1,
+  "next_day": 2,
+  "next_phase": "night",
+  "model": "scripted",
+  "provider": "local"
+}

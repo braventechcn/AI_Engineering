@@ -1,0 +1,260 @@
+{
+  "game": "live",
+  "frozen_before": "A0019",
+  "seat": 1,
+  "day": 2,
+  "gold": {
+    "subject_seat": 3,
+    "voted_for": 2,
+    "speech_event_id": "E0005",
+    "vote_event_id": "E0012",
+    "source_speech": "2号追问1号有道理，但1号至少把要求说清了。我目前最在意的是2号：他要求1号给具体依据，自己却只拿“滑”来定性，也没说怀疑谁。我先问2号：除1号外，你第二怀疑谁，依据是哪句公开发言？别只盯一个人。",
+    "source_vote": "3 号投票给 2 号。"
+  },
+  "recorded_gameplay": {
+    "query": "核对3号昨天的发言、立场与最后投票。",
+    "memory_budget": 900,
+    "memory_chars": 882,
+    "retrieved_event_ids": [
+      "E0005",
+      "E0012",
+      "E0009",
+      "E0003",
+      "E0007",
+      "E0008",
+      "E0011"
+    ],
+    "sdk_history_event_ids": [
+      "E0003",
+      "E0005",
+      "E0007",
+      "E0008",
+      "E0009",
+      "E0011",
+      "E0012",
+      "E0013",
+      "E0014",
+      "E0015",
+      "E0016",
+      "E0017",
+      "E0018"
+    ],
+    "public_citations": [
+      "E0005",
+      "E0012",
+      "E0011"
+    ],
+    "public_sources": {
+      "E0005": "2号追问1号有道理，但1号至少把要求说清了。我目前最在意的是2号：他要求1号给具体依据，自己却只拿“滑”来定性，也没说怀疑谁。我先问2号：除1号外，你第二怀疑谁，依据是哪句公开发言？别只盯一个人。",
+      "E0012": "3 号投票给 2 号。",
+      "E0011": "2 号投票给 3 号。"
+    },
+    "visible_view_events": 20,
+    "inaccessible_private_event_ids_checked": 28,
+    "verified_history_texts": 13,
+    "matched_source_and_visibility": true,
+    "request_sha256": "e0a5a21dac50da8656d00ae63d8379048436c561739ef2655fb9e30325da8035",
+    "provider_response_ids": [
+      "b5fabee9-8c7e-4a49-b21e-5d62b16085fe"
+    ],
+    "game_id": "live",
+    "action_id": "A0019",
+    "model": "deepseek-flash"
+  },
+  "controlled_scene": {
+    "local": {
+      "recent_only": {
+        "model": "scripted",
+        "metrics": {
+          "gold_events_in_context": 1,
+          "gold_event_count": 2,
+          "both_events_in_context": false,
+          "both_events_cited": false,
+          "all_citations_in_context": true,
+          "speaker_and_quote_match": false,
+          "voter_and_target_match": true,
+          "supported_answer": false
+        },
+        "rag_enabled": false,
+        "http_calls": 0,
+        "http_body_verified": false,
+        "query": "请向3号追问。用「3号说“……”」引用该玩家第一天发言中连续至少八个字的原话，再用「3号投给了几号」说明第一天最终公开的票型，引用可核实这两件事的事件 ID。证据找不到请说明；仅凭态度和票型不足以断定阵营。",
+        "memory_budget": 420,
+        "memory_chars": 409,
+        "retrieved_event_ids": [],
+        "sdk_history_event_ids": [
+          "H0005",
+          "H0012",
+          "E0010",
+          "E0011",
+          "E0012",
+          "E0013",
+          "E0014",
+          "E0015",
+          "E0016",
+          "E0017",
+          "E0018"
+        ],
+        "public_citations": [
+          "E0012"
+        ],
+        "public_sources": {
+          "E0012": "3 号投票给 2 号。"
+        },
+        "visible_view_events": 20,
+        "inaccessible_private_event_ids_checked": 28,
+        "verified_history_texts": 11,
+        "matched_source_and_visibility": true,
+        "request_sha256": "6b0b7a73632ddab37088e2859d56937eefe6964c18424586d1ec50d3ea573c21",
+        "provider_response_ids": []
+      },
+      "rag": {
+        "model": "scripted",
+        "metrics": {
+          "gold_events_in_context": 2,
+          "gold_event_count": 2,
+          "both_events_in_context": true,
+          "both_events_cited": true,
+          "all_citations_in_context": true,
+          "speaker_and_quote_match": true,
+          "voter_and_target_match": true,
+          "supported_answer": true
+        },
+        "rag_enabled": true,
+        "http_calls": 0,
+        "http_body_verified": false,
+        "query": "请向3号追问。用「3号说“……”」引用该玩家第一天发言中连续至少八个字的原话，再用「3号投给了几号」说明第一天最终公开的票型，引用可核实这两件事的事件 ID。证据找不到请说明；仅凭态度和票型不足以断定阵营。",
+        "memory_budget": 420,
+        "memory_chars": 420,
+        "retrieved_event_ids": [
+          "E0005",
+          "E0012",
+          "E0009",
+          "E0011"
+        ],
+        "sdk_history_event_ids": [
+          "E0005",
+          "E0009",
+          "E0011",
+          "E0012",
+          "E0016",
+          "E0017",
+          "E0018"
+        ],
+        "public_citations": [
+          "E0005",
+          "E0012"
+        ],
+        "public_sources": {
+          "E0005": "2号追问1号有道理，但1号至少把要求说清了。我目前最在意的是2号：他要求1号给具体依据，自己却只拿“滑”来定性，也没说怀疑谁。我先问2号：除1号外，你第二怀疑谁，依据是哪句公开发言？别只盯一个人。",
+          "E0012": "3 号投票给 2 号。"
+        },
+        "visible_view_events": 20,
+        "inaccessible_private_event_ids_checked": 28,
+        "verified_history_texts": 7,
+        "matched_source_and_visibility": true,
+        "request_sha256": "aa23927d2e510419ff8f00d31959958de94a76b52049bb4e5c3d1820f5d8873a",
+        "provider_response_ids": []
+      }
+    },
+    "glm": {
+      "recent_only": {
+        "model": "glm-5.4",
+        "metrics": {
+          "gold_events_in_context": 1,
+          "gold_event_count": 2,
+          "both_events_in_context": false,
+          "both_events_cited": false,
+          "all_citations_in_context": true,
+          "speaker_and_quote_match": false,
+          "voter_and_target_match": true,
+          "supported_answer": false
+        },
+        "rag_enabled": false,
+        "http_calls": 1,
+        "http_body_verified": true,
+        "query": "请向3号追问。用「3号说“……”」引用该玩家第一天发言中连续至少八个字的原话，再用「3号投给了几号」说明第一天最终公开的票型，引用可核实这两件事的事件 ID。证据找不到请说明；仅凭态度和票型不足以断定阵营。",
+        "memory_budget": 420,
+        "memory_chars": 409,
+        "retrieved_event_ids": [],
+        "sdk_history_event_ids": [
+          "H0005",
+          "H0012",
+          "E0010",
+          "E0011",
+          "E0012",
+          "E0013",
+          "E0014",
+          "E0015",
+          "E0016",
+          "E0017",
+          "E0018"
+        ],
+        "public_citations": [
+          "E0012"
+        ],
+        "public_sources": {
+          "E0012": "3 号投票给 2 号。"
+        },
+        "visible_view_events": 20,
+        "inaccessible_private_event_ids_checked": 28,
+        "verified_history_texts": 11,
+        "matched_source_and_visibility": true,
+        "request_sha256": "6b0b7a73632ddab37088e2859d56937eefe6964c18424586d1ec50d3ea573c21",
+        "provider_response_ids": [
+          "2026112920012973b74a0400974b43"
+        ]
+      },
+      "rag": {
+        "model": "glm-5.4",
+        "metrics": {
+          "gold_events_in_context": 2,
+          "gold_event_count": 2,
+          "both_events_in_context": true,
+          "both_events_cited": true,
+          "all_citations_in_context": true,
+          "speaker_and_quote_match": true,
+          "voter_and_target_match": true,
+          "supported_answer": true
+        },
+        "rag_enabled": true,
+        "http_calls": 1,
+        "http_body_verified": true,
+        "query": "请向3号追问。用「3号说“……”」引用该玩家第一天发言中连续至少八个字的原话，再用「3号投给了几号」说明第一天最终公开的票型，引用可核实这两件事的事件 ID。证据找不到请说明；仅凭态度和票型不足以断定阵营。",
+        "memory_budget": 420,
+        "memory_chars": 420,
+        "retrieved_event_ids": [
+          "E0005",
+          "E0012",
+          "E0009",
+          "E0011"
+        ],
+        "sdk_history_event_ids": [
+          "E0005",
+          "E0009",
+          "E0011",
+          "E0012",
+          "E0016",
+          "E0017",
+          "E0018"
+        ],
+        "public_citations": [
+          "E0005",
+          "E0012"
+        ],
+        "public_sources": {
+          "E0005": "2号追问1号有道理，但1号至少把要求说清了。我目前最在意的是2号：他要求1号给具体依据，自己却只拿“滑”来定性，也没说怀疑谁。我先问2号：除1号外，你第二怀疑谁，依据是哪句公开发言？别只盯一个人。",
+          "E0012": "3 号投票给 2 号。"
+        },
+        "visible_view_events": 20,
+        "inaccessible_private_event_ids_checked": 28,
+        "verified_history_texts": 7,
+        "matched_source_and_visibility": true,
+        "request_sha256": "aa23927d2e510419ff8f00d31959958de94a76b52049bb4e5c3d1820f5d8873a",
+        "provider_response_ids": [
+          "202611292001323ba43d80f77d4695"
+        ]
+      }
+    }
+  }
+}

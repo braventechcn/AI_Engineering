@@ -1,0 +1,14 @@
+{
+  "name": "live",
+  "seed": 102,
+  "provider": "deepseek",
+  "model": null,
+  "rates": [
+    0.02,
+    1.0,
+    4.0
+  ],
+  "mode": "standard",
+  "rag_enabled": true,
+  "memory_budget": 900
+}

@@ -1,0 +1,7 @@
+# Katie Landers
+
+Katie Landers is a fictional character from the Australian soap opera "Neighbours", played by Sally Jensen.
+She made her first on screen appearance on 15 February 1988.
+Katie is the niece of Beverly Marshall and sister to Todd Landers.
+During her time in the show, she became close friends with Toby Mangel.
+Katie departed on 6 September 1989.

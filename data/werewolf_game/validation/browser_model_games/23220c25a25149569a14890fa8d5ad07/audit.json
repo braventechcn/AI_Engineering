@@ -1,0 +1,52 @@
+{
+  "game_id": "23220c25a25149569a14890fa8d5ad07",
+  "framework": "langgraph",
+  "provider": "glm",
+  "model": "glm-5.4",
+  "rag_enabled": true,
+  "player_count": 5,
+  "winner": "wolves",
+  "days": 2,
+  "opening_cursor": "E0001",
+  "decisions": 19,
+  "model_requests": 24,
+  "failed_requests": 5,
+  "total_tokens": 25613,
+  "observed_public_events": 22,
+  "verified_records": {
+    "speech": 8,
+    "vote": 8
+  },
+  "input_sources": {
+    "model_request": 16
+  },
+  "total_public_speech_links": {
+    "included_ids": 49,
+    "retrieved_ids": 42,
+    "cited_ids": 31
+  },
+  "example": {
+    "action_id": "A0007",
+    "event_id": "E0007",
+    "kind": "speech",
+    "seat": 5,
+    "day": 1,
+    "retrieved_ids": [
+      "E0006",
+      "E0005",
+      "E0003"
+    ],
+    "included_ids": [
+      "E0003",
+      "E0004",
+      "E0005",
+      "E0006"
+    ],
+    "cited_ids": [
+      "E0004",
+      "E0006"
+    ]
+  },
+  "evidence_url": "http://127.0.0.1:8541/?game=23220c25a25149569a14890fa8d5ad07&view=evidence",
+  "validation": "实际 Chrome 发牌、逐次推进、终局查看证据。只按动作发生前的公开发言，对照裁判输入、召回与已发布引用。"
+}

@@ -1,0 +1,36 @@
+{
+  "game_id": "eight-seat-final",
+  "decisions": 39,
+  "by_action": {
+    "night": 4,
+    "speech": 15,
+    "vote": 20
+  },
+  "provider_calls": {
+    "deepseek/deepseek-flash": 43
+  },
+  "model_calls": 43,
+  "failed_requests": 4,
+  "calls_missing_usage": 0,
+  "calls_missing_cache_count": 0,
+  "input_tokens": 41397,
+  "output_tokens": 5425,
+  "cached_input_tokens": 3328,
+  "total_tokens": 46822,
+  "mean_latency_ms": 1385.1,
+  "p95_latency_ms": 1921.1,
+  "observed_request_seconds": 59.56,
+  "cny_per_million_tokens_hit_miss_output": [
+    0.02,
+    1.0,
+    4.0
+  ],
+  "estimated_cost_cny": 0.059836,
+  "gpu": {
+    "client_inference_gpu_count": 0,
+    "provider_gpu_seconds": null,
+    "note": "脚本玩家和检索使用 CPU。远端 API 未报告推理 GPU 型号、显存或占用时长。"
+  },
+  "public_events": 44,
+  "all_events": 87
+}

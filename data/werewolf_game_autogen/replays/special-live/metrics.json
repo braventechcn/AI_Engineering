@@ -1,0 +1,34 @@
+{
+  "game_id": "special-live",
+  "decisions": 45,
+  "by_action": {
+    "night": 4,
+    "seer": 2,
+    "witch": 3,
+    "speech": 18,
+    "vote": 18
+  },
+  "provider_calls": {
+    "deepseek/deepseek-flash": 54
+  },
+  "model_calls": 54,
+  "failed_requests": 9,
+  "calls_missing_usage": 0,
+  "calls_missing_cache_count": 0,
+  "input_tokens": 58633,
+  "output_tokens": 6414,
+  "cached_input_tokens": 7296,
+  "total_tokens": 65047,
+  "mean_latency_ms": 1237.8,
+  "p95_latency_ms": 2000.7,
+  "observed_request_seconds": 66.84,
+  "cny_per_million_tokens_hit_miss_output": null,
+  "estimated_cost_cny": null,
+  "gpu": {
+    "client_inference_gpu_count": 0,
+    "provider_gpu_seconds": null,
+    "note": "脚本玩家和检索使用 CPU。远端 API 未报告推理 GPU 型号、显存或占用时长。"
+  },
+  "public_events": 44,
+  "all_events": 101
+}

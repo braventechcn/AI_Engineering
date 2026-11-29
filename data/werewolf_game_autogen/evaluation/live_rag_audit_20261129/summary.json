@@ -1,0 +1,217 @@
+{
+  "scenario": {
+    "source": "../../replays/live/referee.json",
+    "game_id": "live",
+    "day": 2,
+    "seat": 1,
+    "action_id": "A0019",
+    "question_target": 3,
+    "gold_speech": "E0005",
+    "gold_vote": "E0012",
+    "actual_vote": "3号投给2号",
+    "budget_chars": 420
+  },
+  "fresh_results": {
+    "langgraph": {
+      "local": {
+        "recent_only": {
+          "gold_hits": 1,
+          "cites_both": false,
+          "supported_answer_strict": false,
+          "memory_chars": 409,
+          "fresh_http_requests": 0,
+          "request_body_verified": false,
+          "history_texts_verified": 11,
+          "unauthorized_event_count": 0
+        },
+        "rag": {
+          "gold_hits": 2,
+          "cites_both": true,
+          "supported_answer_strict": true,
+          "memory_chars": 420,
+          "fresh_http_requests": 0,
+          "request_body_verified": false,
+          "history_texts_verified": 7,
+          "unauthorized_event_count": 0
+        }
+      },
+      "glm": {
+        "recent_only": {
+          "gold_hits": 1,
+          "cites_both": false,
+          "supported_answer_strict": false,
+          "memory_chars": 409,
+          "fresh_http_requests": 1,
+          "request_body_verified": true,
+          "history_texts_verified": 11,
+          "unauthorized_event_count": 0
+        },
+        "rag": {
+          "gold_hits": 2,
+          "cites_both": true,
+          "supported_answer_strict": false,
+          "memory_chars": 420,
+          "fresh_http_requests": 1,
+          "request_body_verified": true,
+          "history_texts_verified": 7,
+          "unauthorized_event_count": 0
+        }
+      }
+    },
+    "autogen": {
+      "local": {
+        "recent_only": {
+          "gold_hits": 1,
+          "cites_both": false,
+          "supported_answer_strict": false,
+          "memory_chars": 409,
+          "fresh_http_requests": 0,
+          "request_body_verified": false,
+          "history_texts_verified": 11,
+          "unauthorized_event_count": 0
+        },
+        "rag": {
+          "gold_hits": 2,
+          "cites_both": true,
+          "supported_answer_strict": true,
+          "memory_chars": 420,
+          "fresh_http_requests": 0,
+          "request_body_verified": false,
+          "history_texts_verified": 7,
+          "unauthorized_event_count": 0
+        }
+      },
+      "glm": {
+        "recent_only": {
+          "gold_hits": 1,
+          "cites_both": false,
+          "supported_answer_strict": false,
+          "memory_chars": 409,
+          "fresh_http_requests": 1,
+          "request_body_verified": true,
+          "history_texts_verified": 11,
+          "unauthorized_event_count": 0
+        },
+        "rag": {
+          "gold_hits": 2,
+          "cites_both": true,
+          "supported_answer_strict": true,
+          "memory_chars": 420,
+          "fresh_http_requests": 1,
+          "request_body_verified": true,
+          "history_texts_verified": 7,
+          "unauthorized_event_count": 0
+        }
+      }
+    }
+  },
+  "runtime_sources": {
+    "langgraph": {
+      "game_id": "eight-seat-final",
+      "action_id": "A0018",
+      "model": "deepseek-flash",
+      "retrieved_event_ids": [
+        "E0004",
+        "E0011",
+        "H0005",
+        "E0006",
+        "E0003",
+        "E0009",
+        "E0005",
+        "E0012",
+        "E0010"
+      ],
+      "sdk_history_event_ids": [
+        "E0003",
+        "H0005",
+        "E0004",
+        "E0005",
+        "E0006",
+        "E0009",
+        "E0010",
+        "E0011",
+        "E0012",
+        "E0013",
+        "E0014",
+        "E0015",
+        "E0016",
+        "E0017",
+        "E0018"
+      ],
+      "public_citations": [
+        "E0004",
+        "E0011",
+        "E0017",
+        "E0018"
+      ],
+      "verified_history_texts": 15,
+      "matched_source_and_visibility": true
+    },
+    "autogen": {
+      "game_id": "live",
+      "action_id": "A0019",
+      "model": "deepseek-flash",
+      "retrieved_event_ids": [
+        "E0005",
+        "E0012",
+        "E0009",
+        "E0003",
+        "E0007",
+        "E0008",
+        "E0011"
+      ],
+      "sdk_history_event_ids": [
+        "E0003",
+        "E0005",
+        "E0007",
+        "E0008",
+        "E0009",
+        "E0011",
+        "E0012",
+        "E0013",
+        "E0014",
+        "E0015",
+        "E0016",
+        "E0017",
+        "E0018"
+      ],
+      "public_citations": [
+        "E0005",
+        "E0012",
+        "E0011"
+      ],
+      "verified_history_texts": 13,
+      "matched_source_and_visibility": true
+    }
+  },
+  "seer_regression": {
+    "langgraph": {
+      "sample": "special-live/A0022",
+      "private_fact": "H0005",
+      "result_before": false,
+      "result_after": true,
+      "source": "langgraph/seer-regression.json"
+    },
+    "autogen": {
+      "sample": "special-live/A0022",
+      "private_fact": "H0005",
+      "result_before": false,
+      "result_after": true,
+      "source": "autogen/seer-regression.json"
+    }
+  },
+  "assessment": "同一冻结的真实局面，两个引擎分别发起真实GLM-5.4请求并截取SDK交付HTTP层的消息正文。仅最近历史时均检索到1/2个标签；启用检索后均找回并引用2/2。严格自动核验与逐字人工抽查单列。",
+  "limits": "本资料仅验证一个决策点的证据召回、注入与引用，不能推导阵营胜率或每次生成事实正确。关RAG仍包含最近历史。玩法使用局内词项、座位与回合加权，没有调用外部向量库。",
+  "manual_quote_review": {
+    "langgraph_glm_rag": {
+      "verbatim_in_E0005": "除1号外，你第二怀疑谁，依据是哪句公开发言",
+      "explicit_vote": "3号投给了2号",
+      "attribution_context": "3号，我想先和你确认一下措辞。你第一天说",
+      "strict_quoted_attribution": false,
+      "review": "引文和归属在此例中可核实，自动器要求发言人紧邻引语。保留原始评分。"
+    },
+    "autogen_glm_rag": {
+      "strict_quoted_attribution": true
+    }
+  }
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "order_id": "1234567890",
+    "user_id": "demo-user",
+    "ordered_on": "2026-11-28",
+    "status": "已发货",
+    "logistics": "星桥配送，包裹已到苏州分拨中心",
+    "amount_cents": 12900,
+    "items": [
+      "桌面阅读灯"
+    ]
+  },
+  {
+    "order_id": "1234567891",
+    "user_id": "demo-user",
+    "ordered_on": "2026-11-28",
+    "status": "待发货",
+    "logistics": "商家备货中，尚未生成运单",
+    "amount_cents": 6800,
+    "items": [
+      "帆布收纳包"
+    ]
+  },
+  {
+    "order_id": "1234567892",
+    "user_id": "demo-user",
+    "ordered_on": "2026-11-26",
+    "status": "已签收",
+    "logistics": "已由收件人签收",
+    "amount_cents": 3990,
+    "items": [
+      "记事本"
+    ]
+  },
+  {
+    "order_id": "1234567893",
+    "user_id": "demo-user",
+    "ordered_on": "2026-11-23",
+    "status": "已取消",
+    "logistics": "订单已取消，无物流信息",
+    "amount_cents": 9900,
+    "items": [
+      "便携支架"
+    ]
+  },
+  {
+    "order_id": "2234567890",
+    "user_id": "other-user",
+    "ordered_on": "2026-11-28",
+    "status": "已发货",
+    "logistics": "星桥配送，包裹运输中",
+    "amount_cents": 8800,
+    "items": [
+      "保温杯"
+    ]
+  }
+]

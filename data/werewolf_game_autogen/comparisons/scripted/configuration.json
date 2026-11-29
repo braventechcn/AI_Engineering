@@ -1,0 +1,10 @@
+{
+  "name": "scripted",
+  "seed": 102,
+  "provider": "local",
+  "model": null,
+  "rates": null,
+  "mode": "standard",
+  "rag_enabled": true,
+  "memory_budget": 900
+}

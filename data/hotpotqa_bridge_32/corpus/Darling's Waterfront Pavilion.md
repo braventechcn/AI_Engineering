@@ -1,0 +1,5 @@
+# Darling's Waterfront Pavilion
+
+The Darling's Waterfront Pavilion (originally known as the Bangor Waterfront Pavilion) is an open-air amphitheater located within the Waterfront Park in Bangor, Maine.
+The venue is a temporary structure built alongside the Penobscot River.
+The venue typically operates from July until October.
