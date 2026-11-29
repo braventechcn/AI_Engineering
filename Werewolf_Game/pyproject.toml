@@ -1,0 +1,33 @@
+[project]
+name = "werewolf-game"
+version = "0.1.0"
+description = "A LangGraph social deduction game with private player memory and replay."
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "filelock>=3.15,<4",
+  "httpx[socks]>=0.27,<1",
+  "langgraph>=1,<2",
+  "openai>=2,<4",
+  "pydantic>=2.12,<3",
+  "python-dotenv>=1,<2",
+  "uvicorn>=0.31,<1",
+]
+
+[project.optional-dependencies]
+ui = ["streamlit>=1.50,<2"]
+test = ["pytest>=8,<10"]
+
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff.lint]
+extend-select = ["I", "N"]

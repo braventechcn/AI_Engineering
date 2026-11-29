@@ -1,0 +1,31 @@
+services:
+  api:
+    image: ai-engineering/customer-service:local
+    build: .
+    command: python -m uvicorn api:app --host 0.0.0.0 --port 8520
+    ports:
+      - "127.0.0.1:${CUSTOMER_SERVICE_PORT:-8520}:8520"
+    environment:
+      CUSTOMER_SERVICE_DATA: /data/customer_service
+      CUSTOMER_SERVICE_STORAGE: /app/storage
+    env_file:
+      - path: ../.env
+        required: false
+    volumes:
+      - ../data/customer_service:/data/customer_service:ro
+      - ${CUSTOMER_SERVICE_STATE_DIR:-./storage}:/app/storage
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8520/health', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  ui:
+    image: ai-engineering/customer-service:local
+    command: python -m streamlit run app.py --server.address 0.0.0.0 --server.port 8521
+    environment:
+      CUSTOMER_SERVICE_API_URL: http://api:8520
+    ports:
+      - "127.0.0.1:${CUSTOMER_UI_PORT:-8521}:8521"
+    depends_on:
+      api:
+        condition: service_healthy

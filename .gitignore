@@ -57,3 +57,9 @@ Thumbs.db
 # Local caches and secrets
 .cache/
 .streamlit/secrets.toml
+
+# Persistent runtime state for the customer service and writing projects
+/02_customer_service/storage/
+/03_multi_agent_collaboration/storage/
+/Werewolf_Game/storage/
+/Werewolf_Game_AutoGen/storage/
