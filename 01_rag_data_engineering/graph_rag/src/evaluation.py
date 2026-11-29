@@ -6,13 +6,30 @@ from collections import Counter
 
 
 def answer_tokens(text):
-    """按 HotpotQA 官方评估顺序处理小写、ASCII 标点、英文冠词和空白。"""
+    """
+    将英文答案规范化为用于比较的 token
+
+    Params:
+        text: 模型短答案或标注答案
+
+    Returns:
+        依次处理大小写、ASCII 标点、冠词和空白后的词列表
+    """
     text = text.lower().translate(str.maketrans("", "", string.punctuation))
     return re.sub(r"\b(a|an|the)\b", " ", text).split()
 
 
 def answer_scores(prediction, gold):
-    """返回标准短答案 EM 和按 token 交集计算的 F1。"""
+    """
+    比较规范化后的答案是否完全一致，并计算重合词的 F1
+
+    Params:
+        prediction: 模型生成的短答案
+        gold: 数据集标注答案
+
+    Returns:
+        (精确匹配 EM, 词级 F1)，yes、no 或 noanswer 与对方不相等时 F1 为零
+    """
     p, g = answer_tokens(prediction), answer_tokens(gold)
     exact = float(p == g)
     if p != g and any(tokens in (["yes"], ["no"], ["noanswer"]) for tokens in (p, g)):
@@ -22,7 +39,19 @@ def answer_scores(prediction, gold):
 
 
 def evidence_scores(evidence, facts):
-    """只在正确文章内匹配标注原句，每个标注句须完整出现于一个已装入的片段。"""
+    """
+    核对正确文章中的标注原句是否进入本组证据
+
+    Params:
+        evidence: 已打包或实际被引用的片段记录
+        facts: 题目标注的文章标题、原句下标和句子文本
+
+    Description:
+        折叠空白后，每个原句须在同一篇文章的单个片段内完整出现
+
+    Returns:
+        both_articles、all_facts、fact_recall 以及已覆盖的标题与句子下标 covered
+    """
     by_title = {}
     for item in evidence:
         by_title.setdefault(item["title"], []).append(item["text"])
@@ -46,7 +75,16 @@ MODES = ("hybrid", "graph")
 
 
 def grade(case, outputs):
-    """模型回答完成后才核对 gold，分别评分上下文和回答实际引用的证据。"""
+    """
+    在模型完成问答后，分别评估答案、全部上下文和引用子集
+
+    Params:
+        case: 含标准答案及 supporting_facts 的题目
+        outputs: 两组查询结果，评分写入各组的 score 字段
+
+    Returns:
+        原题字段和带评分的 outputs，可作为报告中的一行
+    """
     for row in outputs.values():
         g = row["generation"]
         em, f1 = answer_scores(g["answer"], case["answer"])
@@ -63,7 +101,15 @@ def grade(case, outputs):
 
 
 def summarize(rows):
-    """对配对样本按题宏平均，各组始终使用相同题数。"""
+    """
+    汇总配对实验中两组在同一批题目上的表现
+
+    Params:
+        rows: 已评分且非空的逐题记录
+
+    Returns:
+        分别以 hybrid、graph 为键的指标字典，各项指标按题取平均
+    """
     summary = {}
     for mode in MODES:
         scores = [row["outputs"][mode]["score"] for row in rows]

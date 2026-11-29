@@ -8,15 +8,23 @@ from statistics import mean
 
 from llama_index.core.schema import TextNode
 
-from src.config import EXPERIMENT, digest
+from src.config import EXPERIMENT
 from src.evaluation import retrieval_metrics
 from src.retrieval import RetrievalHit
 from src.service import pack_evidence
-from src.pipeline import token_count
+from src.utils import digest, token_count
 
 
 def summarize(path):
-    """从逐题报告重新计算预算内的证据覆盖与平均 token 数。"""
+    """
+    从逐题报告重新计算预算内的证据覆盖与平均 token 数
+
+    Params:
+        path: 含逐题命中记录的评估报告路径
+
+    Returns:
+        各模式有证据标注的题数、预算内覆盖全部必要证据的题数和平均证据 token 数
+    """
     report = json.loads(path.read_text())
     cases = [json.loads(s) for s in (EXPERIMENT / 'evaluation/questions.jsonl').read_text().splitlines() if s]
     if digest(cases) != report['evaluation_fingerprint']:

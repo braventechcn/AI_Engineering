@@ -24,7 +24,15 @@ PARSER_VERSION = 3
 
 
 def normalize(text):
-    """清理排版空白，保留英文词间空格。"""
+    """
+    清理排版空白，保留英文词间空格
+
+    Params:
+        text: 本次处理的输入文本
+
+    Returns:
+        清理不可见字符和汉字间排版空格后的文本
+    """
     text = text.replace("\u00a0", " ").replace("\u200b", "")
     # PDF 排版会在汉字之间插入空格；保留英文单词之间的分隔。
     text = re.sub(r"(?<=[\u4e00-\u9fff]) +(?=[\u4e00-\u9fff])", "", text)
@@ -32,7 +40,16 @@ def normalize(text):
 
 
 def source_files(root, *, allow_empty=False):
-    """枚举可读取的源文件，跳过隐藏目录、锁文件和符号链接，并按路径排序。"""
+    """
+    枚举可读取的源文件，跳过隐藏目录、锁文件和符号链接，并按路径排序
+
+    Params:
+        root: 要检查的根目录
+        allow_empty: 是否允许返回空语料结果
+
+    Returns:
+        排序后的源文件 Path 列表
+    """
     root = Path(root).resolve()
     if not root.is_dir():
         raise ValueError("数据目录不存在")
@@ -45,14 +62,31 @@ def source_files(root, *, allow_empty=False):
 
 
 def fingerprints(root, *, allow_empty=False):
-    """计算各源文件内容的 SHA-256，以相对路径为键检测增删改。"""
+    """
+    计算各源文件内容的 SHA-256，以相对路径为键检测增删改
+
+    Params:
+        root: 要检查的根目录
+        allow_empty: 是否允许返回空语料结果
+
+    Returns:
+        相对文件路径到原始文件字节 SHA-256 的映射
+    """
     root = Path(root).resolve()
     return {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
             for p in source_files(root, allow_empty=allow_empty)}
 
 
 def table_records(rows):
-    """将内嵌表格转换为带行号的字段记录，两列问答表保留首条问答。"""
+    """
+    将内嵌表格转换为带行号的字段记录，两列问答表保留首条问答
+
+    Params:
+        rows: 按原始顺序排列的单元格行
+
+    Returns:
+        (表内序号, 字段文本) 列表，两列无表头问答从第一条开始计数
+    """
     if not rows:
         return []
     headers = [normalize(str(x or "").replace("\n", "")) for x in rows[0]]
@@ -71,7 +105,17 @@ def table_records(rows):
 
 
 def _documents_from_blocks(path, blocks, extra_info):
-    """将章节和表格行转为 Document，保留可复现的 ID、定位信息与调用方元数据。"""
+    """
+    将章节和表格行转为 Document，保留可复现的 ID、定位信息与调用方元数据
+
+    Params:
+        path: 本次操作的文件路径
+        blocks: 按原文顺序排列的类型、章节、位置、正文和页码五元组
+        extra_info: 附加到各条 Document 的来源等元数据
+
+    Returns:
+        按块顺序生成的 Document 列表，每项携带独立的定位信息
+    """
     title = re.sub(r"^\d+_", "", path.stem)
     all_text = "\n".join(b[3] for b in blocks)
     url = re.search(r"https://consumer\.huawei\.com/[^\s）)]+", all_text)
@@ -112,17 +156,35 @@ def _documents_from_blocks(path, blocks, extra_info):
 
 
 class MarkdownLoader(BaseReader):
-    """按 Markdown 标题和表格行解析，保留原始行位置。"""
+    """
+    将 Markdown 文件中的正文和表格记录读成可独立引用的 Document
+
+    每份 Document 都保留最近的标题，正文用原文行号范围定位，表格记录用表格起始行和记录序号定位
+    例如同一标题下依次出现一段说明、一张有两条数据的表和一段补充说明，会依次得到四份 Document
+    """
 
     def load_data(self, file: Path, extra_info: dict | None = None) -> list[Document]:
-        """按 Markdown 标题和表格行解析，保留原始行位置。 extra_info 会附加到每条记录。"""
+        """
+        顺序扫描一个 Markdown 文件，按原文顺序返回解析得到的 Document 列表
+
+        Params:
+            file: Markdown 文件路径，支持 UTF-8 及带 BOM 的 UTF-8
+            extra_info: 附加到每份 Document 的元数据，例如 {"source": "手册/功能.md"}
+
+        Description:
+            遇到标题或表格时保存前一段正文，表格按行保留列名和值
+            metadata["kind"] 区分 text 和 table，metadata["locator"] 标记原文位置，整份文件没有有效内容时抛出 ValueError
+
+        Returns:
+            按读取顺序排列的 Document 列表，可交给 split_documents 逐条切分
+        """
         path = Path(file)
         lines = path.read_text(encoding="utf-8-sig").splitlines()
         section, buffer, start = "正文", [], 1
         blocks = []
 
         def flush():
-            """将累计正文写入当前章节，并清空缓冲区以便继续读取。"""
+            """将已累计的正文合成一个块，清空缓冲区以便继续收集后面的正文"""
             if buffer:
                 blocks.append(("text", section, f"行 {start}-{i}", "\n".join(buffer), None))
                 buffer.clear()
@@ -154,7 +216,8 @@ class MarkdownLoader(BaseReader):
 
 
 class DOCXLoader(BaseReader):
-    """按章节组织 Word 正文，为内嵌表格的每条记录保留列名与位置。
+    """
+    按章节组织 Word 正文，为内嵌表格的每条记录保留列名与位置
 
     LlamaIndex 的 DocxReader 用 docx2txt 将段落和单元格展开为整篇文本。
     规格问答需要单独检索表格行，因此在读取 Word 表格对象时将列名与值配对，
@@ -163,14 +226,28 @@ class DOCXLoader(BaseReader):
     """
 
     def load_data(self, file: Path, extra_info: dict | None = None) -> list[Document]:
-        """按 Word 正文顺序读取段落和表格，以块序号定位。 extra_info 会附加到每条记录。"""
+        """
+        按 Word 正文顺序读取段落和表格，以块序号定位
+
+        Params:
+            file: 本次要读取的源文件路径
+            extra_info: 附加到各条 Document 的来源等元数据
+
+        Returns:
+            按读取顺序排列的 Document 列表，可交给 split_documents 逐条切分
+        """
         path = Path(file)
         doc = WordDocument(path)
         section, buffer, start = "正文", [], 1
         blocks = []
 
         def flush(end):
-            """将累计正文写入当前章节，并清空缓冲区以便继续读取。"""
+            """
+            将累计正文写入当前章节，并清空缓冲区以便继续读取
+
+            Params:
+                end: 本段在 Word 正文中的结束位置
+            """
             if buffer:
                 blocks.append(("text", section, f"块 {start}-{end}", "\n".join(buffer), None))
                 buffer.clear()
@@ -191,7 +268,8 @@ class DOCXLoader(BaseReader):
 
 
 class PDFLoader(BaseReader):
-    """从文本型 PDF 提取可按页引用的正文和可按行引用的规格记录。
+    """
+    从文本型 PDF 提取可按页引用的正文和可按行引用的规格记录
 
     LlamaIndex 的 PDFReader 默认按页提取文本，表头和多行规格共享同一段页文本。
     为使一条规格离开该页后仍能区分大小、字数和页数，用表格几何边界恢复列名与值，
@@ -200,7 +278,16 @@ class PDFLoader(BaseReader):
     """
 
     def load_data(self, file: Path, extra_info: dict | None = None) -> list[Document]:
-        """读取 PDF 文本层和带边框表格，以物理页码定位。 extra_info 会附加到每条记录。"""
+        """
+        读取 PDF 文本层和带边框表格，以物理页码定位
+
+        Params:
+            file: 本次要读取的源文件路径
+            extra_info: 附加到各条 Document 的来源等元数据
+
+        Returns:
+            按读取顺序排列的 Document 列表，可交给 split_documents 逐条切分
+        """
         path = Path(file)
         blocks = []
         section = "正文"
@@ -245,7 +332,18 @@ class PDFLoader(BaseReader):
 
 
 def _sheet_records(rows, path, sheet, extra_info):
-    """将首个非空行作为表头，将后续逻辑记录转为带工作表和行号的 Document。"""
+    """
+    将首个非空行作为表头，将后续逻辑记录转为带工作表和行号的 Document
+
+    Params:
+        rows: 按原始顺序排列的单元格行
+        path: 本次操作的文件路径
+        sheet: 工作表或逻辑表名称
+        extra_info: 附加到各条 Document 的来源等元数据
+
+    Yields:
+        每次产生一份 Document，正文为这一行的列名和值，metadata 记录来源与行号
+    """
     source = (extra_info or {}).get("source", path.name)
     headers = None
     for number, cells in enumerate(rows, 1):
@@ -279,7 +377,16 @@ class CSVLoader(BaseReader):
     """读取 UTF-8 CSV，保留引号内的换行。"""
 
     def load_data(self, file: Path, extra_info: dict | None = None) -> list[Document]:
-        """返回每条 CSV 逻辑记录，编码、字段数量或引号格式错误时报告源文件。"""
+        """
+        返回每条 CSV 逻辑记录，编码、字段数量或引号格式错误时报告源文件
+
+        Params:
+            file: 本次要读取的源文件路径
+            extra_info: 附加到各条 Document 的来源等元数据
+
+        Returns:
+            按读取顺序排列的 Document 列表，可交给 split_documents 逐条切分
+        """
         path = Path(file)
         try:
             with path.open(encoding="utf-8-sig", newline="") as stream:
@@ -295,7 +402,16 @@ class XLSXLoader(BaseReader):
     """逐工作表读取 XLSX，保留公式表达式和单元格中的换行。"""
 
     def load_data(self, file: Path, extra_info: dict | None = None) -> list[Document]:
-        """返回带工作表名称和实际行号的记录，空工作表自动跳过。"""
+        """
+        返回带工作表名称和实际行号的记录，空工作表自动跳过
+
+        Params:
+            file: 本次要读取的源文件路径
+            extra_info: 附加到各条 Document 的来源等元数据
+
+        Returns:
+            按读取顺序排列的 Document 列表，可交给 split_documents 逐条切分
+        """
         path = Path(file)
         try:
             book = load_workbook(path, read_only=True, data_only=False)
@@ -318,14 +434,25 @@ FILE_LOADERS = {
 
 
 class DirectoryLoader(BaseReader):
-    """按扩展名选择文件加载器，并使用相对路径标识每个来源。"""
+    """按扩展名选择文件加载器，并使用相对路径标识每个来源"""
 
     def load_data(self, directory: Path, extra_info: dict | None = None) -> list[Document]:
-        """按路径顺序读取目录，将调用方元数据一并传给文件加载器。"""
+        """
+        按路径顺序读取目录，将调用方元数据和相对来源路径传给各格式的读取器
+
+        Params:
+            directory: 输入目录
+            extra_info: 附加到各条 Document 的来源等元数据
+
+        Returns:
+            按读取顺序排列的 Document 列表，可交给 split_documents 逐条切分
+        """
         root = Path(directory).resolve()
         documents = []
+        # Step 1  按稳定顺序枚举支持的文件，使用相对路径标识来源
         for path in source_files(root):
             loader = FILE_LOADERS[path.suffix.lower()]
             metadata = {**(extra_info or {}), "source": path.relative_to(root).as_posix()}
+            # Step 2  展开每个文件的正文段与表格记录，按读取顺序交给切分器
             documents.extend(loader.load_data(path, extra_info=metadata))
         return documents

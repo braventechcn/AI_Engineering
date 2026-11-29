@@ -6,7 +6,7 @@ from pathlib import Path
 from openpyxl import Workbook
 from llama_index.core.embeddings import MockEmbedding
 from src.loaders import DirectoryLoader
-from src.pipeline import build_index
+from src.pipeline import Pipeline
 from src.retrieval import HybridRetriever
 from src.service import pack_evidence
 from src.evaluation import raw_metrics, retrieval_metrics
@@ -35,11 +35,12 @@ class MixedCorpusTests(unittest.TestCase):
             self.assertTrue(any(d.metadata['locator']=='规格 / 行 2' for d in docs))
             self.assertTrue(any('001' in d.text for d in docs))
             model = MockEmbedding(embed_dim=8)
-            build_index(data,index,model,{'model':'test'})
+            pipeline = Pipeline(data, index)
+            pipeline.build_index(model,{'model':'test'})
             result = HybridRetriever(index,data).retrieve('蓝鲸套餐','bm25',1,5)
             self.assertEqual(result[0].node.metadata['source'],'套餐.csv')
             (data/'套餐.csv').unlink()
-            updated = build_index(data,index,model,{'model':'test'})
+            updated = pipeline.build_index(model,{'model':'test'})
             self.assertEqual(updated['deleted'],['套餐.csv'])
             self.assertEqual(updated['embedded'],0)
 
@@ -50,7 +51,7 @@ class MixedCorpusTests(unittest.TestCase):
             data.mkdir()
             (data/'指南.md').write_text('# 指南\n## 安装\n蓝鲸组件安装\n## 条件\n北斗芯片可用')
             (data/'other.md').write_text('# 独立规则\n其他规则')
-            build_index(data, index, MockEmbedding(embed_dim=8), {'model':'test'})
+            Pipeline(data, index).build_index(MockEmbedding(embed_dim=8), {'model':'test'})
             retriever = HybridRetriever(index, data)
             hits = retriever.retrieve('蓝鲸', 'bm25', 1, 3)
             self.assertEqual(len(hits), 1)

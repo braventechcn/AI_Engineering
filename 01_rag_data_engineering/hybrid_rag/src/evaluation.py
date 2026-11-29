@@ -1,28 +1,41 @@
 """使用固定原文证据评估检索；答案检查是可解释的规则检查，不冒充语义评分。"""
 
 import json
-import re
 import time
 from datetime import datetime, timezone
 
-from .config import EXPERIMENT, digest, make_llm, model_config
+from .config import EXPERIMENT, make_llm, model_config
 from .retrieval import DashScopeReranker
 from .service import SYSTEM, answer
-
-
-def canonical(text):
-    """规范化大小写和标点，供原文证据和答案要点进行短语匹配。"""
-    return re.sub(r"[\W_]+", "", text.lower())
+from .utils import canonical, digest
 
 
 def matches(node, gold):
-    """检查单个节点的来源及正文是否覆盖一组标注短语。"""
+    """
+    检查单个节点的来源及正文是否覆盖一组标注短语
+
+    Params:
+        node: 待核对的检索节点
+        gold: 包含 source 和 contains 的一条标注
+
+    Returns:
+        来源相符且所需短语都在同一节点时为 True
+    """
     return node.metadata['source'] == gold['source'] and all(
         canonical(s) in canonical(node.text) for s in gold['contains'])
 
 
 def read_cases(path, nodes):
-    """读取 JSONL 题集，验证问题 ID、预期状态及证据是否存在于当前语料。"""
+    """
+    读取 JSONL 题集，验证问题 ID、预期状态及证据是否存在于当前语料
+
+    Params:
+        path: 本次操作的文件路径
+        nodes: 当前索引的节点列表
+
+    Returns:
+        按 JSONL 原始顺序排列的题目列表
+    """
     cases = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
     if not cases or len({c['id'] for c in cases}) != len(cases):
         raise ValueError("评估集为空或问题 ID 重复")
@@ -41,7 +54,16 @@ def read_cases(path, nodes):
 
 
 def retrieval_metrics(hits, evidence):
-    """按来源和必要证据组计算命中、覆盖及首个相关片段的倒数排名。"""
+    """
+    按来源和必要证据组计算命中、覆盖及首个相关片段的倒数排名
+
+    Params:
+        hits: 按相关性排序的 RetrievalHit 列表
+        evidence: 题目要求覆盖的证据组，组内可有多个等价来源
+
+    Returns:
+        命中、证据覆盖和倒数排名指标，无标注证据时返回 None
+    """
     if not evidence:
         return None
     found = [any(all(any(hit.node.metadata['source'] == gold['source'] and
@@ -54,7 +76,16 @@ def retrieval_metrics(hits, evidence):
 
 
 def raw_metrics(hits, evidence):
-    """按原始索引片段计召回，单独衡量邻节扩展带来的证据覆盖。"""
+    """
+    按原始索引片段计召回，单独衡量邻节扩展带来的证据覆盖
+
+    Params:
+        hits: 按相关性排序的 RetrievalHit 列表
+        evidence: 题目要求覆盖的证据组，组内可有多个等价来源
+
+    Returns:
+        仅按原始匹配文本计算的检索指标
+    """
     from .retrieval import RetrievalHit
     original = []
     for h in hits:
@@ -65,8 +96,25 @@ def raw_metrics(hits, evidence):
 
 def evaluate(retriever, cases, modes, top_k=5, candidate_k=20, llm=None, budget=4096,
              llm_identity=None, progress=None):
-    """用同一题集比较检索模式，按需生成回答，返回逐题证据、指标和运行配置。"""
+    """
+    用同一题集比较检索模式，按需生成回答，返回逐题证据、指标和运行配置
+
+    Params:
+        retriever: 绑定到一个索引版本的检索器
+        cases: 经过校验的问题与标注列表
+        modes: 本次要对照的检索方式列表
+        top_k: 最终返回的片段数量上限
+        candidate_k: 每条召回通道的候选数量上限，至少为 top_k
+        llm: 用于生成带引用回答的聊天客户端
+        budget: 编号证据文本的 token 预算
+        llm_identity: 写入评估报告的生成模型标识
+        progress: 每题结束时接收题目 ID 的可选回调
+
+    Returns:
+        带有版本、配置、按模式汇总和逐题结果的报告
+    """
     rows = []
+    # Step 1  用同一题目逐个运行所选模式，记录原始和扩展命中
     for case in cases:
         for mode in modes:
             start = time.perf_counter()
@@ -99,6 +147,7 @@ def evaluate(retriever, cases, modes, top_k=5, candidate_k=20, llm=None, budget=
             rows.append(row)
         if progress:
             progress(case['id'])
+    # Step 2  按模式汇总指标，保留版本与题集指纹供复核
     summary = {}
     for mode in modes:
         selected = [r for r in rows if r['mode'] == mode]
@@ -120,7 +169,21 @@ def evaluate(retriever, cases, modes, top_k=5, candidate_k=20, llm=None, budget=
 
 
 def evaluate_service(service, modes, top_k, candidate_k, context_budget, generate, llm_provider):
-    """在当前问答服务使用的索引上评估多种检索方式。"""
+    """
+    在当前问答服务使用的索引上评估多种检索方式
+
+    Params:
+        service: 当前已发布的问答服务
+        modes: 本次要对照的检索方式列表
+        top_k: 最终返回的片段数量上限
+        candidate_k: 每条召回通道的候选数量上限，至少为 top_k
+        context_budget: 编号、来源和证据正文合计可用的 token 数
+        generate: 是否根据选中的证据调用回答模型
+        llm_provider: 回答模型渠道，未指定时沿用配置
+
+    Returns:
+        包含检索与可选回答评估结果以及重排模型名的报告
+    """
     retriever = service.copy_retriever_for_evaluation()
     retriever.reranker = (
         DashScopeReranker() if any(m.endswith("_rerank") for m in modes) else None

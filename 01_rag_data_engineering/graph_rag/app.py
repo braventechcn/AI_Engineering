@@ -20,7 +20,12 @@ METHODS = {"hybrid": "混合检索", "graph": "混合检索 + 图扩展"}
 
 
 def render_paths(paths):
-    """用原边的主语和宾语画出路径，同时标明查询从哪端开始。"""
+    """
+    展示每次扩展的起点、目标、关系方向与原句
+
+    Params:
+        paths: 图组为本题产生的遍历路径
+    """
     if not paths:
         st.info("本题没有可用的邻居扩展，图组沿用混合检索排名。")
         return
@@ -39,7 +44,12 @@ def render_paths(paths):
 
 
 def show_outputs(outputs):
-    """并排对照答案与实际引用，展示取回邻居的依据和混合候选的原始名次。"""
+    """
+    并排显示混合组、图组的答案及实际送入模型的证据
+
+    Params:
+        outputs: query 返回的 hybrid、graph 两组记录
+    """
     cols = st.columns(2)
     for col, (mode, label) in zip(cols, METHODS.items(), strict=True):
         row = outputs[mode]
@@ -80,7 +90,12 @@ def show_outputs(outputs):
 
 
 def review(rows):
-    """按证据覆盖的配对变化筛题，默认展示场馆地点的完整两跳。"""
+    """
+    按图扩展前后是否找齐标注句筛题，并复查逐题证据
+
+    Params:
+        rows: 评估报告中的逐题记录
+    """
     filters = ["全部问题", "图扩展补齐", "图扩展丢失", "两组均未找齐"]
     selected = st.pills("筛选证据变化", filters, default=filters[0], required=True)
     filtered = []
@@ -124,7 +139,12 @@ def review(rows):
 
 
 def summary(report):
-    """根据实测报告展示总体与新增题组的检索覆盖和答案指标。"""
+    """
+    展示全部题目或新增题目的指标，并列出产生这些结果的模型与预算
+
+    Params:
+        report: 含 summary、new_only、settings 和 rows 的评估报告
+    """
     group = st.radio("评估范围", ["全部问题", "仅新增问题"], horizontal=True)
     results = report["summary"] if group == "全部问题" else report["new_only"]
     count = len(report["rows"]) if group == "全部问题" else report["group_sizes"]["new"]
@@ -153,7 +173,7 @@ def summary(report):
 
 
 def live():
-    """从 FastAPI 查询索引状态和双路回答，显示每次请求实际使用的版本。"""
+    """向查询接口发送自定义问题，保留最近一次成功的双组结果"""
     state = ui.status(API)
     if state is None:
         return

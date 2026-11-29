@@ -10,7 +10,12 @@ from .service import GraphQAService
 
 
 def main():
-    """从模块入口运行单题或完整评估，完成后原子写入完整对照报告。"""
+    """
+    从命令行复查已有报告、查询单题或运行整份配对评估
+
+    Description:
+        --inspect 只读取报告，--question 在同一服务上运行两组问答，两者均省略时才并发评估并保存汇总
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--question", help="实时查询一道自定义问题")
@@ -19,6 +24,7 @@ def main():
     )
     parser.add_argument("--workers", type=int, default=3, choices=range(1, 9))
     args = parser.parse_args()
+    # Step 1  离线复查直接读取报告，跳过索引与模型初始化
     if args.inspect:
         if not REPORT.is_file():
             parser.error("尚无评估报告，请先运行完整评估")
@@ -28,10 +34,12 @@ def main():
             parser.error(f"报告中没有此题 ID: {args.inspect}")
         print(json.dumps(case, ensure_ascii=False, indent=2))
         return
+    # Step 2  建立版本一致的服务，单题查询完成后即可返回
     service = GraphQAService.from_corpus()
     if args.question:
         print(json.dumps(service.query(args.question), ensure_ascii=False, indent=2))
         return
+    # Step 3  逐题运行两组问答，再与标注对照并汇总报告
     cases = [
         json.loads(s) for s in (DATA / "evaluation.jsonl").read_text().splitlines()
     ]

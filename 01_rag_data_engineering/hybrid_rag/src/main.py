@@ -10,13 +10,19 @@ from openai import APIError
 
 from .config import INDEX_DIR, REPORTS, DATA, EXPERIMENT, make_embedding, make_llm, model_config
 from .evaluation import evaluate, read_cases
-from .pipeline import build_index, inspect_documents, write_json
+from .pipeline import Pipeline
+from .utils import write_json
 from .retrieval import MODES, DashScopeReranker, HybridRetriever
 from .service import HybridQAService
 
 
 def parser():
-    """定义检查、建库、查询和评估子命令及其默认路径。"""
+    """
+    定义检查、建库、查询和评估子命令及其默认路径
+
+    Returns:
+        配置好四种子命令的 ArgumentParser
+    """
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest='command', required=True)
     for name in ('inspect', 'build', 'query', 'evaluate'):
@@ -48,34 +54,48 @@ def parser():
     return p
 
 
-def save(path, result):
-    """创建输出目录并将命令结果写为 UTF-8 JSON。"""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    write_json(path, result)
-
-
 def main(argv=None):
-    """执行选定子命令，成功时返回 0，已处理的输入或服务错误返回 1。"""
+    """
+    解析命令行并执行检查、建库、查询或评估
+
+    Params:
+        argv: 命令行参数序列，省略时读取当前进程的参数
+
+    Returns:
+        成功时返回 0，已处理的运行错误返回非零退出码
+    """
+    # Step 1  解析子命令，为需要持久化索引的命令补齐默认目录
     args = parser().parse_args(argv)
     if hasattr(args, "index_dir") and args.index_dir is None:
         args.index_dir = INDEX_DIR
+
+    # 终端标准输出保留给 JSON 结果，限制第三方客户端日志的详细程度
     logging.basicConfig(level=logging.WARNING)
     for name in ('httpx', 'httpx2', 'httpcore', 'openai'):
         logging.getLogger(name).setLevel(logging.ERROR)
+
     try:
+        # Step 2  按子命令选择入口，inspect 和 build 分别调用同一个 Pipeline 的不同方法
+        pipeline = Pipeline(args.data_dir, getattr(args, "index_dir", INDEX_DIR))
+
+        # inspect 返回解析预览，完整节点写入报告，终端只打印摘要
         if args.command == 'inspect':
-            preview = inspect_documents(args.data_dir, args.chunk_size, args.overlap)
-            save(args.output, preview)
+            preview = pipeline.inspect_documents(args.chunk_size, args.overlap)
+            write_json(args.output, preview)
             result = {**preview['summary'], 'output': str(args.output)}
+
+        # build 自行检查已有版本，需要建库时再读取和切分语料
         elif args.command == 'build':
             config = model_config(embedding=True)
-            result = build_index(args.data_dir, args.index_dir, make_embedding(config), config.identity,
+            result = pipeline.build_index(make_embedding(config), config.identity,
                                  args.chunk_size, args.overlap, args.rebuild)
+        # 查询和评估读取同一类索引快照，纯 BM25 路径可跳过向量客户端
         else:
             if not 1 <= args.top_k <= args.candidate_k <= 100:
                 raise ValueError('需满足 1 <= top_k <= candidate_k <= 100')
             modes = [args.mode] if args.command == 'query' else args.modes
             config = model_config(embedding=True) if any(m != 'bm25' for m in modes) else None
+
             retriever = HybridRetriever(args.index_dir, args.data_dir, make_embedding(config) if config else None,
                                   config.identity if config else None,
                                   DashScopeReranker() if any(m.endswith("_rerank") for m in modes) else None)
@@ -86,7 +106,7 @@ def main(argv=None):
                                         generate=not args.retrieve_only)
                 result = {'question': args.question, 'revision': service.settings['index_revision'], **outputs}
                 if args.output:
-                    save(args.output, result)
+                    write_json(args.output, result)
             else:
                 cases = read_cases(args.cases, retriever.nodes)
                 llm_config = model_config() if args.with_answers else None
@@ -95,8 +115,9 @@ def main(argv=None):
                                   llm_config.identity if llm_config else None,
                                   progress=lambda case_id: print(f'完成 {case_id}', file=sys.stderr, flush=True))
                 report["rerank_model"] = retriever.reranker.model if retriever.reranker else None
-                save(args.output, report)
+                write_json(args.output, report)
                 result = {'summary': report['summary'], 'output': str(args.output)}
+        # Step 3  统一输出本次操作的结果，命令退出码供脚本判断是否成功
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
     except APIError as exc:

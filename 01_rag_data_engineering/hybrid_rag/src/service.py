@@ -8,15 +8,21 @@ from threading import Lock
 from llama_index.core.llms import ChatMessage
 
 from .config import make_embedding, make_llm, model_config
-from .pipeline import build_index, current_revision, token_count
+from .pipeline import Pipeline
+from .utils import token_count
 from .retrieval import DashScopeReranker, HybridRetriever
 
 
 class HybridQAService:
-    """一次发布对应一个索引版本，并按查询选择检索方式和回答渠道。"""
+    """在同一个已发布版本上协调检索与回答，供命令行、HTTP 查询及评估共用"""
 
     def __init__(self, retriever):
-        """绑定已载入的索引，命令行与 HTTP 使用同一个查询入口。"""
+        """
+        绑定已载入的索引，命令行与 HTTP 使用同一个查询入口
+
+        Params:
+            retriever: 绑定到一个索引版本的检索器
+        """
         self.retriever = retriever
         self.indexed_files = retriever.manifest["files"]
         self._retrieval_lock = Lock()
@@ -36,12 +42,26 @@ class HybridQAService:
         embedding_provider=None,
         rebuild=False,
     ):
-        """启动与自动更新沿用上次发布的切分与向量渠道；显式更改配置时重建。"""
+        """
+        启动与自动更新沿用上次发布的切分与向量渠道，显式更改配置时重建
+
+        Params:
+            corpus: 知识库的源文件目录
+            storage: 保存知识库索引的父目录
+            chunk_size: 每个节点的 token 预算，包含标题和适用条件
+            overlap: 同一文档内相邻片段可重复的 token 数上限
+            embedding_provider: 建库或复用索引时选择的向量模型渠道
+            rebuild: 是否显式重新计算全部节点向量
+
+        Returns:
+            绑定到构建或复用版本的 HybridQAService
+        """
         index = storage / "knowledge_base"
+        pipeline = Pipeline(corpus, index)
         spec = {}
         if (index / "CURRENT").exists():
             try:
-                manifest = current_revision(index) / "manifest.json"
+                manifest = pipeline.current_revision() / "manifest.json"
                 spec = json.loads(manifest.read_text())["spec"]
             except (ValueError, OSError, KeyError):
                 if not rebuild:
@@ -54,7 +74,7 @@ class HybridQAService:
         size = spec.get("chunk_size", 512) if chunk_size is None else chunk_size
         padding = spec.get("overlap", 64) if overlap is None else overlap
         embedding = make_embedding(config)
-        build_index(corpus, index, embedding, config.identity, size, padding, rebuild)
+        pipeline.build_index(embedding, config.identity, size, padding, rebuild)
         return cls(HybridRetriever(index, corpus, embedding, config.identity))
 
     def query(
@@ -67,14 +87,30 @@ class HybridQAService:
         generate=True,
         llm_provider=None,
     ):
-        """保留各通道排名，可仅检索或生成带片段引用的回答。"""
+        """
+        将问题交给选定的检索通道，并按需根据命中片段生成带引用的回答
+
+        Params:
+            question: 用户输入的原始问题
+            mode: 检索方式，带 _rerank 后缀时增加模型重排
+            top_k: 最终返回的片段数量上限
+            candidate_k: 每条召回通道的候选数量上限，至少为 top_k
+            context_budget: 编号、来源和证据正文合计可用的 token 数
+            generate: 是否根据选中的证据调用回答模型
+            llm_provider: 回答模型渠道，未指定时沿用配置
+
+        Returns:
+            包含 mode 和 hits 的结果，启用生成时附带 generation
+        """
         with self._retrieval_lock:
             if mode.endswith("_rerank") and self.retriever.reranker is None:
                 self.retriever.reranker = DashScopeReranker()
+            # Step 1  在当前索引版本完成召回与排序
             hits = self.retriever.retrieve(question, mode, top_k, candidate_k)
             cache = self.retriever.query_vectors
             if len(cache) > 512:
                 del cache[next(iter(cache))]
+        # Step 2  保存检索记录；需要生成时继续组织证据
         output = {"mode": mode, "hits": [h.record() for h in hits]}
         if generate:
             llm = make_llm(model_config(provider=llm_provider))
@@ -82,7 +118,12 @@ class HybridQAService:
         return output
 
     def copy_retriever_for_evaluation(self):
-        """复用已发布的索引，为一次评估分配独立的查询缓存和重排客户端。"""
+        """
+        复用已发布的索引，为一次评估分配独立的查询缓存和重排客户端
+
+        Returns:
+            共享索引并独立维护查询向量缓存的检索器副本
+        """
         with self._retrieval_lock:
             retriever = copy(self.retriever)
         retriever.query_vectors = {}
@@ -91,7 +132,19 @@ class HybridQAService:
 
 
 def pack_evidence(hits, budget=4096):
-    """按排名去重并装入完整片段，返回编号证据文本和编号对应的命中列表。"""
+    """
+    按排名去重并装入完整片段，返回编号证据文本和编号对应的命中列表
+
+    Params:
+        hits: 按相关性排序的 RetrievalHit 列表
+        budget: 编号证据文本的 token 预算
+
+    Description:
+        同一来源的相同正文只选一次，超出剩余预算的块跳过，后续较短证据仍有机会入选
+
+    Returns:
+        (编号证据文本, 入选命中列表)，编号从 1 开始
+    """
     if budget < 64:
         raise ValueError("证据预算不能小于 64 tokens")
     selected, blocks, seen, used = [], [], set(), 0
@@ -131,7 +184,16 @@ insufficient 和 clarify 可以不引用；引用必须真实存在。不要声�
 
 
 def parse_answer(text, evidence_count):
-    """校验模型协议；编号检查不替代对引用内容的语义核查。"""
+    """
+    解析回答 JSON，检查状态、正文和引用编号是否符合约定
+
+    Params:
+        text: 聊天模型返回的 JSON 文本
+        evidence_count: 本次实际放进提示词的证据条数
+
+    Returns:
+        通过校验的 status、answer 和 citations 字典
+    """
     text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
     try:
         result = json.loads(text)
@@ -162,7 +224,22 @@ def parse_answer(text, evidence_count):
 
 
 def answer(llm, question, hits, budget=4096):
-    """根据预算内的证据生成回答，校验状态与引用；协议失败时允许模型修正一次。"""
+    """
+    根据预算内的证据生成回答，校验状态与引用，协议失败时允许模型修正一次
+
+    Params:
+        llm: 用于生成带引用回答的聊天客户端
+        question: 用户输入的原始问题
+        hits: 按相关性排序的 RetrievalHit 列表
+        budget: 编号证据文本的 token 预算
+
+    Description:
+        没有入选证据时直接返回 insufficient，模型输出格式有误时最多再请求一次
+
+    Returns:
+        包含回答状态、正文、引用编号、入选证据和生成尝试次数的字典
+    """
+    # Step 1  按预算选取证据，建立从编号到命中的映射
     evidence, selected = pack_evidence(hits, budget)
     if not selected:
         return {
@@ -172,12 +249,14 @@ def answer(llm, question, hits, budget=4096):
             "evidence": [],
             "generation_attempts": 0,
         }
+    # Step 2  将实际选中的证据和问题组成提示词
     messages = [
         ChatMessage(role="system", content=SYSTEM),
         ChatMessage(
             role="user", content=f"证据开始\n{evidence}\n证据结束\n问题：{question}"
         ),
     ]
+    # Step 3  调用模型并校验回答，协议错误时允许修正一次
     for attempt in range(2):
         response = llm.chat(messages)
         text = response.message.content or ""

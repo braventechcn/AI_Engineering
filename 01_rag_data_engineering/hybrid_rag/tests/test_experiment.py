@@ -14,7 +14,8 @@ from llama_index.core.schema import TextNode
 from src.config import DATA, EXPERIMENT, ModelConfig
 from src.evaluation import matches, read_cases, retrieval_metrics
 from src.loaders import DirectoryLoader, table_records
-from src.pipeline import build_index, current_revision, read_index_version, split_documents, token_count
+from src.pipeline import Pipeline
+from src.utils import token_count
 from src.retrieval import RetrievalHit, HybridRetriever, reciprocal_rank_fusion
 from src.service import answer, pack_evidence, parse_answer
 
@@ -87,11 +88,11 @@ class LoaderTests(unittest.TestCase):
     def test_node_budget_ids_and_table_labels(self):
         """检查切分预算、节点 ID 的稳定性及来源定位。"""
         docs = DirectoryLoader().load_data(DATA)
-        nodes = split_documents(docs)
+        nodes = Pipeline.split_documents(docs)
         self.assertTrue(all(token_count(n.text) <= 512 for n in nodes))
-        self.assertEqual([n.node_id for n in nodes], [n.node_id for n in split_documents(docs)])
+        self.assertEqual([n.node_id for n in nodes], [n.node_id for n in Pipeline.split_documents(docs)])
         self.assertTrue(all(n.ref_doc_id and n.metadata['locator'] for n in nodes))
-        with self.assertRaises(ValueError): split_documents(docs, 100, 20)
+        with self.assertRaises(ValueError): Pipeline.split_documents(docs, 100, 20)
 
 
 class LifecycleTests(unittest.TestCase):
@@ -100,13 +101,14 @@ class LifecycleTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name); self.data = self.root/'data'; self.data.mkdir()
         self.index = self.root/'index'
+        self.pipeline = Pipeline(self.data, self.index)
         (self.data/'a.md').write_text('# 设备规则\n## 规则\n蓝牙需要打开。')
         (self.data/'b.md').write_text('# 文件规则\n## 规则\nPDF最大150MB。')
         self.embed = CountingEmbedding(embed_dim=8)
 
     def build(self, **kwargs):
         """用当前测试语料和向量配置构建快照，允许覆盖切分等参数。"""
-        return build_index(self.data, self.index, self.embed, IDENTITY, **kwargs)
+        return self.pipeline.build_index(self.embed, IDENTITY, **kwargs)
 
     def test_repeated_build_reuses_snapshot_without_api(self):
         """验证语料不变时不调用向量服务。"""
@@ -135,7 +137,7 @@ class LifecycleTests(unittest.TestCase):
         (self.data/'b.md').unlink()
         result = self.build()
         self.assertEqual(result['deleted'], ['b.md']); self.assertEqual(result['embedded'], 0)
-        _, _, nodes = read_index_version(self.index)
+        _, _, nodes = self.pipeline.read_index_version()
         self.assertNotIn('b.md', {n.metadata['source'] for n in nodes})
         r = HybridRetriever(self.index, self.data, self.embed, IDENTITY)
         self.assertFalse(any(h.node.metadata['source']=='b.md' for h in r.retrieve('PDF', 'vector', 2, 5)))
@@ -146,8 +148,8 @@ class LifecycleTests(unittest.TestCase):
         (self.data/'c.md').write_text('# 新文件\n需要向量化的新正文')
         self.embed.fail = True
         with self.assertRaises(RuntimeError): self.build()
-        self.assertEqual(current_revision(self.index).name, first['revision'])
-        self.assertEqual(read_index_version(self.index)[1]['node_count'], 2)
+        self.assertEqual(self.pipeline.current_revision().name, first['revision'])
+        self.assertEqual(self.pipeline.read_index_version()[1]['node_count'], 2)
 
     def test_failed_storage_publish_keeps_previous_version(self):
         """模拟快照写入失败，检查当前版本和历史目录完整。"""
@@ -155,7 +157,7 @@ class LifecycleTests(unittest.TestCase):
         (self.data/'c.md').write_text('# C\n新的规则')
         with patch('src.pipeline.write_json', side_effect=OSError('disk failure')):
             with self.assertRaises(OSError): self.build()
-        self.assertEqual(current_revision(self.index).name, first['revision'])
+        self.assertEqual(self.pipeline.current_revision().name, first['revision'])
         self.assertEqual(len(list((self.index/'revisions').iterdir())), 1)
 
     def test_config_changes_require_rebuild_and_query_rejects_mismatch(self):
@@ -173,22 +175,22 @@ class LifecycleTests(unittest.TestCase):
         (self.data/'a.md').write_text('# A\n已修改')
         with patch('src.pipeline.fingerprints', side_effect=[{'a.md':'start'}, {'a.md':'end'}]):
             with self.assertRaisesRegex(ValueError, '过程中'): self.build()
-        self.assertEqual(current_revision(self.index).name, first['revision'])
+        self.assertEqual(self.pipeline.current_revision().name, first['revision'])
 
     def test_tampered_snapshot_is_rejected(self):
         """检查节点文件被修改时触发完整性校验。"""
         self.build()
-        path = current_revision(self.index)/'nodes.json'
+        path = self.pipeline.current_revision()/'nodes.json'
         path.write_text('[]')
-        with self.assertRaisesRegex(ValueError, '校验'): read_index_version(self.index)
+        with self.assertRaisesRegex(ValueError, '校验'): self.pipeline.read_index_version()
 
     def test_explicit_rebuild_recovers_corrupt_snapshot(self):
         """验证显式重建能够恢复损坏的节点快照。"""
         self.build()
-        (current_revision(self.index)/'nodes.json').write_text('[]')
+        (self.pipeline.current_revision()/'nodes.json').write_text('[]')
         result = self.build(rebuild=True)
         self.assertEqual(result['embedded'], 2)
-        self.assertEqual(len(read_index_version(self.index)[2]), 2)
+        self.assertEqual(len(self.pipeline.read_index_version()[2]), 2)
 
     def test_sparse_query_needs_no_embedding_and_empty_match_returns_empty(self):
         """检查纯 BM25 可离线查询，未命中时返回空列表。"""
@@ -294,7 +296,7 @@ class RetrievalTests(unittest.TestCase):
     @unittest.skipUnless((EXPERIMENT / "evaluation/questions.jsonl").is_file(), "需要本地评估题集")
     def test_fixed_evaluation_gold_exists_in_corpus(self):
         """核对固定问题集的原文标注仍存在于当前语料。"""
-        nodes=split_documents(DirectoryLoader().load_data(DATA))
+        nodes=Pipeline.split_documents(DirectoryLoader().load_data(DATA))
         cases=read_cases(EXPERIMENT/'evaluation/questions.jsonl',nodes)
         self.assertEqual(len(cases),24)
 

@@ -23,21 +23,38 @@ else:
 
 
 class GraphQueryRequest(BaseModel):
-    """带有非空问题校验的查询请求。"""
+    """带有非空问题校验的查询请求"""
 
     question: str = Field(min_length=1)
 
     @field_validator("question")
     @classmethod
     def nonblank(cls, text):
-        """排除只有空白的问题。"""
+        """
+        排除只有空白的问题
+
+        Params:
+            text: 本次处理的输入文本
+
+        Returns:
+            去掉首尾空白的问题文本
+        """
         if not text.strip():
             raise ValueError("问题不能为空")
         return text.strip()
 
 
 def document_path(root, name):
-    """仅允许语料根内受支持的相对文件路径，排除隐藏位置、软链接及越界路径。"""
+    """
+    仅允许语料根内受支持的相对文件路径，排除隐藏位置、软链接及越界路径
+
+    Params:
+        root: 要检查的根目录
+        name: 语料根目录下请求的相对路径
+
+    Returns:
+        已通过路径和扩展名校验的语料文件路径
+    """
     parts = name.split("/")
     if any(
         not part or part.startswith((".", "~$")) or "\\" in part or "\0" in part
@@ -55,7 +72,15 @@ def document_path(root, name):
 
 
 def active_query_service(kb):
-    """取得本次请求使用的问答服务，将索引未就绪映射为 HTTP 503。"""
+    """
+    取得本次请求使用的问答服务，将索引未就绪映射为 HTTP 503
+
+    Params:
+        kb: 维护当前可查询版本的知识库对象
+
+    Returns:
+        已发布的服务实例，无可查询版本时以 HTTP 503 响应
+    """
     try:
         return kb.get_query_service()
     except IndexNotReadyError as exc:
@@ -63,11 +88,23 @@ def active_query_service(kb):
 
 
 def report_routes(app, directory, filenames):
-    """提供该实验的公开评估报告及版本标识，文件名由服务端限定。"""
+    """
+    提供该实验的公开评估报告及版本标识，文件名由服务端限定
+
+    Params:
+        app: FastAPI 应用实例
+        directory: 保存评估报告的目录
+        filenames: 允许公开下载的报告文件名
+    """
 
     @app.get("/v1/reports")
     def reports():
-        """返回可复查的已保存报告和内容更替时间。"""
+        """
+        返回可复查的已保存报告和内容更替时间
+
+        Returns:
+            包含报告名和文件修改时间版本标识的列表，封装在 reports 字段中
+        """
         return {
             "reports": [
                 {"name": name, "version": (directory / name).stat().st_mtime_ns}
@@ -78,7 +115,15 @@ def report_routes(app, directory, filenames):
 
     @app.get("/v1/reports/{name}")
     def report(name: str):
-        """返回一个完整评估报告。"""
+        """
+        返回一个完整评估报告
+
+        Params:
+            name: 请求的资源名称
+
+        Returns:
+            JSON 文件响应，文件不存在或未列入公开清单时返回 404
+        """
         if name not in filenames or not (directory / name).is_file():
             raise HTTPException(404, "报告不存在")
         return FileResponse(directory / name, media_type="application/json")
@@ -87,7 +132,18 @@ def report_routes(app, directory, filenames):
 def create_app(
     corpus=None, storage=None, interval=None, factory=GraphQAService.from_corpus
 ):
-    """装配文档资源、自动更新与双路对照查询。"""
+    """
+    注册文档管理、双组问答和报告接口，在应用生命周期内管理后台更新
+
+    Params:
+        corpus: 语料根目录，可由 GRAPH_RAG_CORPUS 指定
+        storage: 索引和图的存储父目录
+        interval: 文件检查周期，单位为秒
+        factory: 构建完整问答服务的可调用对象
+
+    Returns:
+        已注册资源和生命周期回调的 FastAPI 实例
+    """
     corpus = Path(corpus or os.getenv("GRAPH_RAG_CORPUS") or DATA / "corpus").resolve()
     storage = Path(storage or os.getenv("GRAPH_RAG_STORAGE") or INDEX.parent).resolve()
     poll = float(
@@ -98,7 +154,12 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(app):
-        """服务启动时监听语料，退出时等待后台任务结束。"""
+        """
+        服务启动时监听语料，退出时等待后台任务结束
+
+        Params:
+            app: FastAPI 应用实例
+        """
         kb = KnowledgeBase(corpus, storage, poll, factory)
         app.state.kb = kb
         kb.start()
@@ -111,23 +172,43 @@ def create_app(
 
     @app.get("/health")
     def health():
-        """进程存活检查；知识库是否可查询由状态接口报告。"""
+        """
+        进程存活检查，知识库是否可查询由状态接口报告
+
+        Returns:
+            含 status 字段的存活响应
+        """
         return {"status": "ok"}
 
     @app.get("/v1/knowledge-base")
     def status_info():
-        """返回当前索引、图、自动检查状态和版本。"""
+        """
+        读取当前可用索引和后台更新状态
+
+        Returns:
+            后台状态、当前服务版本及最近检查时间
+        """
         return app.state.kb.status()
 
     @app.post("/v1/knowledge-base/reindex", status_code=202)
     def reindex():
-        """立即安排一次内容检查，无变化时复用已发布版本。"""
+        """
+        立即安排一次内容检查，无变化时复用已发布版本
+
+        Returns:
+            表示检查已排队的响应
+        """
         app.state.kb.request_reindex()
         return {"scheduled": True}
 
     @app.get("/v1/documents")
     def documents():
-        """列出已发布索引中的源文档。"""
+        """
+        列出已发布索引中的源文档
+
+        Returns:
+            含已发布来源路径列表的响应
+        """
         return {"documents": app.state.kb.list_documents()}
 
     @app.put(
@@ -145,7 +226,16 @@ def create_app(
         },
     )
     async def put_document(name: str, request: Request):
-        """以原始文件字节创建或替换文件，写完后原子发布并通知监听器。"""
+        """
+        以原始文件字节创建或替换文件，写完后原子发布并通知监听器
+
+        Params:
+            name: 请求的资源名称
+            request: 本次接口请求
+
+        Returns:
+            已接收的文档路径及更新调度状态
+        """
         path = document_path(corpus, name)
         path.parent.mkdir(parents=True, exist_ok=True)
         with NamedTemporaryFile(
@@ -178,7 +268,15 @@ def create_app(
 
     @app.delete("/v1/documents/{name:path}", status_code=202)
     def delete_document(name: str):
-        """移除指定源文档，并安排更新图和文本索引。"""
+        """
+        删除指定源文件并安排知识库更新
+
+        Params:
+            name: 请求的资源名称
+
+        Returns:
+            已移除的文档路径及更新调度状态
+        """
         path = document_path(corpus, name)
         try:
             path.unlink()
@@ -189,7 +287,15 @@ def create_app(
 
     @app.post("/v1/queries")
     def query(request: GraphQueryRequest):
-        """返回混合组和图组的排名、关系路径和生成证据。"""
+        """
+        固定一次请求所用的文本和图版本，返回两组问答结果
+
+        Params:
+            request: 含非空 question 的 GraphQueryRequest
+
+        Returns:
+            含 revision、question 和 outputs 的响应，outputs 分别以 hybrid 和 graph 为键
+        """
         service = active_query_service(app.state.kb)
         try:
             outputs = service.query(**request.model_dump())

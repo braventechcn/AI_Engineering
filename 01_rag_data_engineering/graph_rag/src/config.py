@@ -26,7 +26,15 @@ DEFAULTS = {
 
 
 def digest(value) -> str:
-    """对可序列化值计算稳定摘要，用于比较配置和标识内容。"""
+    """
+    对可序列化值计算稳定摘要，用于比较配置和标识内容
+
+    Params:
+        value: 可序列化为 JSON 的值
+
+    Returns:
+        对排序后的 JSON 表示计算的 SHA-256 十六进制字符串
+    """
     return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
 
@@ -42,12 +50,26 @@ class ModelConfig:
     @property
     def identity(self) -> dict:
         # 服务地址参与兼容性检查，但不将凭据或完整地址写入索引与报告。
-        """返回可写入报告的模型标识，服务地址仅以哈希值参与比较。"""
+        """
+        返回可写入报告的模型标识，服务地址仅以哈希值参与比较
+
+        Returns:
+            包含 provider、model 和地址摘要 endpoint_hash 的字典
+        """
         return {"provider": self.provider, "model": self.model, "endpoint_hash": digest(self.base_url)}
 
 
 def model_config(embedding=False, provider=None) -> ModelConfig:
-    """从环境变量和项目 .env 解析生成或向量渠道，验证模型与密钥配置。"""
+    """
+    从环境变量和项目 .env 解析生成或向量渠道，验证模型与密钥配置
+
+    Params:
+        embedding: 为 True 时读取向量配置，否则读取聊天配置
+        provider: 显式指定的渠道，优先于环境变量
+
+    Returns:
+        校验后的 ModelConfig，可用于创建客户端
+    """
     load_dotenv(PROJECT / ".env", override=False)
     role = "EMBEDDING_PROVIDER" if embedding else "LLM_PROVIDER"
     provider = (provider or os.getenv(role, "openai")).strip().lower()
@@ -66,17 +88,25 @@ def model_config(embedding=False, provider=None) -> ModelConfig:
 
 
 def make_embedding(config):
-    """按配置创建批量文本向量客户端，限定重试次数和请求超时。"""
+    """
+    按配置创建批量文本向量客户端，限定重试次数和请求超时
+
+    Params:
+        config: 包含模型名、服务地址和凭据的 ModelConfig
+
+    Returns:
+        OpenAILikeEmbedding 实例，批量建库时通过它请求向量
+    """
     return OpenAILikeEmbedding(model_name=config.model, api_base=config.base_url,
                               api_key=config.api_key, additional_kwargs={"encoding_format": "float"},
                               embed_batch_size=8, max_retries=1, timeout=45)
 
 
 class JSONChatClient:
-    """调用聊天模型并将回答解码为 JSON，供关系抽取和证据问答使用。"""
+    """调用聊天模型并将回答解码为 JSON，供关系抽取和证据问答使用"""
 
     def __init__(self):
-        """从项目配置读取模型与凭据；客户端只保存在进程中。"""
+        """从项目配置读取模型与凭据；客户端只保存在进程中"""
         config = model_config()
         self.identity = config.identity
         self.client = OpenAI(
@@ -84,7 +114,16 @@ class JSONChatClient:
         )
 
     def ask(self, system, content):
-        """发送不含参考答案的输入，解析模型返回的 JSON 对象。"""
+        """
+        请求模型按任务提示返回 JSON，并解码为 Python 对象
+
+        Params:
+            system: 关系抽取或短答案生成约定
+            content: 本批候选原句，或编号证据和问题
+
+        Returns:
+            从模型首个回答中解析出的 JSON，由对应调用方校验字段
+        """
         extra = (
             {"enable_thinking": False}
             if self.identity["provider"] == "dashscope"

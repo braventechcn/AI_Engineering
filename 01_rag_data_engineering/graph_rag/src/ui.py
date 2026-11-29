@@ -40,13 +40,26 @@ STYLE = """
 
 
 def setup(title, icon):
-    """初始化页面尺寸和本实验的蓝色样式。"""
+    """
+    初始化页面尺寸和本实验的蓝色样式
+
+    Params:
+        title: 界面上显示的标题
+        icon: 页面图标
+    """
     st.set_page_config(page_title=title, page_icon=icon, layout="wide")
     st.html(STYLE)
 
 
 def header(title, subtitle, stats):
-    """显示实验名称及可核对的规模统计。"""
+    """
+    显示实验名称及可核对的规模统计
+
+    Params:
+        title: 界面上显示的标题
+        subtitle: 标题下的说明文字
+        stats: 要显示的标签和值
+    """
     items = "".join(
         f"<div><b>{escape(str(n))}</b><span>{escape(label)}</span></div>"
         for n, label in stats
@@ -57,14 +70,34 @@ def header(title, subtitle, stats):
 
 
 def navigation(tabs):
-    """使用相同的单选导航切换工作区。"""
+    """
+    使用相同的单选导航切换工作区
+
+    Params:
+        tabs: 供用户选择的工作区名称
+
+    Returns:
+        当前选择的工作区名称
+    """
     return st.segmented_control(
         "工作区", tabs, default=tabs[0], required=True, label_visibility="collapsed"
     )
 
 
 def request(api, method, route, timeout=30, **kwargs):
-    """调用 REST 资源并在页面显示可恢复的连接或请求错误。"""
+    """
+    调用 REST 资源并在页面显示可恢复的连接或请求错误
+
+    Params:
+        api: 后端服务的基础地址
+        method: HTTP 请求方法
+        route: 相对于 API 基础地址的资源路径
+        timeout: 请求超时秒数
+        kwargs: 传给 HTTP 客户端的请求参数
+
+    Returns:
+        解码后的 JSON 数据，请求失败时在页面显示错误并返回 None
+    """
     try:
         response = httpx.request(method, api + route, timeout=timeout, **kwargs)
         response.raise_for_status()
@@ -81,7 +114,15 @@ def request(api, method, route, timeout=30, **kwargs):
 
 
 def status(api):
-    """展示后台监听状态、正在提供查询的快照及更新错误。"""
+    """
+    展示后台监听状态、正在提供查询的快照及更新错误
+
+    Params:
+        api: 后端服务的基础地址
+
+    Returns:
+        接口状态字典，无法连接时返回 None
+    """
     state = request(api, "GET", "/v1/knowledge-base", timeout=4)
     if state is None:
         st.button("刷新状态")
@@ -105,7 +146,15 @@ def status(api):
 
 
 def knowledge_base(api):
-    """通过本实验的 REST 接口上传文档、检查更新并列出已发布的文件。"""
+    """
+    通过本实验的 REST 接口上传文档、检查更新并列出已发布的文件
+
+    Params:
+        api: 后端服务的基础地址
+
+    Returns:
+        知识库状态，服务不可达时返回 None
+    """
     state = status(api)
     if state is None:
         return None
@@ -147,7 +196,19 @@ def knowledge_base(api):
 
 @st.cache_data(show_spinner=False, max_entries=12)
 def _read_report(api, folder, name, version, offline):
-    """以发布版本区分缓存，离线模式可复查随实验保留的本地归档。"""
+    """
+    以发布版本区分缓存，离线模式可复查随实验保留的本地归档
+
+    Params:
+        api: 后端服务的基础地址
+        folder: 本地评估报告目录
+        name: 请求的资源名称
+        version: 区分报告缓存的版本标识
+        offline: 是否从本地归档读取
+
+    Returns:
+        从 HTTP 接口或本地文件加载的报告内容
+    """
     if offline:
         return json.loads((folder / name).read_text())
     return (
@@ -158,7 +219,18 @@ def _read_report(api, folder, name, version, offline):
 
 
 def saved_report(api, folder, names, select=True):
-    """优先读取服务端报告；后端不可达时，可只读复查本地报告。"""
+    """
+    优先读取服务端报告，后端不可达时，可只读复查本地报告
+
+    Params:
+        api: 后端服务的基础地址
+        folder: 本地评估报告目录
+        names: 离线模式允许读取的报告名
+        select: 是否显示报告选择器
+
+    Returns:
+        所选报告的内容，没有可用报告或读取失败时返回 None
+    """
     try:
         entries = (
             httpx.get(api + "/v1/reports", timeout=3)

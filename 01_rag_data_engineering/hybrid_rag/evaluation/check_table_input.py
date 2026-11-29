@@ -16,7 +16,12 @@ from src.loaders import DirectoryLoader
 
 
 def check():
-    """在临时文件上运行课程表格转换器，并对比普通记录与多行单元格的切分结果。"""
+    """
+    在临时文件上运行课程表格转换器，并对比普通记录与多行单元格的切分结果
+
+    Returns:
+        按表格格式和单元格类型分组的实际读取结果
+    """
     source = PROJECT / 'references/week03代码合集/week03-local-rag/upload_file.py'
     spec = importlib.util.spec_from_file_location('course_upload', source)
     upload = importlib.util.module_from_spec(spec)

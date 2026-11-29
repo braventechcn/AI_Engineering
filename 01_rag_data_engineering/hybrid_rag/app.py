@@ -3,6 +3,7 @@
 import os
 from pathlib import Path
 
+# Streamlit 是一个用 Python 编写交互式网页的框架
 import streamlit as st
 
 from src import ui
@@ -20,7 +21,15 @@ MODES = {
 
 
 def retrieval_options(evaluation=False):
-    """收集两种操作共用的候选、上下文预算及回答模型配置。"""
+    """
+    收集两种操作共用的候选、上下文预算及回答模型配置
+
+    Params:
+        evaluation: 是否使用评估页面的控件标签和默认值
+
+    Returns:
+        可直接传给查询或评估接口的参数字典
+    """
     candidates = st.number_input("每路候选数", 1, 100, 20)
     top = st.number_input("最终片段数", 1, candidates, min(5, candidates))
     generate = st.checkbox(
@@ -44,7 +53,7 @@ def retrieval_options(evaluation=False):
 
 
 def query_page():
-    """对照检索通道、重排前后的名次和实际送入回答模型的片段。"""
+    """对照检索通道、重排前后的名次和实际送入回答模型的片段"""
     mode = st.selectbox("检索方式", list(MODES), index=2, format_func=MODES.get)
     with st.expander("检索与回答设置"):
         options = retrieval_options()
@@ -87,7 +96,7 @@ def query_page():
 
 
 def manage():
-    """共用文档导入，另提供切分预览与向量索引配置。"""
+    """共用文档导入，另提供切分预览与向量索引配置"""
     state = ui.knowledge_base(API)
     if state is None:
         return
@@ -133,7 +142,7 @@ def manage():
 
 
 def evaluations():
-    """运行固定评估并复查归档中的问题、回答和命中记录。"""
+    """运行固定评估并复查归档中的问题、回答和命中记录"""
     selected = st.multiselect(
         "参与比较的方式",
         list(MODES),
