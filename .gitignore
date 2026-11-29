@@ -54,11 +54,19 @@ Thumbs.db
 # Keep archived RAG validation logs with the other experiment reports
 !/01_rag_data_engineering/*/reports/**/*.log
 
-# Local caches and secrets
+# Local dependency and model caches
 .cache/
+.uv-cache/
+.huggingface/
+.hf_cache/
+
+# Fresh index builds are local; the published tutorial snapshots remain tracked.
+/01_rag_data_engineering/*/storage/
+
+# Streamlit credentials
 .streamlit/secrets.toml
 
-# Persistent runtime state for the customer service and writing projects
+# Local databases, checkpoints and session state
 /02_customer_service/storage/
 /03_multi_agent_collaboration/storage/
 /Werewolf_Game/storage/
