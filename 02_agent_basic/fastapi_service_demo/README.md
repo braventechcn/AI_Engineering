@@ -1,6 +1,6 @@
-## FastAPI 基础：将客服对话封装为 HTTP 接口
+# FastAPI 基础：将客服对话封装为 HTTP 接口
 
-### 一、HTTP 请求与响应
+## 一、HTTP 请求与响应
 
 **FastAPI** 是用 Python 编写 Web API 的框架。客户端发来一条 HTTP 请求，FastAPI 根据请求的方法和路径找到对应的 Python 函数，将请求数据交给函数，再把返回值写入 HTTP 响应。
 
@@ -15,7 +15,7 @@
 | 响应状态码 | `200` | 表示服务端成功处理了请求 |
 | 响应体 | `{"session_id":"demo","reply":"您好！"}` | 返回会话编号和客服回复，实际措辞由模型生成 |
 
-### 二、应用与路由
+## 二、应用与路由
 
 **应用实例**代表整个 Web 应用。**路由**建立“HTTP 方法 + 路径”到 Python 函数的映射。先看项目中最短的一条路由，它完整展示了一个接口的定义。[routes.py](routes.py)
 
@@ -31,7 +31,7 @@ async def welcome(body: WelcomeRequest) -> WelcomeResponse:
 
 本项目用 `router = APIRouter()` 把接口组织在一起。在入口中，`app = FastAPI(...)` 创建应用，`app.include_router(router)` 将这些路由注册到应用。只有注册到应用的路由才能通过该应用访问。[main.py](main.py) · [FastAPI 多文件应用](https://fastapi.tiangolo.com/tutorial/bigger-applications/)
 
-### 三、请求体与数据校验
+## 三、请求体与数据校验
 
 **请求模型**用 Python 类描述客户端必须提供哪些字段、每个字段接受什么值。本例使用 Pydantic 的 `BaseModel` 定义 `ChatRequest`。FastAPI 看到函数参数声明为 `body: ChatRequest`，便从 JSON 请求体读取数据并进行校验。[schemas.py](schemas.py) · [FastAPI 请求体](https://fastapi.tiangolo.com/tutorial/body/)
 
@@ -42,7 +42,7 @@ async def welcome(body: WelcomeRequest) -> WelcomeResponse:
 
 例如，客户端发送 `{"session_id":"demo","message":"   "}` 时，去掉空白后的消息长度为零。FastAPI 会在进入 `chat()` **之前**返回 HTTP 422。响应体的 `detail` 数组说明校验失败的原因，其中 `loc` 指向 `["body","message"]`。这次请求不会调用模型。
 
-### 四、异步处理与应用生命周期
+## 四、异步处理与应用生命周期
 
 `chat(body: ChatRequest, request: Request)` 的两个参数来源不同。**`body`** 是通过校验的业务数据；**`request`** 是 FastAPI 提供的 HTTP 请求对象，可以用 `request.app` 访问当前应用。客户端只发送 `session_id` 和 `message`。
 
@@ -58,7 +58,7 @@ return ChatResponse(session_id=body.session_id, reply=reply)
 
 `async def` 定义可暂停和恢复的处理函数。`await` 等待模型网络响应期间，事件循环可以处理其他请求。聊天服务按 `session_id` 读取历史，同一会话使用一把锁，使下一轮能读到上一轮写回的结果。会话保存在进程内存中，重启会清空，多进程运行时各进程有各自的记录。[chat_service.py](chat_service.py)
 
-### 五、响应与错误处理
+## 五、响应与错误处理
 
 **响应模型** `ChatResponse` 定义成功时返回的 `session_id` 和 `reply`。**HTTP 状态码**帮助客户端区分这次调用的结果。
 
@@ -68,7 +68,7 @@ return ChatResponse(session_id=body.session_id, reply=reply)
 | `422` | 请求缺少字段，或字段未通过校验 | FastAPI 在执行路由函数前返回校验错误 |
 | `502` | 模型 API 调用失败，或模型返回空文本 | 业务层抛出 `ChatServiceError`，路由用 `HTTPException` 转成 HTTP 错误响应 |
 
-#### 应用组装与业务分层
+### 应用组装与业务分层
 
 **启动时组装对象。** [main.py](main.py) 的 `lifespan` 中有一行 `app.state.chat_service = ChatService(build_chat_chain())`。把它展开，三个对象之间的关系就很清楚：
 
@@ -92,7 +92,7 @@ app.state.chat_service = service # 让路由能取得这个进程内共享的服
 
 **何时拆文件。** 小项目可以将 `build_chat_chain()` 和 `ChatService` 放在同一个模块，入口从该模块导入两者。合并文件只改变导入路径；只要服务仍接收一条链，就仍可分别测试这两项职责。项目扩大后，可以根据变化发生在哪里决定拆分：修改客服提示词只涉及链；调整保留轮数或并发顺序只涉及会话服务；修改响应 JSON 则涉及路由和数据模型。如果以后多个服务都需要读写 Redis 会话，再为这项共享职责划出独立模块。
 
-### 六、一次真实请求
+## 六、一次真实请求
 
 **Uvicorn** 是运行 FastAPI 应用的服务器，负责监听网络端口。从仓库根目录执行：
 
