@@ -1,34 +1,36 @@
 # AI Engineering
 
-面向初学者的 AI 工程知识体系。十一个模块从语言模型如何处理文本讲起，逐步延伸到知识检索、智能体协作、服务部署，以及面向实际业务的系统与产品设计。
+**AI engineering** is the practice of turning AI models and prototypes into reliable applications. It includes connecting models to data and tools, evaluating how well a system performs its task, and deploying and maintaining it in production.
 
-## 模型、语言与知识
+A beginner's guide to AI engineering in eleven modules. The curriculum starts with how language models process text, then covers knowledge retrieval, agent collaboration, and service deployment. It brings these topics together in the design of AI systems and products for real business workflows.
 
-| 模块 | 核心知识 |
+## Models, Language, and Knowledge
+
+| Module | What you will learn |
 | --- | --- |
-| **一 · 大语言模型技术栈与 Prompt 工程** | 理解模型调用中的消息、上下文与生成参数。学习用提示词（Prompt）描述任务、提供示例、约定输出格式，并用同一组问题比较提示词的效果。 |
-| **二 · 深度学习与 NLP 基础** | 理解分词、词向量和语言模型训练。沿着一段文本从词元（token）到向量表示的过程，认识注意力机制与 Transformer 如何利用上下文。 |
-| **三 · 数据工程与知识增强** | 学习文档解析、清洗、切分与索引，理解关键词检索、向量检索和重排。掌握检索增强生成（RAG）如何把原文证据交给模型，以及如何分别评估检索和回答。 |
+| **1 · The LLM Stack and Prompt Engineering** | Understand how messages, context, and generation parameters shape a model's response. Write prompts that describe a task, provide examples, and specify an output format. Compare prompts using the same set of questions. |
+| **2 · Deep Learning and Natural Language Processing** | Learn how tokenization, word embeddings, and language model training work. Follow a passage from tokens to vector representations, and see how attention lets a Transformer interpret each token in context. |
+| **3 · Data Engineering and Retrieval-Augmented Generation** | Parse, clean, split, and index documents. Explore keyword search, vector search, and reranking. Learn how retrieval-augmented generation (RAG) supplies source material to a model and how to evaluate retrieval quality and answer quality separately. |
 
-## 对话系统与智能体协作
+## Conversational Systems and Agent Collaboration
 
-| 模块 | 核心知识 |
+| Module | What you will learn |
 | --- | --- |
-| **四 · 智能客服系统架构设计** | 拆解一轮客服对话中的意图识别、业务信息提取、知识查询与工具调用。理解会话状态如何让系统在多轮对话中追问缺失信息、确认操作和转交人工。 |
-| **五 · 多 Agent 协作与通信机制** | 学习怎样为多个智能体（Agent）分配角色、拆分任务、传递消息。理解共享状态与独立记忆各自保存什么，以及角色之间如何交接、审核和返工。 |
-| **六 · DSL 语言设计与执行引擎** | 用领域专用语言（DSL）描述步骤、条件与依赖。理解一份流程描述如何经过解析和校验，变成执行引擎可以调度、暂停和恢复的任务。 |
-| **七 · 智能 Agent 高级能力构建** | 将任务规划、工具选择、记忆检索与结果校验组合成多步执行过程。学习设置权限、停止条件与人工确认点，使智能体能够处理失败和不确定性。 |
+| **4 · Customer Support System Architecture** | Trace a support request through intent detection, extraction of task details, knowledge retrieval, and tool calls. Learn how conversation state helps a system ask for missing information, confirm an action, and hand a case to a human. |
+| **5 · Multi-Agent Collaboration and Communication** | Assign roles, break tasks into subtasks, and exchange messages between agents. Decide what belongs in shared state and what each agent should keep in its own memory. Design handoffs, reviews, and revisions. |
+| **6 · Domain-Specific Languages and Execution Engines** | Use a domain-specific language (DSL) to describe steps, conditions, and dependencies. Follow a workflow definition through parsing and validation to see how an execution engine schedules, pauses, and resumes tasks. |
+| **7 · Advanced Agent Capabilities** | Combine planning, tool selection, memory retrieval, and result verification in a multi-step task. Define permissions, stopping conditions, and points where a person must confirm an action. Use these controls to handle failures and uncertainty. |
 
-## 部署、性能与并发
+## Deployment, Performance, and Concurrency
 
-| 模块 | 核心知识 |
+| Module | What you will learn |
 | --- | --- |
-| **八 · 模型部署与服务化** | 学习将模型封装成推理服务，理解请求如何进入队列、批量执行并流式返回。通过延迟、吞吐量和资源占用观察服务表现，掌握版本发布与回滚的基本方法。 |
-| **九 · Python 高性能编程与并发工程** | 区分等待网络或磁盘的任务与消耗 CPU 的任务，理解协程、线程和进程的适用场景。学习用性能分析定位瓶颈，用并发上限、超时和取消控制负载。 |
+| **8 · Model Deployment and Serving** | Expose a model as an inference service. Trace requests through queuing, batched execution, and streamed responses. Measure latency, throughput, and resource usage, and practice releasing and rolling back model versions. |
+| **9 · Python Performance and Concurrency** | Distinguish tasks that wait for network or disk I/O from CPU-bound work. Choose between coroutines, threads, and processes. Use profiling to locate bottlenecks and manage load with concurrency limits, timeouts, and cancellation. |
 
-## 综合工程与产品设计
+## Systems Engineering and Product Design
 
-| 模块 | 核心知识 |
+| Module | What you will learn |
 | --- | --- |
-| **十 · 项目实战–工程化企业级智能客服平台** | 围绕一次完整的业务办理，整合知识库、多轮对话、智能体、业务工具与模型服务。将权限、幂等（同一请求重复提交只生效一次）、故障恢复和回归评估纳入平台设计。 |
-| **十一 · 行业场景与产品设计** | 从用户、任务和业务约束出发，判断哪些环节适合引入 AI，哪些需要人工负责。用任务完成率、错误代价、响应时间和成本定义验收标准，并依据反馈迭代产品。 |
+| **10 · Capstone Project: An Enterprise Customer Support Platform** | Bring a knowledge base, multi-turn conversations, agents, business tools, and model services together to handle a customer request from start to finish. Design for access control, idempotency (repeating a request has the same effect as submitting it once), failure recovery, and regression evaluation. |
+| **11 · Industry Applications and Product Design** | Use customer needs, tasks, and business constraints to decide where AI can help and where people should retain responsibility. Define acceptance criteria using task completion rate, the consequences of errors, response time, and cost. Refine the product using feedback. |
